@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-26e | turning the Guides switch back on shows what they were reminded to add; switch reads "The Guides can update my Health Hub" (11-26d) -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29a | plan-done card button starts the weekly review ("Review my week") -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -3006,7 +3006,7 @@ function renderTodayMeals() {
     if (i < 0) { box.innerHTML = '<div class="plan-empty">Your meal plan starts ' + fmtDate(planDate(0)) + '.</div>'; return; }
     if (i >= len) {
         box.innerHTML = '<div class="plan-empty">This week\u2019s plan is done. Tell Maggie how it went and she\u2019ll plan your next week.' +
-            '<br><button class="mp-btn" onclick="askGuide(\'maggie\',\'\',false)">Talk to Maggie</button></div>';
+            '<br><button class="mp-btn" onclick="askGuide(\'maggie\',\'Review my week\',true)">Review my week with Maggie</button></div>';   // 11-29a: sends the review's own button text, so the review starts
         return;
     }
     var d = planDay(i);
