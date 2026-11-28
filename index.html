@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29b | buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29c | "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -3901,6 +3901,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0) {
             button.style.color = '#2a7d72';
         });
         button.addEventListener('click', () => {
+            if (opt.action === 'open_plan') { goToPlan('week'); return; }   // 11-29c: Maggie's "Open my meal plan"
             btnContainer.remove();
             const input = document.getElementById('messageInput');
             input.value = opt.send;
@@ -4050,6 +4051,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0 && suggestions.len
             button.style.color = '#2a7d72';
         });
         button.addEventListener('click', () => {
+            if (opt.action === 'open_plan') { goToPlan('week'); return; }   // 11-29c: Maggie's "Open my meal plan"
             btnContainer.remove();
             const input = document.getElementById('messageInput');
             input.value = opt.send;
