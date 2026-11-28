@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29a | plan-done card button starts the weekly review ("Review my week") -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29b | buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2934,7 +2934,7 @@ async function askGuide(guide, msg, send) {
     var input = document.getElementById('messageInput');
     if (!input) return;
     if (msg) input.value = msg;
-    if (send && msg) sendMessage(); else input.focus();
+    if (send && msg) { _nextFromButton = true; sendMessage(); } else input.focus();
 }
 
 // ---- Recipe view over the page (option a) ----
@@ -3322,7 +3322,7 @@ video.addEventListener('ended', () => {
                 ? (who ? who + ' suggested ' + btn.value + '. ' : '') + 'Could I have the recipe?'
                 : (who ? who + ' suggested I ask you: ' : '') + send;
             input.value = send;
-            sendMessage();
+            _nextFromButton = true; sendMessage();
             const bubbles = document.getElementById('chatMessages').querySelectorAll('.message.user');
             const last = bubbles[bubbles.length - 1];
             if (last && last.textContent === send) last.textContent = bubble;
@@ -3492,7 +3492,7 @@ video.addEventListener('ended', () => {
                 const input = document.getElementById('messageInput');
                 if (!input) return;
                 input.value = b.dataset.msg;
-                sendMessage();
+                _nextFromButton = true; sendMessage();
             }));
             const ct = host.querySelector('[data-mp="contact"]');
             if (ct) ct.addEventListener('click', () => {
@@ -3775,7 +3775,10 @@ let featuredRecipeLoaded = false;
 let _abortController = null;
 let _pendingProactiveLogId = null;
 
+// 2026-11-29b: set by every button that sends our own text, so it isn't read as a Health Hub report
+var _nextFromButton = false;
 async function sendMessage() {
+            const fromButton = _nextFromButton; _nextFromButton = false;
             const sendBtn = document.getElementById('sendButton');
             
             // If currently waiting, abort the request
@@ -3832,7 +3835,7 @@ async function sendMessage() {
 
             try {
       // Send to backend
-                const response = await window.MWClient.sendMessage(message, _pendingProactiveLogId, _abortController.signal);
+                const response = await window.MWClient.sendMessage(message, _pendingProactiveLogId, _abortController.signal, { button: fromButton });
                 
 console.log('RAW RESPONSE:', JSON.stringify(response));
                 // Reset proactive flag — this message has now captured the response
@@ -3901,7 +3904,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0) {
             btnContainer.remove();
             const input = document.getElementById('messageInput');
             input.value = opt.send;
-            sendMessage();
+            _nextFromButton = true; sendMessage();
         });
         btnContainer.appendChild(button);
     });
@@ -3952,7 +3955,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0) {
                 btnContainer.remove();
                 const input = document.getElementById('messageInput');
                 input.value = 'please provide the recipe for ' + name;
-                sendMessage();
+                _nextFromButton = true; sendMessage();
             });
             btnContainer.appendChild(button);
         });
@@ -4012,7 +4015,7 @@ assistantMsg.innerHTML = response.message.replace(/([.!?])\s+/g, '$1<br><br>').r
                     // recipe render. Then relabel the raw-token bubble to btn.label.
                     const input = document.getElementById('messageInput');
                     input.value = btn.value;
-                    sendMessage();
+                    _nextFromButton = true; sendMessage();
                     const mc = document.getElementById('chatMessages');
                     const bubbles = mc.querySelectorAll('.message.user');
                     const last = bubbles[bubbles.length - 1];
@@ -4050,7 +4053,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0 && suggestions.len
             btnContainer.remove();
             const input = document.getElementById('messageInput');
             input.value = opt.send;
-            sendMessage();
+            _nextFromButton = true; sendMessage();
         });
         btnContainer.appendChild(button);
     });
@@ -4654,7 +4657,7 @@ setTimeout(() => {
                 btnContainer.remove();
                 const input = document.getElementById('messageInput');
                 input.value = opt.send;
-                sendMessage();
+                _nextFromButton = true; sendMessage();
             });
             btnContainer.appendChild(button);
         });
@@ -4711,7 +4714,7 @@ setTimeout(() => {
                                 btnContainer.remove();
                                 const input = document.getElementById('messageInput');
                                 input.value = opt.send;
-                                sendMessage();
+                                _nextFromButton = true; sendMessage();
                             });
                             btnContainer.appendChild(button);
                         });
