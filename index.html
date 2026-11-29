@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29c | "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29d | "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2816,7 +2816,7 @@ function navToTab(id){
 }
 function goToPlan(part){
   navToTab('goals');
-  var target={week:'myWeekView',goals:'myGoalsView',targets:'trackingTargets'}[part];
+  var target={week:'myWeekView',goals:'myGoalsView',targets:'trackingTargets',shop:'planShop'}[part];
   if(target) setTimeout(function(){ var e=el(target); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); },60);
 }
 
@@ -3082,7 +3082,7 @@ function renderPlanWeek() {
 function renderShopping() {
     var rows = (HubPlan && HubPlan.shopping) || [];
     if (!rows.length) return '';
-    var html = '<div class="plan-shop"><strong>Shopping List</strong><div style="font-size:.73rem;color:#66818b;margin-top:4px">For this week\u2019s meals, by store section</div>', last = null;
+    var html = '<div class="plan-shop" id="planShop"><strong>Shopping List</strong><div style="font-size:.73rem;color:#66818b;margin-top:4px">For this week\u2019s meals, by store section</div>', last = null;
     rows.forEach(function (r) {
         var sec = r.section || '';
         if (sec !== last) { html += '<div class="shop-sec">' + esc(sec) + '</div>'; last = sec; }
@@ -3902,6 +3902,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0) {
         });
         button.addEventListener('click', () => {
             if (opt.action === 'open_plan') { goToPlan('week'); return; }   // 11-29c: Maggie's "Open my meal plan"
+            if (opt.action === 'open_shop') { goToPlan('shop'); return; }   // 11-29d: "Open my shopping list"
             btnContainer.remove();
             const input = document.getElementById('messageInput');
             input.value = opt.send;
@@ -4052,6 +4053,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0 && suggestions.len
         });
         button.addEventListener('click', () => {
             if (opt.action === 'open_plan') { goToPlan('week'); return; }   // 11-29c: Maggie's "Open my meal plan"
+            if (opt.action === 'open_shop') { goToPlan('shop'); return; }   // 11-29d: "Open my shopping list"
             btnContainer.remove();
             const input = document.getElementById('messageInput');
             input.value = opt.send;
