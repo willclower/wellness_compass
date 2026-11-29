@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-30a | chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -3074,8 +3074,15 @@ function renderPlanWeek() {
             (m[0] !== 'snack' ? '<button type="button" class="plan-mini-button" data-swap="Swap day ' + (planSel + 1) + ' ' + m[0] + '">Change</button>' : '') + '</span></div>';
     }).join('');
     var ch = (HubPlan.challenges || []).map(function (c) { return '<div class="plan-challenge">&#127919; ' + esc(challengeText(c)) + '</div>'; }).join('');
+    // 11-30b (Will 11-30): the plan's own actions live here, not in the chat. Each sends Maggie's own button text (exact match).
+    var acts = '<div class="plan-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px">' +
+        '<button type="button" class="mp-btn secondary" data-plan-ask="Make a new plan">Make a new plan</button>' +
+        (HubPlan.same_breakfast
+            ? '<button type="button" class="mp-btn secondary" data-plan-ask="Mix it up again">Vary my breakfasts again</button>'
+            : '<button type="button" class="mp-btn secondary" data-plan-ask="Same breakfast every day">Same breakfast every day</button>') + '</div>';
     body.innerHTML = ch + '<div class="plan-days">' + days + '</div><div style="font-size:.82rem;color:#607c85;margin:8px 0">Day ' + (planSel + 1) + ' \u00B7 ' +
-        new Date(planDate(planSel) + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div>' + rows + renderShopping();
+        new Date(planDate(planSel) + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div>' + rows + acts + renderShopping();
+    body.querySelectorAll('[data-plan-ask]').forEach(function (b) { b.onclick = function () { askGuide('maggie', b.dataset.planAsk, true); }; });
     body.querySelectorAll('[data-day]').forEach(function (b) { b.onclick = function () { planSel = +b.dataset.day; renderPlanWeek(); }; });
     wirePlanButtons(body);
 }
