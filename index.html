@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29d | "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29e | Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -3194,7 +3194,7 @@ function hubAfterMaggieReply() { refreshMealPlan(); loadMemberPanels('maggie'); 
 function refreshTrackers() {
     if (HubData.mode() !== 'live') return;
     HubData.load({ mode: 'live', userId: window.MWClient.getUserId(), keepOnFail: true }).then(function (st) {
-        state = st; renderAll(); renderTodayFocus();
+        state = st; renderAll(); if (typeof renderPlanAll === 'function') renderPlanAll(); else renderTodayFocus();   // 11-29e: Today's Meals and the week re-read the new entries (a plan meal logged from chat shows Done)
     });
 }
 
