@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-29e | Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-30a | chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -3903,6 +3903,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0) {
         button.addEventListener('click', () => {
             if (opt.action === 'open_plan') { goToPlan('week'); return; }   // 11-29c: Maggie's "Open my meal plan"
             if (opt.action === 'open_shop') { goToPlan('shop'); return; }   // 11-29d: "Open my shopping list"
+            if (opt.action === 'handoff') { btnContainer.remove(); handoffToGuide(opt); return; }   // 11-30a: "Ask Dundee for an activity plan"
             btnContainer.remove();
             const input = document.getElementById('messageInput');
             input.value = opt.send;
@@ -4054,6 +4055,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0 && suggestions.len
         button.addEventListener('click', () => {
             if (opt.action === 'open_plan') { goToPlan('week'); return; }   // 11-29c: Maggie's "Open my meal plan"
             if (opt.action === 'open_shop') { goToPlan('shop'); return; }   // 11-29d: "Open my shopping list"
+            if (opt.action === 'handoff') { btnContainer.remove(); handoffToGuide(opt); return; }   // 11-30a: "Ask Dundee for an activity plan"
             btnContainer.remove();
             const input = document.getElementById('messageInput');
             input.value = opt.send;
