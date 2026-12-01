@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-01a | Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1694,6 +1694,12 @@ nav::-webkit-scrollbar{display:none;}
 .today-meal-row .tm-extra{font-size:.72rem;color:var(--slate-light);display:block}
 .today-meal-row .tm-btns{display:flex;gap:6px;flex-shrink:0}
 .plan-days button small{display:block;font-size:.62rem;font-weight:400;opacity:.8}
+.act-move{font-size:.76rem;color:#43606a;margin:4px 0 0 0;line-height:1.45}
+.act-move summary{cursor:pointer;list-style:none}.act-move summary::-webkit-details-marker{display:none}
+.act-move summary strong{font-weight:600;color:#25424b}.act-move .am-how{display:block;color:#5d7a84;margin:4px 0 6px 12px}
+.act-move .am-caution{display:block;color:#a05a1c;margin:0 0 6px 12px}
+.act-note{font-size:.76rem;color:#5d7a84;background:#f4f9fa;border:1px solid #e1eef1;border-radius:10px;padding:9px 12px;margin:10px 0}
+.act-warn{font-size:.74rem;color:#8a4b14;background:#fff6ec;border:1px solid #f3dcc2;border-radius:10px;padding:9px 12px;margin:10px 0}
 .plan-challenge{background:var(--green-light);border:1px solid #bfe8d3;color:#1f7a50;border-radius:10px;padding:9px 12px;font-size:.8rem;margin:10px 0}
 .plan-sched-row .ps-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .plan-sched-row .ps-sub{display:block;font-size:.74rem;color:var(--slate-light);font-weight:400}
@@ -1817,6 +1823,11 @@ nav::-webkit-scrollbar{display:none;}
         <div id="sumTimeline"></div>
       </section>
     </div>
+
+    <section class="card mb" id="todayPlanActivityCard">
+      <div class="card-header"><div class="card-title">Today's Activity</div><button class="plan-mini-button" type="button" onclick="planCat='activity';renderPlanWeek();goToPlan('week')">View weekly plan</button></div>
+      <div id="todayActivityContent"></div>
+    </section>
 
     <section class="card mb featured-card" id="featuredCard" hidden>
       <img src="assets/nona_avatar1.png" alt="Nona" class="featured-ava">
@@ -2365,7 +2376,7 @@ var HubData = (function(){
       case 'journal': e.text=r.label||''; break;
       case 'sleep': e.bedtime=d.bedtime||'22:30'; e.wake=d.wake||'06:30'; e.quality=+d.quality||3; e.notes=d.notes||''; break;
       case 'meal': e.time=r.time||''; e.label=r.label||''; e.meal=d.meal_label||d.meal||''; e.planned=!!d.planned; e.plan_id=d.plan_id; e.day_index=d.day_index; e.slot_meal=d.meal; break;
-      case 'exercise': e.type=d.type||'cardio'; e.activity=r.label||'Exercise'; e.mins=+r.value||0; e.intensity=d.intensity||'Moderate'; break;
+      case 'exercise': e.type=d.type||'cardio'; e.activity=r.label||'Exercise'; e.mins=+r.value||0; e.intensity=d.intensity||'Moderate'; e.planned=!!d.planned; e.plan_id=d.plan_id; e.day_index=d.day_index; e.session_id=d.session_id; break;
       case 'mood': e.level=+r.value||3; break;
       case 'done': e.ref_type=d.ref_type; e.ref_id=d.ref_id; e.label=r.label||''; break;
       case 'medfood': s.medfoods[e.date]=(d.items||[]).map(Number); return;
@@ -2380,7 +2391,7 @@ var HubData = (function(){
     if(type==='journal') x.label=e.text;
     if(type==='sleep') x.data={bedtime:e.bedtime,wake:e.wake,quality:e.quality,notes:e.notes||''};
     if(type==='meals'){ x.time=e.time; x.label=e.label; x.data=e.planned?{meal:e.slot_meal,meal_label:e.meal,planned:true,plan_id:e.plan_id,day_index:e.day_index}:{meal:String(e.meal||'').toLowerCase(),meal_label:e.meal}; }
-    if(type==='exercises'){ x.value=e.mins; x.label=e.activity; x.data={type:e.type,intensity:e.intensity}; }
+    if(type==='exercises'){ x.value=e.mins; x.label=e.activity; x.data=e.planned?{type:e.type,intensity:e.intensity,planned:true,plan_id:e.plan_id,day_index:e.day_index,session_id:e.session_id}:{type:e.type,intensity:e.intensity}; }
     if(type==='mood') x.value=e.level;
     if(type==='done'){ x.label=e.label; x.data={ref_type:e.ref_type,ref_id:e.ref_id}; }
     return x;
@@ -2908,6 +2919,7 @@ var HUB_GUIDES = [
     { id: 'liam',   name: 'Liam',   status: 'Talking with Liam: mindfulness and stress' }
 ];
 var HubPlan = null, HubGoals = null, _hubStarted = false, _hubFeatured = null;
+var HubActivity = null;   // 12-01a: Dundee's Activity Plan (get-activity-plan → activity_plan_page, SQL 21e)
 
 // ---- Sidebar: the four guides and the chat ----
 function showGuidePanel(guideId) {
@@ -3048,6 +3060,7 @@ function renderPlanWeek() {
     cb.innerHTML = cats.map(function (c) { return '<button type="button" class="' + (c[0] === planCat ? 'active' : '') + '" data-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('');
     cb.querySelectorAll('[data-cat]').forEach(function (b) { b.onclick = function () { planCat = b.dataset.cat; renderPlanWeek(); }; });
     var body = document.getElementById('planWeekBody');
+    if (planCat === 'activity') { renderActivityWeek(body); return; }   // 12-01a
     if (planCat !== 'meal') {
         var g = planCat === 'activity' ? 'dundee' : 'liam', t = GUIDE_PANELS[g].tabs[0], a = GUIDE_AVATARS[g];
         body.innerHTML = '<div class="plan-empty guide-soon"><img src="' + a.src + '" alt="' + a.alt + '"><div><h4>' + t.title + '</h4><p>' + t.body + '</p>' +
@@ -3096,6 +3109,116 @@ function renderShopping() {
         html += '<label><input type="checkbox"> ' + esc(r.item || r.name || '') + (r.amount ? '<small>' + esc(r.amount) + '</small>' : '') + '</label>';
     });
     return html + '</div>';
+}
+
+
+// ---- Activity plan (Dundee; get-activity-plan → activity_plan_page, SQL 21e). 12-01a ----
+async function refreshActivityPlan() {
+    var userId = window.MWClient && window.MWClient.getUserId();
+    if (!userId) return;
+    try {
+        var r = await fetch(MP_URL + 'get-activity-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: userId }) });
+        var d = await r.json();
+        if (d && d.success) HubActivity = d;
+    } catch (e) { console.warn('Activity plan load failed', e); }
+    renderTodayActivity();
+    if (planCat === 'activity') renderPlanWeek();
+}
+function actDayIndex() {
+    if (!HubActivity || !HubActivity.has_plan || !HubActivity.starts_on) return null;
+    return Math.round((new Date(today() + 'T12:00:00') - new Date(String(HubActivity.starts_on).slice(0, 10) + 'T12:00:00')) / 864e5);
+}
+function actDay(i) { return HubActivity && (HubActivity.days || []).find(function (d) { return d.day_index === i; }); }
+function actDate(i) { return addDays(String(HubActivity.starts_on).slice(0, 10), i); }
+var ACT_LABEL = { aerobic: 'Cardio', strength: 'Strength', interval: 'Intervals', balance: 'Balance', flexibility: 'Stretch', rest: 'Rest' };
+var ACT_MAIN = ['aerobic', 'strength', 'interval'];
+function actTitle(s) {
+    if (s.type === 'aerobic' && s.moves && s.moves[0]) return s.moves[0].name + ', ' + (s.moves[0].dose || (s.minutes + ' minutes'));
+    if (s.type === 'interval' && s.timing) return 'Intervals: ' + s.timing.on_seconds + 's on, ' + s.timing.off_seconds + 's easy, ' + (s.timing.rounds) + ' rounds';
+    return ACT_LABEL[s.type] + ' \u00B7 ' + s.minutes + ' min';
+}
+function actMovesHtml(s) {
+    if (s.type === 'aerobic') return '';
+    return (s.moves || []).map(function (m) {
+        return '<details class="act-move"><summary><strong>' + esc(m.name) + '</strong>' + (m.dose ? ' \u00B7 ' + esc(m.dose) : '') + '</summary>' +
+            '<span class="am-how">' + esc(m.how_to || '') + '</span>' + (m.caution && !/^None listed/.test(m.caution) ? '<span class="am-caution">' + esc(m.caution) + '</span>' : '') + '</details>';
+    }).join('');
+}
+function actDoneEntry(sid) { return (state.exercises || []).find(function (e) { return e.planned && String(e.session_id) === String(sid); }); }
+function actDoneBtn(s) {
+    if (ACT_MAIN.indexOf(s.type) < 0) return '';
+    var on = !!actDoneEntry(s.session_id);
+    return '<button type="button" class="plan-mini-button' + (on ? ' is-done' : '') + '" data-act-done="' + s.session_id + '">' + (on ? '&#10003; Done' : 'Done') + '</button>';
+}
+// Done on a planned session: logs it as a Hub exercise entry (planned, with the session); tap again to undo.
+function toggleActivityDone(sid) {
+    var ex = actDoneEntry(sid);
+    if (ex) { HubData.remove('exercises', ex.id); }
+    else {
+        var s = null; (HubActivity.days || []).forEach(function (d) { (d.sessions || []).forEach(function (x) { if (String(x.session_id) === String(sid)) s = x; }); });
+        if (!s) return;
+        var label = s.type === 'aerobic' && s.moves && s.moves[0] ? s.moves[0].name : ACT_LABEL[s.type] + ' session';
+        HubData.add('exercises', { date: today(), type: s.type === 'strength' ? 'resistance' : 'cardio', activity: label, mins: s.minutes || 0,
+            intensity: s.type === 'interval' ? 'High' : (HubActivity.ceiling === 'light' ? 'Light' : 'Moderate'),
+            planned: true, plan_id: HubActivity.plan_id, day_index: actDayIndex(), session_id: s.session_id });
+    }
+    renderAll(); renderPlanAll();
+}
+function actSessionsHtml(d, withDone) {
+    if (!d) return '<div class="empty-state">Nothing planned.</div>';
+    if (d.rest) return '<div class="today-meal-row"><div><small>Rest day</small><strong>Rest helps your body get stronger.</strong><span class="tm-extra">A gentle walk is fine if you feel like it.</span></div></div>';
+    return (d.sessions || []).map(function (s) {
+        return '<div class="today-meal-row"><div><small>' + ACT_LABEL[s.type] + (s.minutes ? ' \u00B7 ' + s.minutes + ' min' : '') + '</small><strong>' + esc(actTitle(s)) + '</strong>' +
+            (s.effort ? '<span class="tm-extra">' + esc(s.effort) + '</span>' : '') + actMovesHtml(s) + '</div>' +
+            (withDone ? '<div class="tm-btns">' + actDoneBtn(s) + '</div>' : '') + '</div>';
+    }).join('');
+}
+function wireActButtons(box) {
+    box.querySelectorAll('[data-act-done]').forEach(function (b) { b.onclick = function () { toggleActivityDone(b.dataset.actDone); }; });
+    box.querySelectorAll('[data-act-ask]').forEach(function (b) { b.onclick = function () { askGuide('dundee', b.dataset.actAsk, true); }; });
+}
+function renderTodayActivity() {
+    var box = document.getElementById('todayActivityContent'); if (!box) return;
+    if (!HubActivity || !HubActivity.has_plan) {
+        box.innerHTML = '<div class="plan-empty">No activity plan yet. Dundee can build you a week of movement around your goals.' +
+            '<br><button class="mp-btn" data-act-ask="Can you make me an activity plan?">Ask Dundee for an activity plan</button></div>';
+        wireActButtons(box); return;
+    }
+    var i = actDayIndex(), len = HubActivity.length_days || 7;
+    if (i < 0) { box.innerHTML = '<div class="plan-empty">Your activity plan starts ' + fmtDate(actDate(0)) + '.</div>'; return; }
+    if (i >= len) {
+        box.innerHTML = '<div class="plan-empty">This week\u2019s activity plan is done. Tell Dundee how it went and he\u2019ll set up your next week.' +
+            '<br><button class="mp-btn" data-act-ask="Review my week">Review my week with Dundee</button></div>';
+        wireActButtons(box); return;
+    }
+    box.innerHTML = actSessionsHtml(actDay(i), true);
+    wireActButtons(box);
+}
+var actSel = null;
+function renderActivityWeek(body) {
+    if (!HubActivity || !HubActivity.has_plan) {
+        body.innerHTML = '<div class="plan-empty">No activity plan yet. Dundee builds a week of movement from your health assessment, what you enjoy and what you have at home.' +
+            '<br><button class="mp-btn" data-act-ask="Can you make me an activity plan?">Ask Dundee for an activity plan</button></div>';
+        wireActButtons(body); return;
+    }
+    var len = HubActivity.length_days || 7, ti = actDayIndex();
+    if (actSel == null || actSel >= len) actSel = (ti != null && ti >= 0 && ti < len) ? ti : 0;
+    var days = '';
+    for (var i = 0; i < len; i++) {
+        var dt = actDate(i), dd = actDay(i);
+        days += '<button type="button" class="' + (i === actSel ? 'active' : '') + '" data-act-day="' + i + '">' + dayShort(dt) + '<small>' + (dd && dd.rest ? 'Rest' : fmtDate(dt)) + '</small></button>';
+    }
+    body.innerHTML = '<div class="act-note">' + esc(HubActivity.summary || '') + '. ' + esc(HubActivity.step_up_note || '') + '</div>' +
+        '<div class="plan-days">' + days + '</div><div style="font-size:.82rem;color:#607c85;margin:8px 0">Day ' + (actSel + 1) + ' \u00B7 ' +
+        new Date(actDate(actSel) + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div>' +
+        actSessionsHtml(actDay(actSel), actSel === ti) +
+        (actDay(actSel) && !actDay(actSel).rest ? '<div class="act-note">' + esc(((actDay(actSel).sessions || [])[0] || {}).warm || '') + '</div>' : '') +
+        '<div class="act-warn">' + esc(HubActivity.warning_signs || '') + '</div>' +
+        '<div class="plan-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px">' +
+        '<button type="button" class="mp-btn secondary" data-act-ask="Review my week">Review my week</button></div>';
+    body.querySelectorAll('[data-act-day]').forEach(function (b) { b.onclick = function () { actSel = +b.dataset.actDay; renderPlanWeek(); }; });
+    wireActButtons(body);
 }
 
 // ---- Goals (Member_Focus panels, Maggie) ----
@@ -3156,7 +3279,7 @@ function renderTodayFocus() {
     card.hidden = !rows.length;
     document.getElementById('todayFocus').innerHTML = rows.join('');
 }
-function renderPlanAll() { renderTodayMeals(); renderPlanWeek(); renderNutritionPlan(); renderTodayFocus(); renderSummary(); }
+function renderPlanAll() { renderTodayMeals(); renderTodayActivity(); renderPlanWeek(); renderNutritionPlan(); renderTodayFocus(); renderSummary(); }
 
 // ---- Featured recipe card (Nona) ----
 async function fetchFeaturedCard() {
@@ -3190,6 +3313,7 @@ function hubPageReady() {
     renderOtherGuideGoals();
     renderPlanWeek();
     refreshMealPlan();
+    refreshActivityPlan();   // 12-01a
     loadMemberPanels('maggie');
     if (localStorage.getItem('mw_intake_completed') === 'true') {
         fetchFeaturedCard();
