@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-01a | Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-01b | Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2775,6 +2775,7 @@ function renderSummary(){
   state.steps.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#29a4c4',lbl:esc(e.label)+' \u2014 '+e.value.toLocaleString()+' steps'}); });
   state.water.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#3db8d8',lbl:'+'+e.value+' oz water'}); });
   state.meals.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#2eaa6e',lbl:esc(e.meal||'Meal')+' \u2014 '+esc(e.label)}); });
+  state.exercises.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#e07b2a',lbl:esc(e.activity||'Exercise')+' \u2014 '+e.mins+' min'+(e.planned?' (from your plan)':'')}); });   // 12-01b: exercise in the timeline
   var tm=function(s){ var m=String(s).match(/(\d+):(\d+)\s*(AM|PM)/); if(!m) return 0; return ((+m[1])%12+(m[3]==='PM'?12:0))*60+(+m[2]); };
   ev.sort(function(a,b){ return tm(a.time)-tm(b.time); });
   setHTML('sumTimeline', ev.slice(-5).map(function(e){ return '<div class="tl-entry"><div class="tl-time">'+e.time+'</div><div class="tl-dot" style="background:'+e.col+'"></div><div class="tl-content"><div class="tl-lbl">'+e.lbl+'</div></div></div>'; }).join('') || '<div class="empty-state">Nothing logged yet today.</div>');
