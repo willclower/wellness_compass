@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-02a | A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2945,11 +2945,58 @@ function showGuidePanel(guideId) {
     var st = document.getElementById('cpStatus');
     if (st) st.textContent = HUB_GUIDES.find(function (g) { return g.id === id; }).status;
 }
-function openChat() { document.getElementById('compassSide').classList.add('open'); }
+function openChat(noFollowup) {
+    document.getElementById('compassSide').classList.add('open');
+    if (!noFollowup && !_followupHold) setTimeout(checkGuideFollowup, 300);   // 12-02a
+}
+// ---- 12-02a: a guide's follow-up (guide_followup, SQL 21i): asked first when that guide's chat opens, only if one is due.
+// Once per guide per page load; never while a page button is sending a message to that guide.
+var _followupChecked = {}, _followupHold = false;
+function chatVisible() { var el = document.getElementById('compassSide'); return !!el && getComputedStyle(el).display !== 'none'; }
+async function checkGuideFollowup() {
+    var guide = window.MWClient && window.MWClient.currentAssistant;
+    var userId = window.MWClient && window.MWClient.getUserId();
+    if (!guide || !userId || _followupHold || _followupChecked[guide] || !chatVisible()) return;
+    _followupChecked[guide] = true;
+    try {
+        var r = await fetch(MP_URL + 'get-guide-followup', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: userId, guide: guide }) });
+        var t = await r.text(); if (!t || !t.trim()) return;
+        var d = JSON.parse(t);
+        if (!d || !d.success || !d.message) return;
+        var box = document.getElementById('chatMessages');
+        var m = createAssistantMsg(box); m.textContent = d.message;
+        if (Array.isArray(d.buttons) && d.buttons.length) renderSendButtons(box, d.buttons);
+        box.scrollTop = box.scrollHeight;
+    } catch (e) { console.warn('Follow-up load failed', e); }
+}
+// Buttons that send their own label, as if typed (marked as a button tap)
+function renderSendButtons(box, labels) {
+    var wrap = document.createElement('div');
+    wrap.className = 'message assistant';
+    wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px';
+    labels.forEach(function (label) {
+        var b = document.createElement('button');
+        b.textContent = label;
+        b.style.cssText = 'padding: 10px 16px; border-radius: 20px; border: 1px solid #2a7d72; background: white; color: #2a7d72; cursor: pointer; font-size: 14px; transition: all 0.2s; text-align: left; line-height: 1.4;';
+        b.addEventListener('mouseenter', function () { b.style.background = '#2a7d72'; b.style.color = 'white'; });
+        b.addEventListener('mouseleave', function () { b.style.background = 'white'; b.style.color = '#2a7d72'; });
+        b.addEventListener('click', function () {
+            wrap.remove();
+            document.getElementById('messageInput').value = label;
+            _nextFromButton = true; sendMessage();
+        });
+        wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+}
 // Open a guide's chat; with send, the message goes as if the member typed it.
 async function askGuide(guide, msg, send) {
+    if (send && msg) _followupHold = true;   // 12-02a: the page's own message goes first; the follow-up waits for the next open
     openChat();
-    if (!window.MWClient || window.MWClient.currentAssistant !== guide) await switchToAssistant(guide);
+    try {
+        if (!window.MWClient || window.MWClient.currentAssistant !== guide) await switchToAssistant(guide);
+    } finally { _followupHold = false; }
     var input = document.getElementById('messageInput');
     if (!input) return;
     if (msg) input.value = msg;
@@ -3194,6 +3241,11 @@ function renderTodayActivity() {
             '<br><button class="mp-btn" data-act-ask="Can you make me an activity plan?">Ask Dundee for an activity plan</button></div>';
         wireActButtons(box); return;
     }
+    if (HubActivity.paused) {   // 12-02a: paused while an injury settles (SQL 21i)
+        box.innerHTML = '<div class="plan-empty">' + esc(HubActivity.paused_note || 'Your plan is paused.') +
+            '<br><button class="mp-btn" data-act-ask="Feels better, ready to go">It feels better</button></div>';
+        wireActButtons(box); return;
+    }
     var i = actDayIndex(), len = HubActivity.length_days || 7;
     if (i < 0) { box.innerHTML = '<div class="plan-empty">Your activity plan starts ' + fmtDate(actDate(0)) + '.</div>'; return; }
     if (i >= len) {
@@ -3209,6 +3261,13 @@ function renderActivityWeek(body) {
     if (!HubActivity || !HubActivity.has_plan) {
         body.innerHTML = '<div class="plan-empty">No activity plan yet. Dundee builds a week of movement from your health assessment, what you enjoy and what you have at home.' +
             '<br><button class="mp-btn" data-act-ask="Can you make me an activity plan?">Ask Dundee for an activity plan</button></div>';
+        wireActButtons(body); return;
+    }
+    if (HubActivity.paused) {   // 12-02a
+        body.innerHTML = '<div class="act-note">' + esc(HubActivity.paused_note || 'Your plan is paused.') + '</div>' +
+            '<div class="act-warn">' + esc(HubActivity.warning_signs || '') + '</div>' +
+            '<div class="plan-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px">' +
+            '<button type="button" class="mp-btn" data-act-ask="Feels better, ready to go">It feels better</button></div>';
         wireActButtons(body); return;
     }
     var len = HubActivity.length_days || 7, ti = actDayIndex();
@@ -3324,6 +3383,7 @@ function hubPageReady() {
     refreshMealPlan();
     refreshActivityPlan();   // 12-01a
     loadMemberPanels('maggie');
+    setTimeout(checkGuideFollowup, 1500);   // 12-02a: only if the chat is showing
     if (localStorage.getItem('mw_intake_completed') === 'true') {
         fetchFeaturedCard();
         if (window.MWClient && window.MWClient.currentAssistant === 'nona') setTimeout(loadProactiveMessages, 2500);
@@ -3900,6 +3960,7 @@ function typewriterEffect(element, html, TYPEWRITER_SPEED, onComplete = null) {
                     }
                 }
                 messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                checkGuideFollowup();   // 12-02a
             } catch (error) {
                 switchMsg.textContent = 'Error switching assistants. Please try again.';
             }
