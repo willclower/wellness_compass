@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-01b | Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-01c | Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1694,6 +1694,10 @@ nav::-webkit-scrollbar{display:none;}
 .today-meal-row .tm-extra{font-size:.72rem;color:var(--slate-light);display:block}
 .today-meal-row .tm-btns{display:flex;gap:6px;flex-shrink:0}
 .plan-days button small{display:block;font-size:.62rem;font-weight:400;opacity:.8}
+#planWeekBody .today-meal-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #e7f0f2}
+#planWeekBody .today-meal-row div{min-width:0}
+#planWeekBody .today-meal-row small{display:block;color:#66828c;font-size:.72rem;margin-bottom:4px}
+#planWeekBody .today-meal-row strong{font-size:.85rem;line-height:1.4}
 .act-move{font-size:.76rem;color:#43606a;margin:4px 0 0 0;line-height:1.45}
 .act-move summary{cursor:pointer;list-style:none}.act-move summary::-webkit-details-marker{display:none}
 .act-move summary strong{font-weight:600;color:#25424b}.act-move .am-how{display:block;color:#5d7a84;margin:4px 0 6px 12px}
@@ -3134,10 +3138,12 @@ function actDay(i) { return HubActivity && (HubActivity.days || []).find(functio
 function actDate(i) { return addDays(String(HubActivity.starts_on).slice(0, 10), i); }
 var ACT_LABEL = { aerobic: 'Cardio', strength: 'Strength', interval: 'Intervals', balance: 'Balance', flexibility: 'Stretch', rest: 'Rest' };
 var ACT_MAIN = ['aerobic', 'strength', 'interval'];
-function actTitle(s) {
+function actTitle(s) {   // 12-01c: the small label names the kind; this line says what to do, once
+    var n = (s.moves || []).length;
     if (s.type === 'aerobic' && s.moves && s.moves[0]) return s.moves[0].name + ', ' + (s.moves[0].dose || (s.minutes + ' minutes'));
-    if (s.type === 'interval' && s.timing) return 'Intervals: ' + s.timing.on_seconds + 's on, ' + s.timing.off_seconds + 's easy, ' + (s.timing.rounds) + ' rounds';
-    return ACT_LABEL[s.type] + ' \u00B7 ' + s.minutes + ' min';
+    if (s.type === 'interval' && s.timing) return s.timing.on_seconds + ' seconds on, ' + s.timing.off_seconds + ' easy, ' + s.timing.rounds + ' rounds (about ' + s.minutes + ' minutes)';
+    if (s.type === 'flexibility') return n + ' stretches, about ' + s.minutes + ' minutes';
+    return n + ' moves, about ' + s.minutes + ' minutes';
 }
 function actMovesHtml(s) {
     if (s.type === 'aerobic') return '';
@@ -3170,7 +3176,7 @@ function actSessionsHtml(d, withDone) {
     if (!d) return '<div class="empty-state">Nothing planned.</div>';
     if (d.rest) return '<div class="today-meal-row"><div><small>Rest day</small><strong>Rest helps your body get stronger.</strong><span class="tm-extra">A gentle walk is fine if you feel like it.</span></div></div>';
     return (d.sessions || []).map(function (s) {
-        return '<div class="today-meal-row"><div><small>' + ACT_LABEL[s.type] + (s.minutes ? ' \u00B7 ' + s.minutes + ' min' : '') + '</small><strong>' + esc(actTitle(s)) + '</strong>' +
+        return '<div class="today-meal-row"><div><small>' + ACT_LABEL[s.type] + '</small><strong>' + esc(actTitle(s)) + '</strong>' +
             (s.effort ? '<span class="tm-extra">' + esc(s.effort) + '</span>' : '') + actMovesHtml(s) + '</div>' +
             (withDone ? '<div class="tm-btns">' + actDoneBtn(s) + '</div>' : '') + '</div>';
     }).join('');
