@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-01d | A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-01e | The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1700,10 +1700,10 @@ nav::-webkit-scrollbar{display:none;}
 #planWeekBody .today-meal-row strong{font-size:.85rem;line-height:1.4}
 .act-move{font-size:.76rem;color:#43606a;margin:4px 0 0 0;line-height:1.45}
 .act-move summary{cursor:pointer;list-style:none}.act-move summary::-webkit-details-marker{display:none}
-.act-move summary strong{font-weight:600;color:#25424b}.act-move .am-how{display:block;color:#5d7a84;margin:4px 0 6px 12px}
-.act-move .am-q{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1.5px solid #1b7a8c;color:#1b7a8c;font-size:.66rem;font-weight:700;margin-left:6px;vertical-align:1px}
+.act-move summary strong{font-weight:600;color:#25424b}.act-move .am-how{display:block;color:#5d7a84;margin:4px 0 6px 23px}
+.act-move .am-q{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1.5px solid #1b7a8c;color:#1b7a8c;font-size:.66rem;font-weight:700;margin-right:7px;vertical-align:1px}
 .act-move[open] .am-q{background:#1b7a8c;color:#fff}
-.act-move .am-caution{display:block;color:#a05a1c;margin:0 0 6px 12px}
+.act-move .am-caution{display:block;color:#a05a1c;margin:0 0 6px 23px}
 .act-note{font-size:.76rem;color:#5d7a84;background:#f4f9fa;border:1px solid #e1eef1;border-radius:10px;padding:9px 12px;margin:10px 0}
 .act-warn{font-size:.74rem;color:#8a4b14;background:#fff6ec;border:1px solid #f3dcc2;border-radius:10px;padding:9px 12px;margin:10px 0}
 .plan-challenge{background:var(--green-light);border:1px solid #bfe8d3;color:#1f7a50;border-radius:10px;padding:9px 12px;font-size:.8rem;margin:10px 0}
@@ -3150,7 +3150,7 @@ function actTitle(s) {   // 12-01c: the small label names the kind; this line sa
 function actMovesHtml(s) {
     if (s.type === 'aerobic') return '';
     return (s.moves || []).map(function (m) {
-        return '<details class="act-move"><summary title="How to do it"><strong>' + esc(m.name) + '</strong>' + (m.dose ? ' \u00B7 ' + esc(m.dose) : '') + '<span class="am-q" aria-label="How to do it">?</span></summary>' +
+        return '<details class="act-move"><summary title="How to do it"><span class="am-q" aria-label="How to do it">?</span><strong>' + esc(m.name) + '</strong>' + (m.dose ? ' \u00B7 ' + esc(m.dose) : '') + '</summary>' +
             '<span class="am-how">' + esc(m.how_to || '') + '</span>' + (m.caution && !/^None listed/.test(m.caution) ? '<span class="am-caution">' + esc(m.caution) + '</span>' : '') + '</details>';
     }).join('');
 }
