@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-02c | My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-02d | The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1713,6 +1713,12 @@ nav::-webkit-scrollbar{display:none;}
 .plan-empty .mp-btn{margin-top:10px}
 .shop-sec{font-size:.72rem;font-weight:800;color:var(--blue-deeper);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px}
 .plan-shop label small{color:var(--slate-light);margin-left:4px}
+.shop-overlay-box{background:#fff;border-radius:16px;width:min(560px,100%);padding:18px 18px 22px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.shop-overlay-box .shop-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shop-overlay-box .shop-head h3{margin:0;font-size:1.05rem;color:var(--blue-deeper)}
+.shop-overlay-box label{display:flex;gap:9px;align-items:baseline;padding:8px 2px;border-bottom:1px solid #edf3f4;font-size:.86rem;cursor:pointer}
+.shop-overlay-box label.got{color:var(--slate-light);text-decoration:line-through}
+.shop-overlay-box label small{color:var(--slate-light);margin-left:auto;white-space:nowrap}
 .goals-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:900px){.goals-cols{grid-template-columns:1fr}}
 .goals-h{font-size:.82rem;color:var(--blue-deeper);margin:4px 0 8px;text-transform:uppercase;letter-spacing:.5px}
@@ -2241,6 +2247,13 @@ nav::-webkit-scrollbar{display:none;}
 <button class="cp-toggle-mobile" id="cpOpenMobile" type="button">Chat with your guides</button>
 
 <!-- RECIPE VIEW (opens over the page; Nona's recipes, saved and history) -->
+<div class="recipe-overlay" id="shopOverlay" aria-hidden="true">
+  <div class="shop-overlay-box" role="dialog" aria-modal="true" aria-label="Shopping list">
+    <div class="shop-head"><h3>&#128722; Shopping list</h3><button type="button" class="plan-mini-button" id="shopClose">Close</button></div>
+    <div style="font-size:.76rem;color:#66818b;margin-top:4px">For this week&rsquo;s meals, by store section. Tick items as you go.</div>
+    <div id="shopBody"></div>
+  </div>
+</div>
 <div class="recipe-overlay" id="recipeOverlay" aria-hidden="true">
   <div class="recipe-overlay-box" role="dialog" aria-modal="true" aria-label="Recipe">
     <div class="guide-panel" id="panel-nona">
@@ -2834,6 +2847,7 @@ function navToTab(id){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function goToPlan(part){
+  if(part==='shop'){ openShop(); return; }   // 12-02d: the list opens over the page, wherever they are
   navToTab('goals');
   var target={week:'myWeekView',goals:'myGoalsView',targets:'trackingTargets',shop:'planShop'}[part];
   if(target) setTimeout(function(){ var e=el(target); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); },60);
@@ -3147,24 +3161,43 @@ function renderPlanWeek() {
         '<button type="button" class="mp-btn secondary" data-plan-ask="Make a new plan">Make a new plan</button>' +
         (HubPlan.same_breakfast
             ? '<button type="button" class="mp-btn secondary" data-plan-ask="Mix it up again">Vary my breakfasts again</button>'
-            : '<button type="button" class="mp-btn secondary" data-plan-ask="Same breakfast every day">Same breakfast every day</button>') + '</div>';
+            : '<button type="button" class="mp-btn secondary" data-plan-ask="Same breakfast every day">Same breakfast every day</button>') +
+        ((HubPlan.shopping || []).length ? '<button type="button" class="mp-btn" onclick="openShop()">&#128722; Shopping list (' + HubPlan.shopping.length + ' items)</button>' : '') + '</div>';   // 12-02d
     body.innerHTML = ch + '<div class="plan-days">' + days + '</div><div style="font-size:.82rem;color:#607c85;margin:8px 0">Day ' + (planSel + 1) + ' \u00B7 ' +
-        new Date(planDate(planSel) + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div>' + rows + acts + renderShopping();
+        new Date(planDate(planSel) + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div>' + rows + acts;   // 12-02d: the shopping list opens over the page (openShop)
     body.querySelectorAll('[data-plan-ask]').forEach(function (b) { b.onclick = function () { askGuide('maggie', b.dataset.planAsk, true); }; });
     body.querySelectorAll('[data-day]').forEach(function (b) { b.onclick = function () { planSel = +b.dataset.day; renderPlanWeek(); }; });
     wirePlanButtons(body);
 }
+// 12-02d (Will 12-02): the shopping list opens over the page; ticks are kept in this browser for this plan only.
+function shopKey() { return 'mw_shop_' + (HubPlan && HubPlan.plan_id ? HubPlan.plan_id : 'none'); }
+function shopTicks() { try { return JSON.parse(localStorage.getItem(shopKey()) || '{}') || {}; } catch (e) { return {}; } }
 function renderShopping() {
     var rows = (HubPlan && HubPlan.shopping) || [];
-    if (!rows.length) return '';
-    var html = '<div class="plan-shop" id="planShop"><strong>Shopping List</strong><div style="font-size:.73rem;color:#66818b;margin-top:4px">For this week\u2019s meals, by store section</div>', last = null;
-    rows.forEach(function (r) {
-        var sec = r.section || '';
+    if (!rows.length) return '<p class="mp-muted">No shopping list yet. It comes with your meal plan.</p>';
+    var got = shopTicks(), html = '', last = null;
+    rows.forEach(function (r, i) {
+        var sec = r.section || '', name = r.item || r.name || '', k = sec + '|' + name, on = !!got[k];
         if (sec !== last) { html += '<div class="shop-sec">' + esc(sec) + '</div>'; last = sec; }
-        html += '<label><input type="checkbox"> ' + esc(r.item || r.name || '') + (r.amount ? '<small>' + esc(r.amount) + '</small>' : '') + '</label>';
+        html += '<label class="' + (on ? 'got' : '') + '"><input type="checkbox" data-shop="' + esc(k) + '"' + (on ? ' checked' : '') + '> <span>' + esc(name) + '</span>' +
+            (r.amount ? '<small>' + esc(r.amount) + '</small>' : '') + '</label>';
     });
-    return html + '</div>';
+    return html;
 }
+function openShop() {
+    var o = document.getElementById('shopOverlay'), b = document.getElementById('shopBody');
+    b.innerHTML = renderShopping();
+    b.querySelectorAll('[data-shop]').forEach(function (cb) {
+        cb.onchange = function () {
+            var got = shopTicks();
+            if (cb.checked) got[cb.dataset.shop] = 1; else delete got[cb.dataset.shop];
+            try { localStorage.setItem(shopKey(), JSON.stringify(got)); } catch (e) {}
+            cb.parentNode.classList.toggle('got', cb.checked);
+        };
+    });
+    o.classList.add('open'); o.setAttribute('aria-hidden', 'false');
+}
+function closeShop() { var o = document.getElementById('shopOverlay'); o.classList.remove('open'); o.setAttribute('aria-hidden', 'true'); }
 
 
 // ---- Activity plan (Dundee; get-activity-plan → activity_plan_page, SQL 21e). 12-01a ----
@@ -3440,6 +3473,8 @@ function refreshTrackers() {
     document.getElementById('cpOpenMobile').onclick = openChat;
     document.getElementById('cpCloseMobile').onclick = function () { document.getElementById('compassSide').classList.remove('open'); };
     document.getElementById('recipeOverlay').addEventListener('click', function (e) { if (e.target.id === 'recipeOverlay') closeRecipeView(); });
+    document.getElementById('shopOverlay').addEventListener('click', function (e) { if (e.target.id === 'shopOverlay') closeShop(); });   // 12-02d
+    document.getElementById('shopClose').onclick = closeShop;
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeRecipeView(); closeModal(); } });
     document.getElementById('firstTime').hidden = !HUB_FIRST_TIME;
     document.getElementById('returning').hidden = HUB_FIRST_TIME;
