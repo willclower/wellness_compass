@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-02b | Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-02c | My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2213,6 +2213,7 @@ nav::-webkit-scrollbar{display:none;}
   </section>
   <section id="myGoalsView" class="plan-section">
     <div class="card-header"><h3>My Goals</h3></div>
+    <div class="plan-cat" id="goalCategories"></div>
     <div class="goals-cols">
       <div><h4 class="goals-h">What I'm working on</h4><div id="goalsWorking"><p class="mp-muted">Loading&hellip;</p></div></div>
       <div><h4 class="goals-h">How I'm doing</h4><div id="goalsDoing"></div></div>
@@ -3293,6 +3294,10 @@ function renderActivityWeek(body) {
 }
 
 // ---- Goals (Member_Focus panels, Maggie) ----
+// 12-02c: My Goals tabs, one per guide (Will 12-02: less clutter, like My Weekly Schedule). Each guide's Member_Focus panels
+// are kept apart; Today's focus reads Maggie's and Dundee's goals.
+var goalsTab = 'maggie', HubGoalsBy = {};
+var GOAL_TABS = [['maggie', 'Eating', 'Maggie'], ['dundee', 'Activity', 'Dundee'], ['liam', 'Mindfulness', 'Liam']];
 async function loadMemberPanels(guideId) {
     var userId = window.MWClient && window.MWClient.getUserId();
     if (!userId) return;
@@ -3303,21 +3308,41 @@ async function loadMemberPanels(guideId) {
         data = await r.json();
     } catch (e) { console.warn('Member panels failed', e); return; }
     if (!data || !data.success) return;
-    HubGoals = data;
-    var w = document.getElementById('goalsWorking'), dg = document.getElementById('goalsDoing'), sp = document.getElementById('goalsSupport');
-    if (!data.has_hra) {
-        w.innerHTML = '<div class="mp-card"><p>Once your health assessment is in, Maggie will set this up with you.</p></div>';
-        dg.innerHTML = ''; sp.innerHTML = mpSupport(data, 'Maggie');
-    } else {
-        w.innerHTML = mpWorking(data, guideId, 'Maggie') +
-            '<button class="mp-btn secondary" onclick="askGuide(\'maggie\',\'\',false)">Talk to Maggie about my goals</button>';
-        dg.innerHTML = mpDoing(data);
-        sp.innerHTML = mpSupport(data, 'Maggie');
-    }
-    mpWire(document.getElementById('myGoalsView'), data, guideId);
+    HubGoalsBy[guideId] = data;
+    if (guideId === 'maggie') HubGoals = data;
+    if (guideId === goalsTab) renderGoalsTab();
     renderTodayFocus();
 }
+function renderGoalsTab() {
+    var cb = document.getElementById('goalCategories');
+    cb.innerHTML = GOAL_TABS.map(function (t) { return '<button type="button" class="' + (t[0] === goalsTab ? 'active' : '') + '" data-gtab="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+    cb.querySelectorAll('[data-gtab]').forEach(function (b) { b.onclick = function () { goalsTab = b.dataset.gtab; renderGoalsTab(); }; });
+    var w = document.getElementById('goalsWorking'), dg = document.getElementById('goalsDoing'), sp = document.getElementById('goalsSupport');
+    var tab = GOAL_TABS.find(function (t) { return t[0] === goalsTab; }), name = tab[2];
+    var support = HubGoalsBy[goalsTab] || HubGoalsBy.maggie;   // My support is the same for every guide
+    sp.innerHTML = support ? mpSupport(support, name) : '';
+    if (goalsTab === 'liam') {
+        var t0 = GUIDE_PANELS.liam.tabs[0], a = GUIDE_AVATARS.liam;
+        w.innerHTML = '<div class="plan-goal"><div class="guide-soon"><img src="' + a.src + '" alt="' + a.alt + '"><div><h4>' + a.alt + '</h4><p>' + t0.body + '</p></div></div></div>';
+        dg.innerHTML = '';
+        if (support) mpWire(document.getElementById('myGoalsView'), support, 'maggie');
+        return;
+    }
+    var data = HubGoalsBy[goalsTab];
+    if (!data) { w.innerHTML = '<p class="mp-muted">Loading&hellip;</p>'; dg.innerHTML = ''; loadMemberPanels(goalsTab); return; }
+    if (!data.has_hra) {
+        w.innerHTML = '<div class="mp-card"><p>Once your health assessment is in, ' + name + ' will set this up with you.</p></div>';
+        dg.innerHTML = '';
+    } else {
+        w.innerHTML = mpWorking(data, goalsTab, name) +
+            '<button class="mp-btn secondary" onclick="askGuide(\'' + goalsTab + '\',\'\',false)">Talk to ' + name + ' about my goals</button>';
+        dg.innerHTML = mpDoing(data);
+    }
+    mpWire(document.getElementById('myGoalsView'), data, goalsTab);
+}
 function renderOtherGuideGoals() {
+    document.getElementById('otherGuideGoals').innerHTML = '';   // 12-02c: each guide's goals are a My Goals tab now
+    if (true) return;
     document.getElementById('otherGuideGoals').innerHTML = ['dundee', 'liam'].map(function (g) {
         var t = GUIDE_PANELS[g].tabs[0], a = GUIDE_AVATARS[g];
         return '<div class="plan-goal"><div class="guide-soon"><img src="' + a.src + '" alt="' + a.alt + '"><div><h4>' + a.alt + '</h4><p>' + t.body + '</p></div></div></div>';
@@ -3336,11 +3361,14 @@ function renderTodayFocus() {
         rows.push('<div class="focus-row"><span class="fr-ico">&#127919;</span><span class="fr-txt"><strong>' + esc(c.title) + '</strong><small>Your eating challenge' +
             (['breakfast', 'lunch', 'dinner'].indexOf(c.meal) >= 0 ? ', at ' + c.meal : '') + '</small></span>' + focusDone('challenge', c.title, c.title) + '</div>');
     });
-    var goals = (HubGoals && HubGoals.working_on && HubGoals.working_on.goals) || [];
-    goals.forEach(function (g) {
-        rows.push('<div class="focus-row"><span class="fr-ico">&#11088;</span><span class="fr-txt"><strong>' + esc(g.label) + '</strong>' +
-            (g.reason ? '<small>' + esc(g.reason) + '</small>' : '') + '</span>' + focusDone('goal', g.item_key || g.label, g.label) +
-            '<button type="button" class="plan-mini-button" onclick="askGuide(\'maggie\',\'\',false)">Talk to Maggie</button></div>');
+    [['maggie', 'Maggie'], ['dundee', 'Dundee']].forEach(function (gd) {   // 12-02c: Dundee's goals too
+        var src = gd[0] === 'maggie' ? HubGoals : HubGoalsBy.dundee;
+        var goals = (src && src.working_on && src.working_on.goals) || [];
+        goals.forEach(function (g) {
+            rows.push('<div class="focus-row"><span class="fr-ico">&#11088;</span><span class="fr-txt"><strong>' + esc(g.label) + '</strong>' +
+                (g.reason ? '<small>' + esc(g.reason) + '</small>' : '') + '</span>' + focusDone('goal', g.item_key || g.label, g.label) +
+                '<button type="button" class="plan-mini-button" onclick="askGuide(\'' + gd[0] + '\',\'\',false)">Talk to ' + gd[1] + '</button></div>');
+        });
     });
     var card = document.getElementById('todayFocusCard');
     document.getElementById('todayFocus').onclick = function (e) {
@@ -3386,6 +3414,7 @@ function hubPageReady() {
     refreshMealPlan();
     refreshActivityPlan();   // 12-01a
     loadMemberPanels('maggie');
+    loadMemberPanels('dundee');   // 12-02c: his goals on Today and the Activity tab
     setTimeout(checkGuideFollowup, 1500);   // 12-02a: only if the chat is showing
     if (localStorage.getItem('mw_intake_completed') === 'true') {
         fetchFeaturedCard();
@@ -3395,7 +3424,7 @@ function hubPageReady() {
 // After each Maggie reply: plan, goals and (11-26a) the trackers, since she can add entries to the Health Hub from chat.
 function hubAfterMaggieReply() { refreshMealPlan(); loadMemberPanels('maggie'); refreshTrackers(); }
 // 12-01f: after each Dundee reply: his plan can be built or replaced from chat, and he can add entries to the Health Hub
-function hubAfterDundeeReply() { refreshActivityPlan(); refreshTrackers(); }
+function hubAfterDundeeReply() { refreshActivityPlan(); refreshTrackers(); loadMemberPanels('dundee'); }   // 12-02c: goals
 function refreshTrackers() {
     if (HubData.mode() !== 'live') return;
     HubData.load({ mode: 'live', userId: window.MWClient.getUserId(), keepOnFail: true }).then(function (st) {
