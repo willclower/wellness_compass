@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-02d | The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-02e | My Support is its own section on My Plan, after My Goals (shown once, not on every goals tab). 12-02d: The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2225,7 +2225,9 @@ nav::-webkit-scrollbar{display:none;}
       <div><h4 class="goals-h">How I'm doing</h4><div id="goalsDoing"></div></div>
     </div>
     <div class="plan-cardgrid" id="otherGuideGoals" style="margin-top:12px"></div>
-    <h4 class="goals-h" style="margin-top:16px">My support</h4>
+  </section>
+  <section id="mySupportView" class="plan-section">
+    <div class="card-header"><h3>My Support</h3></div>
     <div id="goalsSupport"></div>
   </section>
   <section id="trackingTargets" class="plan-section tracking-targets"></section>
@@ -3342,23 +3344,27 @@ async function loadMemberPanels(guideId) {
     } catch (e) { console.warn('Member panels failed', e); return; }
     if (!data || !data.success) return;
     HubGoalsBy[guideId] = data;
-    if (guideId === 'maggie') HubGoals = data;
+    if (guideId === 'maggie') { HubGoals = data; renderSupport(); }
     if (guideId === goalsTab) renderGoalsTab();
     renderTodayFocus();
+}
+// 12-02e (Will 12-02): My Support is its own section, once for every guide (health checks, programs, care team)
+function renderSupport() {
+    var d = HubGoalsBy.maggie, sp = document.getElementById('goalsSupport');
+    if (!d || !sp) return;
+    sp.innerHTML = mpSupport(d, 'Your guides');
+    mpWire(document.getElementById('mySupportView'), d, 'maggie');
 }
 function renderGoalsTab() {
     var cb = document.getElementById('goalCategories');
     cb.innerHTML = GOAL_TABS.map(function (t) { return '<button type="button" class="' + (t[0] === goalsTab ? 'active' : '') + '" data-gtab="' + t[0] + '">' + t[1] + '</button>'; }).join('');
     cb.querySelectorAll('[data-gtab]').forEach(function (b) { b.onclick = function () { goalsTab = b.dataset.gtab; renderGoalsTab(); }; });
-    var w = document.getElementById('goalsWorking'), dg = document.getElementById('goalsDoing'), sp = document.getElementById('goalsSupport');
+    var w = document.getElementById('goalsWorking'), dg = document.getElementById('goalsDoing');
     var tab = GOAL_TABS.find(function (t) { return t[0] === goalsTab; }), name = tab[2];
-    var support = HubGoalsBy[goalsTab] || HubGoalsBy.maggie;   // My support is the same for every guide
-    sp.innerHTML = support ? mpSupport(support, name) : '';
     if (goalsTab === 'liam') {
         var t0 = GUIDE_PANELS.liam.tabs[0], a = GUIDE_AVATARS.liam;
         w.innerHTML = '<div class="plan-goal"><div class="guide-soon"><img src="' + a.src + '" alt="' + a.alt + '"><div><h4>' + a.alt + '</h4><p>' + t0.body + '</p></div></div></div>';
         dg.innerHTML = '';
-        if (support) mpWire(document.getElementById('myGoalsView'), support, 'maggie');
         return;
     }
     var data = HubGoalsBy[goalsTab];
