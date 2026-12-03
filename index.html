@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-02e | My Support is its own section on My Plan, after My Goals (shown once, not on every goals tab). 12-02d: The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-03a | A target marked done (Steps, Hydration, Sleep, Stress, Mediterranean Foods), on the page or by a guide, shows in Today's Activity Timeline as "Steps goal reached" (Will 12-03). Previous 2026-12-02e | My Support is its own section on My Plan, after My Goals (shown once, not on every goals tab). 12-02d: The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2400,7 +2400,7 @@ var HubData = (function(){
       case 'meal': e.time=r.time||''; e.label=r.label||''; e.meal=d.meal_label||d.meal||''; e.planned=!!d.planned; e.plan_id=d.plan_id; e.day_index=d.day_index; e.slot_meal=d.meal; break;
       case 'exercise': e.type=d.type||'cardio'; e.activity=r.label||'Exercise'; e.mins=+r.value||0; e.intensity=d.intensity||'Moderate'; e.planned=!!d.planned; e.plan_id=d.plan_id; e.day_index=d.day_index; e.session_id=d.session_id; break;
       case 'mood': e.level=+r.value||3; break;
-      case 'done': e.ref_type=d.ref_type; e.ref_id=d.ref_id; e.label=r.label||''; break;
+      case 'done': e.ref_type=d.ref_type; e.ref_id=d.ref_id; e.label=r.label||''; e.time=r.time||''; break;
       case 'medfood': s.medfoods[e.date]=(d.items||[]).map(Number); return;
       default: return;
     }
@@ -2415,7 +2415,7 @@ var HubData = (function(){
     if(type==='meals'){ x.time=e.time; x.label=e.label; x.data=e.planned?{meal:e.slot_meal,meal_label:e.meal,planned:true,plan_id:e.plan_id,day_index:e.day_index}:{meal:String(e.meal||'').toLowerCase(),meal_label:e.meal}; }
     if(type==='exercises'){ x.value=e.mins; x.label=e.activity; x.data=e.planned?{type:e.type,intensity:e.intensity,planned:true,plan_id:e.plan_id,day_index:e.day_index,session_id:e.session_id}:{type:e.type,intensity:e.intensity}; }
     if(type==='mood') x.value=e.level;
-    if(type==='done'){ x.label=e.label; x.data={ref_type:e.ref_type,ref_id:e.ref_id}; }
+    if(type==='done'){ x.time=e.time; x.label=e.label; x.data={ref_type:e.ref_type,ref_id:e.ref_id}; }
     return x;
   }
   function post(body){
@@ -2473,7 +2473,7 @@ var HubData = (function(){
       date=date||today();
       var ex=st.done.find(function(x){ return x.date===date && x.ref_type===refType && String(x.ref_id)===String(refId); });
       if(ex){ this.remove('done', ex.id); return false; }
-      this.add('done',{date:date,ref_type:refType,ref_id:refId,label:label}); return true;
+      this.add('done',{date:date,time:nowTime(),ref_type:refType,ref_id:refId,label:label}); return true;
     }
   };
 })();
@@ -2798,6 +2798,12 @@ function renderSummary(){
   state.water.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#3db8d8',lbl:'+'+e.value+' oz water'}); });
   state.meals.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#2eaa6e',lbl:esc(e.meal||'Meal')+' \u2014 '+esc(e.label)}); });
   state.exercises.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#e07b2a',lbl:esc(e.activity||'Exercise')+' \u2014 '+e.mins+' min'+(e.planned?' (from your plan)':'')}); });   // 12-01b: exercise in the timeline
+  // 12-03a: a target marked done (on the page or by a guide), and not already reached by what was logged, shows as "<Target> goal reached"
+  tiles.forEach(function(x){
+    if(!x.dk||x.met) return;
+    var dn=state.done.find(function(e){ return e.date===d && e.ref_type===x.dk && String(e.ref_id)==='daily'; });
+    if(dn) ev.push({time:dn.time||'',col:'#2eaa6e',lbl:esc(x.lbl)+' goal reached'});
+  });
   var tm=function(s){ var m=String(s).match(/(\d+):(\d+)\s*(AM|PM)/); if(!m) return 0; return ((+m[1])%12+(m[3]==='PM'?12:0))*60+(+m[2]); };
   ev.sort(function(a,b){ return tm(a.time)-tm(b.time); });
   setHTML('sumTimeline', ev.slice(-5).map(function(e){ return '<div class="tl-entry"><div class="tl-time">'+e.time+'</div><div class="tl-dot" style="background:'+e.col+'"></div><div class="tl-content"><div class="tl-lbl">'+e.lbl+'</div></div></div>'; }).join('') || '<div class="empty-state">Nothing logged yet today.</div>');
