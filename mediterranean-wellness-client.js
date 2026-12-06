@@ -1,5 +1,5 @@
 /**
- * Mediterranean Wellness API Client  (2026-12-01a: Dundee's greeting; 2026-11-29: sends from_button when a button sent the message; 2026-11-25: sends localDate with each chat message; 2026-11-13: N16 nutrition per serving parsed from Recipe Info)
+ * Mediterranean Wellness API Client  (2026-12-07a: Liam's greeting (Will 12-07); 2026-12-01a: Dundee's greeting; 2026-11-29: sends from_button when a button sent the message; 2026-11-25: sends localDate with each chat message; 2026-11-13: N16 nutrition per serving parsed from Recipe Info)
  * Connects frontend to n8n Cloud backend
  */
 
@@ -343,7 +343,7 @@ const summarySection = text.match(/#{1,4}\s*Summary:?\s*\n+([\s\S]+?)(?=\n#{1,4}
         const greetings = {
             'nona': 'Ciao! Ready to cook something delicious today?',
             'dundee': "G'day! I'm Dundee. What's been getting you moving lately?",   // 2026-12-01a (Will)
-            'liam': 'Welcome. Let us find some peace together.',
+            'liam': "Hi, I'm Liam. How has your day been so far?",   // 2026-12-07a (Will)
             'maggie': 'Hi! Let us create a nutrition plan that works for you.'
         };
         return greetings[assistantId] || 'Hello! How can I help you today?';
