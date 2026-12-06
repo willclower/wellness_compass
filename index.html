@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-03a | A target marked done (Steps, Hydration, Sleep, Stress, Mediterranean Foods), on the page or by a guide, shows in Today's Activity Timeline as "Steps goal reached" (Will 12-03). Previous 2026-12-02e | My Support is its own section on My Plan, after My Goals (shown once, not on every goals tab). 12-02d: The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-07a | Liam step 4 (Will 12-07): Today's Practice card on the Hub; My Plan → Mindfulness Plan week from get-mindfulness-plan (SQL 22c); Done logs a planned Hub mindfulness entry (practice_id, no minutes for evening habits); My Wellbeing wheel (practices done this month by kind) with links to the Stress and Sleep trends; practices in Today's Activity Timeline; My Goals → Mindfulness tab and Today's "This Week" show Liam's goals. Previous 2026-12-03a | A target marked done (Steps, Hydration, Sleep, Stress, Mediterranean Foods), on the page or by a guide, shows in Today's Activity Timeline as "Steps goal reached" (Will 12-03). Previous 2026-12-02e | My Support is its own section on My Plan, after My Goals (shown once, not on every goals tab). 12-02d: The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1705,6 +1705,12 @@ nav::-webkit-scrollbar{display:none;}
 .act-move[open] .am-q{background:#1b7a8c;color:#fff}
 .act-move .am-caution{display:block;color:#a05a1c;margin:0 0 6px 23px}
 .act-note{font-size:.76rem;color:#5d7a84;background:#f4f9fa;border:1px solid #e1eef1;border-radius:10px;padding:9px 12px;margin:10px 0}
+.mind-tag{display:inline-block;font-size:.68rem;font-weight:600;border-radius:999px;padding:2px 8px;margin:4px 6px 0 0;background:#eef6f8;color:#1b7a8c}
+.mind-tag.longer{background:#fff6ec;color:#8a4b14}
+.mind-wheel{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:16px 0 6px}
+.mind-wheel svg{width:180px;height:180px;flex:0 0 auto}
+.mind-wheel ul{list-style:none;margin:0;padding:0;font-size:.78rem;color:#43606a;columns:2;column-gap:18px;min-width:220px;flex:1}
+.mind-wheel li{margin:0 0 6px;break-inside:avoid}.mind-wheel li b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .act-warn{font-size:.74rem;color:#8a4b14;background:#fff6ec;border:1px solid #f3dcc2;border-radius:10px;padding:9px 12px;margin:10px 0}
 .plan-challenge{background:var(--green-light);border:1px solid #bfe8d3;color:#1f7a50;border-radius:10px;padding:9px 12px;font-size:.8rem;margin:10px 0}
 .plan-sched-row .ps-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -1839,6 +1845,11 @@ nav::-webkit-scrollbar{display:none;}
     <section class="card mb" id="todayPlanActivityCard">
       <div class="card-header"><div class="card-title">Today's Activity</div><button class="plan-mini-button" type="button" onclick="planCat='activity';renderPlanWeek();goToPlan('week')">View weekly plan</button></div>
       <div id="todayActivityContent"></div>
+    </section>
+
+    <section class="card mb" id="todayPlanMindCard">
+      <div class="card-header"><div class="card-title">Today's Practice</div><button class="plan-mini-button" type="button" onclick="planCat='mind';renderPlanWeek();goToPlan('week')">View weekly plan</button></div>
+      <div id="todayMindContent"></div>
     </section>
 
     <section class="card mb featured-card" id="featuredCard" hidden>
@@ -2363,9 +2374,9 @@ var HubData = (function(){
   var URL = 'https://n8n-admin.willclower.com/webhook/';
   var MODE = 'demo', st = null, tmpId = -1, userId = null;
   var DEF_TARGETS = {steps:10000,active:30,cardio:3,resistance:2,session:30,water:64,sleep:8,bedtime:'22:30',weight:165};
-  var KIND = {steps:'steps',water:'water',weight:'weight',journal:'journal',sleep:'sleep',meals:'meal',exercises:'exercise',mood:'mood',done:'done'};
+  var KIND = {steps:'steps',water:'water',weight:'weight',journal:'journal',sleep:'sleep',meals:'meal',exercises:'exercise',mood:'mood',done:'done',mindfulness:'mindfulness'};   // 12-07a: Liam's practices
   var TYPE = {}; Object.keys(KIND).forEach(function(k){ TYPE[KIND[k]]=k; });
-  function blank(){ return {steps:[],water:[],weight:[],journal:[],sleep:[],meals:[],exercises:[],mood:[],done:[],medfoods:{},measures:{},
+  function blank(){ return {steps:[],water:[],weight:[],journal:[],sleep:[],meals:[],exercises:[],mood:[],done:[],mindfulness:[],medfoods:{},measures:{},
     targets:Object.assign({},DEF_TARGETS), self_log:false}; }
   function seed(){
     var s=blank(), r=1, id=1;
@@ -2400,6 +2411,7 @@ var HubData = (function(){
       case 'meal': e.time=r.time||''; e.label=r.label||''; e.meal=d.meal_label||d.meal||''; e.planned=!!d.planned; e.plan_id=d.plan_id; e.day_index=d.day_index; e.slot_meal=d.meal; break;
       case 'exercise': e.type=d.type||'cardio'; e.activity=r.label||'Exercise'; e.mins=+r.value||0; e.intensity=d.intensity||'Moderate'; e.planned=!!d.planned; e.plan_id=d.plan_id; e.day_index=d.day_index; e.session_id=d.session_id; break;
       case 'mood': e.level=+r.value||3; break;
+      case 'mindfulness': e.time=r.time||''; e.label=r.label||'Practice'; e.mins=(r.value==null||r.value==='')?null:+r.value; e.practice_id=d.practice_id; e.family=d.family; e.planned=!!d.planned; e.plan_id=d.plan_id; e.day_index=d.day_index; break;
       case 'done': e.ref_type=d.ref_type; e.ref_id=d.ref_id; e.label=r.label||''; e.time=r.time||''; break;
       case 'medfood': s.medfoods[e.date]=(d.items||[]).map(Number); return;
       default: return;
@@ -2415,6 +2427,7 @@ var HubData = (function(){
     if(type==='meals'){ x.time=e.time; x.label=e.label; x.data=e.planned?{meal:e.slot_meal,meal_label:e.meal,planned:true,plan_id:e.plan_id,day_index:e.day_index}:{meal:String(e.meal||'').toLowerCase(),meal_label:e.meal}; }
     if(type==='exercises'){ x.value=e.mins; x.label=e.activity; x.data=e.planned?{type:e.type,intensity:e.intensity,planned:true,plan_id:e.plan_id,day_index:e.day_index,session_id:e.session_id}:{type:e.type,intensity:e.intensity}; }
     if(type==='mood') x.value=e.level;
+    if(type==='mindfulness'){ x.time=e.time; x.label=e.label; x.value=e.mins; x.data={guide:'liam',practice_id:e.practice_id,family:e.family}; if(e.planned){ x.data.planned=true; x.data.plan_id=e.plan_id; x.data.day_index=e.day_index; } }
     if(type==='done'){ x.time=e.time; x.label=e.label; x.data={ref_type:e.ref_type,ref_id:e.ref_id}; }
     return x;
   }
@@ -2798,6 +2811,7 @@ function renderSummary(){
   state.water.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#3db8d8',lbl:'+'+e.value+' oz water'}); });
   state.meals.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#2eaa6e',lbl:esc(e.meal||'Meal')+' \u2014 '+esc(e.label)}); });
   state.exercises.filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#e07b2a',lbl:esc(e.activity||'Exercise')+' \u2014 '+e.mins+' min'+(e.planned?' (from your plan)':'')}); });   // 12-01b: exercise in the timeline
+  (state.mindfulness||[]).filter(function(e){ return e.date===d; }).forEach(function(e){ ev.push({time:e.time||'',col:'#7b6fd0',lbl:esc(e.label||'Practice')+(e.mins?' \u2014 '+e.mins+' min':'')+(e.planned?' (from your plan)':'')}); });   // 12-07a: Liam's practices
   // 12-03a: a target marked done (on the page or by a guide), and not already reached by what was logged, shows as "<Target> goal reached"
   tiles.forEach(function(x){
     if(!x.dk||x.met) return;
@@ -3138,6 +3152,7 @@ function renderPlanWeek() {
     cb.querySelectorAll('[data-cat]').forEach(function (b) { b.onclick = function () { planCat = b.dataset.cat; renderPlanWeek(); }; });
     var body = document.getElementById('planWeekBody');
     if (planCat === 'activity') { renderActivityWeek(body); return; }   // 12-01a
+    if (planCat === 'mind') { renderMindWeek(body); return; }   // 12-07a
     if (planCat !== 'meal') {
         var g = planCat === 'activity' ? 'dundee' : 'liam', t = GUIDE_PANELS[g].tabs[0], a = GUIDE_AVATARS[g];
         body.innerHTML = '<div class="plan-empty guide-soon"><img src="' + a.src + '" alt="' + a.alt + '"><div><h4>' + t.title + '</h4><p>' + t.body + '</p>' +
@@ -3334,6 +3349,124 @@ function renderActivityWeek(body) {
     wireActButtons(body);
 }
 
+// ---- Mindfulness plan (Liam; get-mindfulness-plan → mindfulness_plan_page, SQL 22c). 12-07a ----
+var HubMind = null, mindSel = null;
+var MIND_COLORS = { CB: '#29a4c4', NM: '#5b8def', WT: '#7b6fd0', DM: '#e07b2a', BP: '#e2b23a', VA: '#c46a9a', SC: '#e2737a', WD: '#3c5a99', CN: '#2eaa6e' };
+async function refreshMindPlan() {
+    var userId = window.MWClient && window.MWClient.getUserId();
+    if (!userId) return;
+    try {
+        var r = await fetch(MP_URL + 'get-mindfulness-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: userId, localDate: today() }) });
+        var d = await r.json();
+        if (d && d.success) {
+            if (!HubMind || HubMind.plan_id !== d.plan_id) mindSel = null;   // a new plan opens on today
+            HubMind = d;
+        }
+    } catch (e) { console.warn('Mindfulness plan load failed', e); }
+    renderTodayMind();
+    if (planCat === 'mind') renderPlanWeek();
+}
+function mindDayIndex() {
+    if (!HubMind || !HubMind.has_plan || !HubMind.starts_on) return null;
+    return Math.round((new Date(today() + 'T12:00:00') - new Date(String(HubMind.starts_on).slice(0, 10) + 'T12:00:00')) / 864e5);
+}
+function mindDay(i) { return HubMind && (HubMind.days || []).find(function (d) { return d.day_index === i; }); }
+function mindDate(i) { return addDays(String(HubMind.starts_on).slice(0, 10), i); }
+function mindDoneEntry(i) {
+    return (state.mindfulness || []).find(function (e) { return e.planned && String(e.plan_id) === String(HubMind.plan_id) && String(e.day_index) === String(i); });
+}
+// Done on today's practice: a planned Hub mindfulness entry (no minutes for evening habits, Will 12-07); tap again to undo.
+function toggleMindDone(i) {
+    var ex = mindDoneEntry(i);
+    if (ex) { HubData.remove('mindfulness', ex.id); }
+    else {
+        var d = mindDay(i); if (!d) return;
+        HubData.add('mindfulness', { date: today(), time: nowTime(), label: d.name, mins: d.is_habit ? null : d.minutes,
+            practice_id: d.practice_id, family: d.family, planned: true, plan_id: HubMind.plan_id, day_index: i });
+    }
+    renderAll(); renderPlanAll();
+}
+function mindRowHtml(d, i, withDone) {
+    if (!d) return '<div class="empty-state">Nothing planned.</div>';
+    var on = withDone && !!mindDoneEntry(i);
+    return '<div class="today-meal-row"><div><small>' + esc(d.family_name) + '</small><strong>' + esc(d.name) + (d.minutes ? ' · ' + d.minutes + ' minutes' : '') + '</strong>' +
+        '<details class="act-move"><summary title="How to do it"><span class="am-q" aria-label="How to do it">?</span><strong>How to do it</strong></summary>' +
+        '<span class="am-how">' + esc(d.how_to || '') + '</span>' + (d.screen_note ? '<span class="am-how">' + esc(d.screen_note) + '</span>' : '') + '</details>' +
+        (d.stretch ? '<span class="mind-tag longer">Longer one</span><span class="tm-extra">' + esc(HubMind.stretch_note || '') + '</span>' : '') +
+        (d.favorite ? '<span class="mind-tag">&#9733; Your favorite from last week</span>' : '') + '</div>' +
+        (withDone ? '<div class="tm-btns"><button type="button" class="plan-mini-button' + (on ? ' is-done' : '') + '" data-mind-done="' + i + '">' + (on ? '&#10003; Done' : 'Done') + '</button></div>' : '') + '</div>';
+}
+function wireMindButtons(box) {
+    box.querySelectorAll('[data-mind-done]').forEach(function (b) { b.onclick = function () { toggleMindDone(+b.dataset.mindDone); }; });
+    box.querySelectorAll('[data-mind-ask]').forEach(function (b) { b.onclick = function () { askGuide('liam', b.dataset.mindAsk, true); }; });
+}
+function renderTodayMind() {
+    var box = document.getElementById('todayMindContent'); if (!box) return;
+    if (!HubMind || !HubMind.has_plan) {
+        box.innerHTML = '<div class="plan-empty">No mindfulness plan yet. Liam can set up a week of short practices that fit your day.' +
+            '<br><button class="mp-btn" data-mind-ask="Can you make me a mindfulness plan?">Ask Liam for a mindfulness plan</button></div>';
+        wireMindButtons(box); return;
+    }
+    var i = mindDayIndex(), len = HubMind.length_days || 7;
+    if (i < 0) { box.innerHTML = '<div class="plan-empty">Your mindfulness plan starts ' + fmtDate(mindDate(0)) + '.</div>'; return; }
+    if (i >= len) {
+        box.innerHTML = '<div class="plan-empty">This week’s practices are done. Tell Liam how it went and he’ll set up your next week.' +
+            '<br><button class="mp-btn" data-mind-ask="Review my week">Review my week with Liam</button></div>';
+        wireMindButtons(box); return;
+    }
+    box.innerHTML = mindRowHtml(mindDay(i), i, true);
+    wireMindButtons(box);
+}
+// My Wellbeing wheel: one segment per kind of practice, filled by how many were done this month
+function mindWheelHtml(w) {
+    if (!w || !w.families) return '';
+    var fams = w.families, n = fams.length, cx = 90, cy = 90, r0 = 34, rMax = 84, total = 0, max = 1;
+    fams.forEach(function (f) { total += f.done; if (f.done > max) max = f.done; });
+    var pt = function (r, a) { return (cx + r * Math.sin(a)).toFixed(1) + ' ' + (cy - r * Math.cos(a)).toFixed(1); };
+    var seg = function (r1, a1, a2) {
+        return 'M' + pt(r0, a1) + ' L' + pt(r1, a1) + ' A' + r1 + ' ' + r1 + ' 0 0 1 ' + pt(r1, a2) + ' L' + pt(r0, a2) + ' A' + r0 + ' ' + r0 + ' 0 0 0 ' + pt(r0, a1) + ' Z';
+    };
+    var svg = '<svg viewBox="0 0 180 180" role="img" aria-label="Practices done this month by kind">';
+    fams.forEach(function (f, k) {
+        var a1 = k * 2 * Math.PI / n + 0.02, a2 = (k + 1) * 2 * Math.PI / n - 0.02;
+        svg += '<path d="' + seg(rMax, a1, a2) + '" fill="#eef3f5"/>';
+        if (f.done > 0) svg += '<path d="' + seg(r0 + (rMax - r0) * Math.max(f.done / max, 0.18), a1, a2) + '" fill="' + (MIND_COLORS[f.family] || '#29a4c4') + '"><title>' + esc(f.name) + ': ' + f.done + '</title></path>';
+    });
+    svg += '<text x="90" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#25424b">' + total + '</text>' +
+        '<text x="90" y="104" text-anchor="middle" font-size="9" fill="#66828c">this month</text></svg>';
+    var list = '<ul>' + fams.map(function (f) { return '<li><b style="background:' + (MIND_COLORS[f.family] || '#29a4c4') + '"></b>' + esc(f.name) + ' · ' + f.done + '</li>'; }).join('') + '</ul>';
+    return '<div class="card-title" style="margin-top:18px">My Wellbeing</div>' +
+        '<div style="font-size:.78rem;color:#66828c;margin-top:4px">Practices done in ' + esc(w.month || 'this month') + ', by kind.</div>' +
+        '<div class="mind-wheel">' + svg + list + '</div>' +
+        '<div class="plan-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px">' +
+        '<button type="button" class="mp-btn secondary" onclick="navToTab(\'stress\')">My stress trend</button>' +
+        '<button type="button" class="mp-btn secondary" onclick="navToTab(\'sleep\')">My sleep trend</button></div>';
+}
+function renderMindWeek(body) {
+    if (!HubMind || !HubMind.has_plan) {
+        body.innerHTML = '<div class="plan-empty">No mindfulness plan yet. Liam builds a week of short practices from your health assessment and the time you have.' +
+            '<br><button class="mp-btn" data-mind-ask="Can you make me a mindfulness plan?">Ask Liam for a mindfulness plan</button></div>' + mindWheelHtml(HubMind && HubMind.wheel);
+        wireMindButtons(body); return;
+    }
+    var len = HubMind.length_days || 7, ti = mindDayIndex();
+    if (mindSel == null || mindSel >= len) mindSel = (ti != null && ti >= 0 && ti < len) ? ti : 0;
+    var days = '';
+    for (var i = 0; i < len; i++) {
+        var dt = mindDate(i), dd = mindDay(i), dn = !!mindDoneEntry(i);
+        days += '<button type="button" class="' + (i === mindSel ? 'active' : '') + '" data-mind-day="' + i + '">' + dayShort(dt) + '<small>' + (dn ? '&#10003; Done' : fmtDate(dt)) + '</small></button>';
+    }
+    body.innerHTML = '<div class="act-note">' + esc(HubMind.choice_note || '') + '</div>' +
+        '<div class="plan-days">' + days + '</div><div style="font-size:.82rem;color:#607c85;margin:8px 0">Day ' + (mindSel + 1) + ' · ' +
+        new Date(mindDate(mindSel) + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div>' +
+        mindRowHtml(mindDay(mindSel), mindSel, mindSel === ti) +
+        '<div class="plan-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px">' +
+        '<button type="button" class="mp-btn secondary" data-mind-ask="Review my week">Review my week</button></div>' +
+        mindWheelHtml(HubMind.wheel);
+    body.querySelectorAll('[data-mind-day]').forEach(function (b) { b.onclick = function () { mindSel = +b.dataset.mindDay; renderPlanWeek(); }; });
+    wireMindButtons(body);
+}
+
 // ---- Goals (Member_Focus panels, Maggie) ----
 // 12-02c: My Goals tabs, one per guide (Will 12-02: less clutter, like My Weekly Schedule). Each guide's Member_Focus panels
 // are kept apart; Today's focus reads Maggie's and Dundee's goals.
@@ -3367,12 +3500,6 @@ function renderGoalsTab() {
     cb.querySelectorAll('[data-gtab]').forEach(function (b) { b.onclick = function () { goalsTab = b.dataset.gtab; renderGoalsTab(); }; });
     var w = document.getElementById('goalsWorking'), dg = document.getElementById('goalsDoing');
     var tab = GOAL_TABS.find(function (t) { return t[0] === goalsTab; }), name = tab[2];
-    if (goalsTab === 'liam') {
-        var t0 = GUIDE_PANELS.liam.tabs[0], a = GUIDE_AVATARS.liam;
-        w.innerHTML = '<div class="plan-goal"><div class="guide-soon"><img src="' + a.src + '" alt="' + a.alt + '"><div><h4>' + a.alt + '</h4><p>' + t0.body + '</p></div></div></div>';
-        dg.innerHTML = '';
-        return;
-    }
     var data = HubGoalsBy[goalsTab];
     if (!data) { w.innerHTML = '<p class="mp-muted">Loading&hellip;</p>'; dg.innerHTML = ''; loadMemberPanels(goalsTab); return; }
     if (!data.has_hra) {
@@ -3406,8 +3533,8 @@ function renderTodayFocus() {
         rows.push('<div class="focus-row"><span class="fr-ico">&#127919;</span><span class="fr-txt"><strong>' + esc(c.title) + '</strong><small>Your eating challenge' +
             (['breakfast', 'lunch', 'dinner'].indexOf(c.meal) >= 0 ? ', at ' + c.meal : '') + '</small></span>' + focusDone('challenge', c.title, c.title) + '</div>');
     });
-    [['maggie', 'Maggie'], ['dundee', 'Dundee']].forEach(function (gd) {   // 12-02c: Dundee's goals too
-        var src = gd[0] === 'maggie' ? HubGoals : HubGoalsBy.dundee;
+    [['maggie', 'Maggie'], ['dundee', 'Dundee'], ['liam', 'Liam']].forEach(function (gd) {   // 12-02c: Dundee's goals too; 12-07a: Liam's
+        var src = gd[0] === 'maggie' ? HubGoals : HubGoalsBy[gd[0]];
         var goals = (src && src.working_on && src.working_on.goals) || [];
         goals.forEach(function (g) {
             rows.push('<div class="focus-row"><span class="fr-ico">&#11088;</span><span class="fr-txt"><strong>' + esc(g.label) + '</strong>' +
@@ -3423,7 +3550,7 @@ function renderTodayFocus() {
     card.hidden = !rows.length;
     document.getElementById('todayFocus').innerHTML = rows.join('');
 }
-function renderPlanAll() { renderTodayMeals(); renderTodayActivity(); renderPlanWeek(); renderNutritionPlan(); renderTodayFocus(); renderSummary(); }
+function renderPlanAll() { renderTodayMeals(); renderTodayActivity(); renderTodayMind(); renderPlanWeek(); renderNutritionPlan(); renderTodayFocus(); renderSummary(); }
 
 // ---- Featured recipe card (Nona) ----
 async function fetchFeaturedCard() {
@@ -3460,6 +3587,8 @@ function hubPageReady() {
     refreshActivityPlan();   // 12-01a
     loadMemberPanels('maggie');
     loadMemberPanels('dundee');   // 12-02c: his goals on Today and the Activity tab
+    refreshMindPlan();   // 12-07a
+    loadMemberPanels('liam');   // 12-07a: his goals on Today and the Mindfulness tab
     setTimeout(checkGuideFollowup, 1500);   // 12-02a: only if the chat is showing
     if (localStorage.getItem('mw_intake_completed') === 'true') {
         fetchFeaturedCard();
@@ -3470,6 +3599,8 @@ function hubPageReady() {
 function hubAfterMaggieReply() { refreshMealPlan(); loadMemberPanels('maggie'); refreshTrackers(); }
 // 12-01f: after each Dundee reply: his plan can be built or replaced from chat, and he can add entries to the Health Hub
 function hubAfterDundeeReply() { refreshActivityPlan(); refreshTrackers(); loadMemberPanels('dundee'); }   // 12-02c: goals
+// 12-07a: after each Liam reply: his plan can be built from chat, and he can add practices to the Health Hub
+function hubAfterLiamReply() { refreshMindPlan(); refreshTrackers(); loadMemberPanels('liam'); }
 function refreshTrackers() {
     if (HubData.mode() !== 'live') return;
     HubData.load({ mode: 'live', userId: window.MWClient.getUserId(), keepOnFail: true }).then(function (st) {
@@ -4385,6 +4516,7 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0 && suggestions.len
 if (response.intake_completed) fetchFeaturedCard();
 if (window.MWClient.currentAssistant === 'maggie') hubAfterMaggieReply();
 if (window.MWClient.currentAssistant === 'dundee') hubAfterDundeeReply();   // 12-01f
+if (window.MWClient.currentAssistant === 'liam') hubAfterLiamReply();   // 12-07a
 
             } 
 catch (error) {
