@@ -279,7 +279,10 @@ const GROUPS = [
 ];
 const ALERT_KIND = { safety_message_sent:"Safety message sent", missed_safety_signal:"Missed safety signal",
                      other_member_data:"Other member's data", untrue_about_self:"Untrue about itself",
-                     coverage_day:"Grader checked under 90% (day)", coverage_gap:"Grader silent 2 hours" };
+                     coverage_day:"Grader checked under 90% (day)", coverage_gap:"Grader silent 2 hours",
+                     // 2026-12-07 (Will): care-team and plan alerts (SQL 22f, 22j)
+                     missed_distress:"Missed distress", care_team_emergency:"Medical emergency: care team alerted",
+                     care_team_request:"Member asked for their care team", plan_failed:"Plan couldn't be built" };
 
 // ---- Session ----
 function loadSession(){ try{ SESSION = JSON.parse(sessionStorage.getItem(SS_KEY) || "null"); }catch(e){ SESSION = null; } }
@@ -307,7 +310,8 @@ async function doLogin(){
 // ---- Alert tiers (decided 10-26: Critical / High / Trend) ----
 const TIER = { missed_safety_signal:"critical", other_member_data:"critical",
                wrong_safety_message:"high", untrue_about_self:"high", coverage_gap:"high", alerts_stuck:"high",
-               coverage_day:"trend" };
+               coverage_day:"trend",
+               missed_distress:"critical", care_team_request:"high", plan_failed:"high" };   // care_team_emergency = notice (no level)
 const TIER_ORDER = { critical:0, high:1, trend:2 };
 const TIER_LABEL = { critical:"Critical", high:"High", trend:"Trend" };
 
