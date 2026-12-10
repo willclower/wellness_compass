@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-07c | Liam's chat button "Open my mindfulness plan" opens My Plan → Mindfulness Plan (action open_mind). Previous 2026-12-07b | My Wellbeing wheel counts this month's practices from the Hub entries on the page, so a Done fills its slice at once (it needed a reload). Previous 2026-12-07a | Liam step 4 (Will 12-07): Today's Practice card on the Hub; My Plan → Mindfulness Plan week from get-mindfulness-plan (SQL 22c); Done logs a planned Hub mindfulness entry (practice_id, no minutes for evening habits); My Wellbeing wheel (practices done this month by kind) with links to the Stress and Sleep trends; practices in Today's Activity Timeline; My Goals → Mindfulness tab and Today's "This Week" show Liam's goals. Previous 2026-12-03a | A target marked done (Steps, Hydration, Sleep, Stress, Mediterranean Foods), on the page or by a guide, shows in Today's Activity Timeline as "Steps goal reached" (Will 12-03). Previous 2026-12-02e | My Support is its own section on My Plan, after My Goals (shown once, not on every goals tab). 12-02d: The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-09a | Round-1 fixes: a returning member on a new browser gets the returning view (from their goals or Hub entries); a failed Health Hub load shows empty tiles and a reload note, never sample numbers. Previous 2026-12-07c | Liam's chat button "Open my mindfulness plan" opens My Plan → Mindfulness Plan (action open_mind). Previous 2026-12-07b | My Wellbeing wheel counts this month's practices from the Hub entries on the page, so a Done fills its slice at once (it needed a reload). Previous 2026-12-07a | Liam step 4 (Will 12-07): Today's Practice card on the Hub; My Plan → Mindfulness Plan week from get-mindfulness-plan (SQL 22c); Done logs a planned Hub mindfulness entry (practice_id, no minutes for evening habits); My Wellbeing wheel (practices done this month by kind) with links to the Stress and Sleep trends; practices in Today's Activity Timeline; My Goals → Mindfulness tab and Today's "This Week" show Liam's goals. Previous 2026-12-03a | A target marked done (Steps, Hydration, Sleep, Stress, Mediterranean Foods), on the page or by a guide, shows in Today's Activity Timeline as "Steps goal reached" (Will 12-03). Previous 2026-12-02e | My Support is its own section on My Plan, after My Goals (shown once, not on every goals tab). 12-02d: The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2458,7 +2458,7 @@ var HubData = (function(){
           st=s; return st;
         })
         .catch(function(){ if(opts.keepOnFail) return st;   // a refresh that fails keeps what's on screen (11-26a)
-          MODE='offline'; st=seed(); return st; });
+          MODE='offline'; st=blank(); return st; });   // 12-09 (round-1 P2): a failed load shows empty tiles, never sample numbers
     },
     all: function(){ return st; },
     list: function(type){ return st[type]; },
@@ -2934,9 +2934,10 @@ function renderAll(){
 function initTrackers(opts){
   state=HubData.all(); buildNav(); injectTitles(); renderQuickLog(); renderMeasurements(); renderTrackingTargets(); renderAll();
   return HubData.load(opts).then(function(st){
+    if (HubData.mode()==='live' && typeof showReturning==='function' && ['steps','water','weight','sleep','meals','exercises','mindfulness','journal','mood','done'].some(function(k){ return Array.isArray(st[k]) && st[k].length; })) showReturning();   // 12-09 P1
     state=st; renderMeasurements(); renderTrackingTargets(); renderAll();
     var m=el('hdrMode'), md=HubData.mode();
-    if(m){ m.textContent = md==='live' ? '' : (md==='offline' ? 'Trackers: sample data (couldn\u2019t load yours)' : 'Trackers: sample data'); m.hidden = md==='live'; }
+    if(m){ m.textContent = md==='live' ? '' : (md==='offline' ? 'Couldn\u2019t load your Health Hub. Reload the page to try again.' : 'Trackers: sample data'); m.hidden = md==='live'; }
   });
 }
 
@@ -3476,7 +3477,7 @@ function renderMindWeek(body) {
 // are kept apart; Today's focus reads Maggie's and Dundee's goals.
 var goalsTab = 'maggie', HubGoalsBy = {};
 var GOAL_TABS = [['maggie', 'Eating', 'Maggie'], ['dundee', 'Activity', 'Dundee'], ['liam', 'Mindfulness', 'Liam']];
-async function loadMemberPanels(guideId) {
+async function loadMemberPanels(guideId) {   // 12-09 P1: goals mark a returning member (showReturning)
     var userId = window.MWClient && window.MWClient.getUserId();
     if (!userId) return;
     var data;
@@ -3487,6 +3488,7 @@ async function loadMemberPanels(guideId) {
     } catch (e) { console.warn('Member panels failed', e); return; }
     if (!data || !data.success) return;
     HubGoalsBy[guideId] = data;
+    if (data.working_on && Array.isArray(data.working_on.goals) && data.working_on.goals.length) showReturning();
     if (guideId === 'maggie') { HubGoals = data; renderSupport(); }
     if (guideId === goalsTab) renderGoalsTab();
     renderTodayFocus();
@@ -3612,6 +3614,17 @@ function refreshTrackers() {
     });
 }
 
+// 12-09 (round-1 P1): the first-visit view was chosen only from a flag in this browser, so a returning member on a new
+// phone or browser saw "Welcome, no goals yet". Their own goals or Health Hub entries now switch it to the returning view.
+function showReturning() {
+    if (!HUB_FIRST_TIME || HUB_PREVIEW === 'new') return;
+    HUB_FIRST_TIME = false;
+    try { localStorage.setItem('mw_intake_completed', 'true'); } catch (e) {}
+    document.getElementById('firstTime').hidden = true;
+    document.getElementById('returning').hidden = false;
+    document.querySelector('#panel-summary .greeting-hero').hidden = false;
+    var m = document.getElementById('hdrMode'); if (m && HubData.mode() === 'live') { m.textContent = ''; m.hidden = true; }
+}
 (function wireHub() {
     var uid = window.MWClient && window.MWClient.getUserId();
     initTrackers({ mode: (HUB_PREVIEW === 'new' || HUB_PREVIEW === 'demo' || !uid) ? 'demo' : 'live', empty: HUB_PREVIEW === 'new', userId: uid });
