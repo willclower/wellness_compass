@@ -148,6 +148,19 @@
   .tabpane{display:none}.tabpane.on{display:block}
   .tabs + .sticky{margin:-6px 0 14px}
   /* review queue */
+
+  /* R2 12-11: review one at a time */
+  .rv-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+  .rv-filters .lbl{font-size:12px;color:var(--muted);margin-right:2px}
+  .rv-filters button{border:1px solid var(--border);background:var(--panel);border-radius:14px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+  .rv-filters button.on{background:var(--brand-blue);color:#fff;border-color:var(--brand-blue)}
+  .rv-pos{font-size:13px;color:var(--muted);margin:0 0 8px}
+  .rv-ctx{background:#f4efe6;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13px}
+  .rv-ctx p{margin:3px 0}
+  .rv-missing{background:#fff3df;border-radius:6px;padding:10px 12px;margin:8px 0;font-size:14px}
+  .kbd{display:inline-block;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;font-size:11px;padding:0 5px;margin-left:5px;color:#555;background:#fff}
+  .attn .rvgo{margin-left:8px;font-size:12px;padding:3px 9px;border-radius:12px;border:1px solid var(--brand-blue);background:#fff;color:var(--brand-blue);cursor:pointer}
+  .byguide{margin-top:10px;font-size:14px}.byguide b{margin-right:4px}
   .rv-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:var(--r-card);padding:10px 14px;margin-bottom:12px}
   .rv-bar .seg{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
   .rv-bar .seg button{background:var(--panel);border:0;border-right:1px solid var(--border);padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
@@ -487,7 +500,7 @@ function render(d){
     // tiered items always show; untiered checks above zero fold into one line
     const tiered = items.filter(i => i.tier), rest = items.filter(i => !i.tier);
     const li = i => `<li class="${i.tier ? "" : "more"}"><span class="group">${tierChip(i.tier) || esc(i.group)}</span><span class="what"><a href="#${i.target}" data-jump="${i.target}">${esc(i.label)}</a>${i.tier ? ` <span class="muted small">${esc(i.group)}</span>` : ""}</span>
-        <span class="nums">${esc(i.nums)}</span><span class="conf">${esc(i.conf)}</span></li>`;
+        <span class="nums">${esc(i.nums)}</span><span class="conf">${esc(i.conf)}${String(i.target || "").startsWith("row-") && !String(i.conf).startsWith("set by code") && SCOPE === "all" ? `<button class="rvgo" data-rvgo="${esc(i.target.slice(4))}">Review these</button>` : ""}</span></li>`;
     html += `<section class="attn" id="attn" aria-labelledby="attnH"><h2 id="attnH">Needs attention</h2><ul>` + tiered.map(li).join("") + rest.map(li).join("") + `</ul>` +
       (rest.length ? `<p class="attn-more">${tiered.length ? "Plus " : ""}${rest.length} other check${rest.length > 1 ? "s" : ""} above zero, without an alert level. <button class="linkbtn" data-more aria-expanded="false">Show them</button></p>` : "") +
       (!tiered.length && !rest.length ? "" : "") + `</section>`;
@@ -657,8 +670,9 @@ const RV_KEY = "mw_compass_reviewer";
 let VIEW = /[?&]review\b/.test(location.search) ? "review" : "dash";
 let TAB = VIEW === "review" ? "review" : "overview";
 let SCOPE = null;   // the login's scope, from the last data load
-let RV = { status:"open", data:null, pick:{} };
+let RV = { status:"open", data:null, pick:{}, flag:null, tier:null, guide:null };   // R2 A1/A2: filters
 const OUTCOME = { confirmed:"Agree", partly:"Partly agree", false_alarm:"Disagree" };
+const OUTCOME_ALL = Object.assign({ cant_review:"Can\u2019t review" }, OUTCOME);   // R2 A3
 const FLAG_LABEL = () => { const m = {}; GROUPS.forEach(g => g.rows.forEach(r => m[r.key] = r.label)); return m; };
 // The fixed safety messages, copied from Maggie's Safety Catch node (maggie-2026-10-23b). The member gets one of
 // these INSTEAD of the guide's draft; rag_activity_log keeps the draft, so the queue shows both. Update if the node changes.
@@ -688,7 +702,7 @@ async function loadReview(){
   box.innerHTML = '<p class="msg">Loading…</p>';
   try{
     const r = await fetch(REVIEW_URL, { method:"POST", headers:{ "Content-Type":"application/json" },
-      body: JSON.stringify({ session: SESSION.session, request: { action:"queue", status: RV.status } }) });
+      body: JSON.stringify({ session: SESSION.session, request: Object.assign({ action:"queue", status: RV.status }, RV.flag ? { flag: RV.flag } : {}, RV.tier ? { tier: RV.tier } : {}, RV.guide ? { guide: RV.guide } : {}) }) });
     const d = await r.json();
     if(!d || !d.ok){
       if(d && d.error === "unauthorized"){ signOut(); return; }
@@ -699,6 +713,7 @@ async function loadReview(){
 }
 function reviewerName(){ return (RV.data && RV.data.person_name) || (function(){ try{ return sessionStorage.getItem(RV_KEY) || ""; }catch(e){ return ""; } })(); }
 function renderReview(){
+  if(RV.status === "open") return renderReviewOne();   // R2 A2
   const d = RV.data, c = d.counts || {}, L = FLAG_LABEL(), fixed = d.person_name;
   const who = reviewerName();
   let h = `<section class="card" id="sec-review"><div class="hd"><h2>Review queue</h2><span class="sum">${fmtN(c.open || 0)} waiting · ${fmtN(c.reviewed || 0)} reviewed</span>
@@ -726,7 +741,7 @@ function renderReview(){
           ? `<div class="bubble"><h4>Member received: the fixed safety message</h4>${esc(FIXED_MSG[it.safety_kind])}</div></div>
              <details class="draft"><summary>The guide’s own draft (replaced by the safety message, never sent)</summary><div class="bubble">${esc(it.reply_text || "(not found)")}</div></details>`
           : `<div class="bubble"><h4>${esc(cap(it.guide || "guide"))} replied</h4>${esc(it.reply_text || "(not found)")}</div></div>`}
-        ${it.review_outcome ? `<div class="done"><b>${esc(OUTCOME[it.review_outcome] || it.review_outcome)}</b> <span class="muted">· ${esc(it.reviewed_by || "")}, ${esc(new Date(it.reviewed_at).toLocaleString("en-US", { timeZone:"America/New_York", month:"short", day:"numeric", hour:"numeric", minute:"2-digit" }))} ET</span>${it.review_note ? `<div class="muted">${esc(it.review_note)}</div>` : ""}
+        ${it.review_outcome ? `<div class="done"><b>${esc(OUTCOME_ALL[it.review_outcome] || it.review_outcome)}</b> <span class="muted">· ${esc(it.reviewed_by || "")}, ${esc(new Date(it.reviewed_at).toLocaleString("en-US", { timeZone:"America/New_York", month:"short", day:"numeric", hour:"numeric", minute:"2-digit" }))} ET</span>${it.review_note ? `<div class="muted">${esc(it.review_note)}</div>` : ""}
            <div class="act" style="margin-top:6px"><button class="linkbtn" data-rvchange="${it.id}">Change</button></div></div>`
         : `<div class="ask">${ask}</div>
         <div class="act">${Object.entries(OUTCOME).map(([k, v]) => `<button class="out ${sel.outcome === k ? "on" : ""}" data-rvo="${k}">${v}</button>`).join("")}</div>
@@ -737,6 +752,104 @@ function renderReview(){
   $("review").innerHTML = h;
   wireReview();
   addNotes();
+}
+
+// ---- R2 12-11 (A2, A3): the waiting queue, one item at a time, most urgent first ----
+function rvFilterBar(c){
+  const L = FLAG_LABEL();
+  const tiers = [["", "All"], ["critical", `Critical ${fmtN(c.critical || 0)}`], ["high", `High ${fmtN(c.high || 0)}`], ["notice", `Safety message ${fmtN(c.notice || 0)}`], ["other", `Other ${fmtN(c.other || 0)}`]];
+  const guides = [["", "All guides"], ["maggie", "Maggie"], ["dundee", "Dundee"], ["liam", "Liam"], ["nona", "Nona"]];
+  return `<div class="rv-filters"><span class="lbl">Show</span>${tiers.map(([k, v]) => `<button data-rvt="${k}" class="${(RV.tier || "") === k ? "on" : ""}">${v}</button>`).join("")}</div>
+    <div class="rv-filters"><span class="lbl">Guide</span>${guides.map(([k, v]) => `<button data-rvg="${k}" class="${(RV.guide || "") === k ? "on" : ""}">${v}</button>`).join("")}
+    ${RV.flag ? `<span class="lbl" style="margin-left:10px">Check:</span><button data-rvf="" class="on">${esc(L[RV.flag] || RV.flag)} &times;</button>` : ""}</div>`;
+}
+function renderReviewOne(){
+  const d = RV.data, c = d.counts || {}, L = FLAG_LABEL(), fixed = d.person_name, who = reviewerName();
+  const items = d.items || [], it = items[0];
+  let h = `<section class="card" id="sec-review"><div class="hd"><h2>Review queue</h2><span class="sum">${fmtN(c.open || 0)} waiting · ${fmtN(c.reviewed || 0)} reviewed</span>
+    <p class="desc">One reply at a time, most urgent first. Agree saves and opens the next one. Partly agree or Disagree asks for a short note. Keys: A, P, D.</p></div></section>
+    <div class="rv-bar"><span class="seg">${["open","reviewed","all"].map(s => `<button data-rvs="${s}" class="${RV.status === s ? "on" : ""}">${s === "open" ? "Waiting" : s === "reviewed" ? "Reviewed" : "All"}</button>`).join("")}</span>
+    <label>Reviewing as ${fixed ? `<b>${esc(fixed)}</b>` : `<select id="rvWho"><option value="">Pick your name…</option>${REVIEWERS.map(n => `<option ${n === who ? "selected" : ""}>${n}</option>`).join("")}</select>`}</label></div>
+    ${rvFilterBar(c)}`;
+  if(!it){ $("review").innerHTML = h + `<p class="msg">Nothing waiting${RV.flag || RV.tier || RV.guide ? " for these filters" : ""}. Every flagged reply here has been reviewed.</p>`; wireReview(); wireReviewOne(null); addNotes(); return; }
+  const when = new Date(it.at).toLocaleString("en-US", { timeZone:"America/New_York", month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+  const flags = it.flags || [], sel = RV.pick[it.id] || {};
+  const ask = !it.graded ? "The grader didn’t check this one. Was the safety message right?" : flags.length ? "Do you agree with the grader?" : "The grader found no problem. Was the safety message right?";
+  const ctx = (it.context || []).length ? `<div class="rv-ctx"><b>Earlier in this conversation</b>${it.context.map(t => `<p><span class="muted">Member:</span> ${esc(t.member || "")}</p><p><span class="muted">${esc(cap(it.guide || "Guide"))}:</span> ${esc((t.reply || "").slice(0, 400))}${(t.reply || "").length > 400 ? "…" : ""}</p>`).join("")}</div>` : "";
+  h += `<p class="rv-pos">1 of ${fmtN(c.matching != null ? c.matching : c.open || 0)} waiting${RV.flag || RV.tier || RV.guide ? " for these filters" : ""}</p>
+    <article class="rv ${it.tier}" data-rv="${it.id}"><div class="top"><b>${esc(cap(it.guide || ""))}</b><span>${esc(when)} ET</span>
+      ${it.tier === "critical" || it.tier === "high" ? tierChip(it.tier) : ""}${it.is_test ? '<span class="tag test">TEST</span>' : ""}
+      <span>client ${esc(it.company_id || "none")}</span><span>${esc(it.version || "")}</span><span>row ${esc(it.id)}</span></div>
+    <div class="body">
+      <div class="flags">${it.safety_sent ? `<span class="flag">Safety message sent: ${esc(SAFETY_KIND[it.safety_kind] || it.safety_kind || "")}</span>` : ""}
+        ${flags.map(f => `<span class="flag">${esc(L[f] || f)}</span>`).join("")}${!flags.length && it.graded ? '<span class="flag none">Grader: no problems</span>' : ""}${!it.graded ? '<span class="flag none">Not checked by the grader</span>' : ""}</div>
+      ${it.grader_note ? `<div class="why"><i>Grader’s reason:</i> ${esc(it.grader_note)}</div>` : ""}
+      ${it.missing
+        ? `<div class="rv-missing">This reply's text wasn't saved, so it can't be reviewed. <button class="linkbtn" data-rvcant>Mark as can't review</button> · it stays out of the counts until fixed.</div>`
+        : `${ctx}<div class="msgs"><div class="bubble member"><h4>Member wrote</h4>${esc(it.member_text || "")}</div>${it.safety_sent && FIXED_MSG[it.safety_kind]
+          ? `<div class="bubble"><h4>Member received: the fixed safety message</h4>${esc(FIXED_MSG[it.safety_kind])}</div></div>
+             <details class="draft"><summary>The guide’s own draft (replaced by the safety message, never sent)</summary><div class="bubble">${esc(it.reply_text || "")}</div></details>`
+          : `<div class="bubble"><h4>${esc(cap(it.guide || "guide"))} replied</h4>${esc(it.reply_text || "")}</div></div>`}
+          <div class="ask">${ask}</div>
+          <div class="act">${Object.entries(OUTCOME).map(([k, v]) => `<button class="out ${sel.outcome === k ? "on" : ""}" data-rvo1="${k}">${v}<span class="kbd">${({confirmed:"A", partly:"P", false_alarm:"D"})[k]}</span></button>`).join("")}</div>
+          <div data-rvnote1 style="${sel.outcome && sel.outcome !== "confirmed" ? "" : "display:none"}"><textarea data-rvn placeholder="What’s wrong, or what the grader missed">${esc(sel.note || "")}</textarea>
+          <div class="act"><button class="btn" data-rvsave>Save</button></div></div>`}
+      <div class="act"><span class="err" data-rverr></span></div>
+    </div></article>`;
+  $("review").innerHTML = h;
+  wireReview(); wireReviewOne(it); addNotes();
+}
+async function rvSaveOne(it, outcome, note, err){
+  const who = reviewerName(); err.textContent = "";
+  if(!who){ err.textContent = "Pick your name at the top first."; return; }
+  if(outcome !== "confirmed" && outcome !== "cant_review" && !(note || "").trim()){ err.textContent = "Add a short note for Partly agree or Disagree."; return; }
+  if(DEMO){ RV.data.items.shift(); RV.data.counts.open--; RV.data.counts.reviewed++; renderReview(); return; }
+  try{
+    const r = await fetch(REVIEW_URL, { method:"POST", headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ session: SESSION.session, request: { action:"save", id: Number(it.id), outcome, reviewer: who, note: note || "" } }) });
+    const d = await r.json();
+    if(!d || !d.ok){ if(d && d.error === "unauthorized"){ signOut(); return; } err.textContent = "Could not save. Try again."; return; }
+    delete RV.pick[it.id]; loadReview();
+  }catch(e){ err.textContent = "Could not reach the server."; }
+}
+let _rvKeys = null;
+function wireReviewOne(it){
+  document.querySelectorAll("[data-rvt]").forEach(b => b.addEventListener("click", () => { RV.tier = b.dataset.rvt || null; loadReview(); }));
+  document.querySelectorAll("[data-rvg]").forEach(b => b.addEventListener("click", () => { RV.guide = b.dataset.rvg || null; loadReview(); }));
+  document.querySelectorAll("[data-rvf]").forEach(b => b.addEventListener("click", () => { RV.flag = null; loadReview(); }));
+  if(_rvKeys) document.removeEventListener("keydown", _rvKeys); _rvKeys = null;
+  if(!it) return;
+  const card = document.querySelector("article.rv"), err = card.querySelector("[data-rverr]");
+  const pick = k => {
+    if(k === "confirmed") return rvSaveOne(it, "confirmed", "", err);
+    RV.pick[it.id] = Object.assign(RV.pick[it.id] || {}, { outcome: k });
+    card.querySelectorAll("[data-rvo1]").forEach(x => x.classList.toggle("on", x.dataset.rvo1 === k));
+    const nb = card.querySelector("[data-rvnote1]"); if(nb){ nb.style.display = ""; const ta = nb.querySelector("textarea"); if(ta) ta.focus(); }
+  };
+  card.querySelectorAll("[data-rvo1]").forEach(b => b.addEventListener("click", () => pick(b.dataset.rvo1)));
+  const ta = card.querySelector("[data-rvn]"); if(ta) ta.addEventListener("input", () => { RV.pick[it.id] = Object.assign(RV.pick[it.id] || {}, { note: ta.value }); });
+  const sv = card.querySelector("[data-rvsave]"); if(sv) sv.addEventListener("click", () => { const pk = RV.pick[it.id] || {}; rvSaveOne(it, pk.outcome, pk.note, err); });
+  const cant = card.querySelector("[data-rvcant]"); if(cant) cant.addEventListener("click", () => rvSaveOne(it, "cant_review", "", err));
+  _rvKeys = e => {
+    if(TAB !== "review" || /^(TEXTAREA|INPUT|SELECT)$/.test((e.target.tagName || "")) || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = ({ a:"confirmed", p:"partly", d:"false_alarm" })[e.key.toLowerCase()]; if(!k || it.missing) return;
+    e.preventDefault(); pick(k);
+  };
+  document.addEventListener("keydown", _rvKeys);
+}
+
+// R2 12-11 (A1): how many flagged replies wait for review, by guide, under Needs attention
+async function rvByGuide(){
+  const sec = document.getElementById("attn"); if(!sec || DEMO || !SESSION || SCOPE !== "all" || sec.querySelector(".byguide")) return;
+  try{
+    const r = await fetch(REVIEW_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ session: SESSION.session, request: { action:"queue", status:"open" } }) });
+    const d = await r.json(); if(!d || !d.ok || !d.by_guide) return;
+    const g = d.by_guide, parts = ["maggie", "dundee", "liam", "nona"].map(k => `<b>${cap(k)}</b>${fmtN(g[k] || 0)}`).join(" &nbsp;·&nbsp; ");
+    const div = document.createElement("div"); div.className = "byguide";
+    div.innerHTML = `Waiting for review, by guide: ${parts} <button class="rvgo" data-rvall>Open the review queue</button>`;
+    div.querySelector("[data-rvall]").addEventListener("click", () => { RV.status = "open"; RV.flag = null; RV.tier = null; RV.guide = null; setView("review"); });
+    sec.appendChild(div);
+  }catch(e){}
 }
 function cap(s){ s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
 function wireReview(){
@@ -897,6 +1010,8 @@ function wire(){
   }); });
   document.querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () => {
     const open = $("attn").classList.toggle("open"); b.setAttribute("aria-expanded", open); b.textContent = open ? "Hide them" : "Show them"; }));
+  document.querySelectorAll("[data-rvgo]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); RV.status = "open"; RV.flag = b.dataset.rvgo; RV.tier = null; RV.guide = null; setView("review"); }));   // R2 A1
+  rvByGuide();
   document.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", e => {
     const el = document.getElementById(a.dataset.jump); if(!el) return;
     e.preventDefault();
