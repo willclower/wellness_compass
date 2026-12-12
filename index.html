@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-09a | Round-1 fixes: a returning member on a new browser gets the returning view (from their goals or Hub entries); a failed Health Hub load shows empty tiles and a reload note, never sample numbers. Previous 2026-12-07c | Liam's chat button "Open my mindfulness plan" opens My Plan → Mindfulness Plan (action open_mind). Previous 2026-12-07b | My Wellbeing wheel counts this month's practices from the Hub entries on the page, so a Done fills its slice at once (it needed a reload). Previous 2026-12-07a | Liam step 4 (Will 12-07): Today's Practice card on the Hub; My Plan → Mindfulness Plan week from get-mindfulness-plan (SQL 22c); Done logs a planned Hub mindfulness entry (practice_id, no minutes for evening habits); My Wellbeing wheel (practices done this month by kind) with links to the Stress and Sleep trends; practices in Today's Activity Timeline; My Goals → Mindfulness tab and Today's "This Week" show Liam's goals. Previous 2026-12-03a | A target marked done (Steps, Hydration, Sleep, Stress, Mediterranean Foods), on the page or by a guide, shows in Today's Activity Timeline as "Steps goal reached" (Will 12-03). Previous 2026-12-02e | My Support is its own section on My Plan, after My Goals (shown once, not on every goals tab). 12-02d: The shopping list opens over the page from a "Shopping list (N items)" button on the Meal Plan (and Maggie's chat button); ticks are kept for that plan. 12-02c: My Goals has Eating / Activity / Mindfulness tabs (Maggie's, Dundee's and Liam's goals, like My Weekly Schedule); Today's "This Week" shows Dundee's goals too. 12-02b: Activity Plan opens on today when the plan changes (a new plan kept the old plan's selected day). 12-02a: A guide's follow-up (get-guide-followup, SQL 21i) is asked first when that guide's chat opens, only when one is due; Dundee's Activity Plan shows a paused note while an injury settles. Previous 2026-12-01f | Dundee's chat: "Open my activity plan" opens My Plan → Activity Plan; after each Dundee reply the activity plan and trackers refresh. 12-01e: The ? sits in front of each move, so they line up. 12-01d: A ? beside each move shows it opens to how-to steps. 12-01c: Activity rows: the kind once, then what to do; the week view lays rows out like Today. 12-01b: Exercise entries (planned or typed) now show in Today's Activity Timeline. 12-01a: Dundee's Activity Plan: Today's Activity card on the Hub, My Plan → Activity Plan week from get-activity-plan (SQL 21e), Done logs a planned Hub exercise entry. Previous 2026-11-30b | My Plan: "Make a new plan" and the same-breakfast choice (moved out of the chat, Will 11-30); 11-30a: chat handoff buttons ("Ask Dundee for an activity plan"); 11-29e: Today's Meals refreshes after a Maggie reply; 11-29d: "Open my shopping list" opens the list on My Plan; 11-29c: "Open my meal plan" chat button opens My Plan; 11-29b: buttons mark their message as a button tap (from_button); 11-29a: plan-done card starts the weekly review -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-12a | Round-2 UX: Compass tab first (True North with compass rose, next step, This week by guide, first-visit welcome, My Support); plans in Nutrition/Activity/Stress; My Plan retired; Today tiles and goals; Journal tab; chat history, welcome cards, review greetings, tap answers; care team button from the guide; True North asked after intake (SQL 24d). Hub-only groups: window.MW_CLIENT={compass:false}. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1297,6 +1297,41 @@ nav::-webkit-scrollbar{display:none;}
 .er-del{background:var(--danger-light);border:1px solid #ffd0d0;border-radius:5px;padding:3px 7px;cursor:pointer;font-size:.68rem;color:var(--danger);transition:all .2s;}
 .er-del:hover{background:var(--danger);color:#fff;}
 
+
+/* R2 12-12 (S2, U4, U11): Compass tab */
+.cpx-tn{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:10px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(17,94,115,.06)}
+.cpx-tn .rose{width:66px;height:66px;flex:none}.cpx-tn .cpx-edit{margin-left:auto;border:0;background:none;color:#5d7f89;text-decoration:underline;font:inherit;font-size:.82rem;cursor:pointer}.cpx-tn .lbl{font-size:.66rem;font-weight:700;letter-spacing:.08em;color:#5d7f89;text-transform:uppercase}
+.cpx-tn .q{font-size:1.15rem;font-weight:700;color:#115e73;margin-top:2px}.cpx-tn .q.ph{color:#7d959c;font-weight:600}
+.cpx-next{background:linear-gradient(90deg,#115e73,#29a4c4);color:#fff;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.cpx-next h3{margin:0;font-size:1.05rem;color:#fff;flex:1}.cpx-next p{margin:4px 0 0;font-size:.82rem;opacity:.92}
+.cpx-next button{background:#fff;color:#115e73;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.cpx-week{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(17,94,115,.06)}
+.cpx-wh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.cpx-wh b{font-size:1rem}.cpx-wh .nav{flex:1;text-align:center;color:#5d7f89;font-size:.82rem}
+.cpx-wh .nav button{border:0;background:none;color:#1c7a94;font:inherit;cursor:pointer;padding:2px 6px}.cpx-wh .nav b{color:#1d3a44;font-size:.84rem;margin:0 6px}
+.cpx-pill{background:#fdf0d5;color:#8a6200;border-radius:10px;padding:2px 9px;font-size:.74rem;font-weight:600}
+.cpx-tbl{width:100%;border-collapse:collapse;table-layout:fixed}.cpx-tbl th{text-align:left;font-size:.8rem;padding:6px 8px}.cpx-tbl th small{display:block;font-weight:400;color:#7d959c;font-size:.7rem}
+.cpx-tbl td{vertical-align:top;padding:11px 8px;border-top:1px solid #e6eef1;font-size:.8rem;cursor:pointer}.cpx-tbl td.rl{cursor:default;border-left:4px solid;padding-left:10px}
+.cpx-tbl .td{background:#e2f1f6}.cpx-rl{display:flex;gap:8px}.cpx-rl img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.cpx-rl .n{font-weight:700;font-size:.88rem}.cpx-rl .ch,.cpx-rl .op{border:0;background:none;padding:0;font:inherit;cursor:pointer}.cpx-rl .ch{font-size:.7rem;color:#5d7f89;font-weight:600;margin-left:4px}
+.cpx-rl .g{font-size:.76rem}.cpx-rl .m{font-size:.72rem;color:#7d959c}.cpx-rl .op{font-size:.72rem;font-weight:700;color:#115e73;margin-top:4px;display:block}
+.cpx-it{display:flex;gap:6px}.cpx-it>span:last-child,.cpx-rl .g{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.cpx-rl .g{-webkit-line-clamp:2}.cpx-c{width:15px;height:15px;border-radius:50%;border:2px solid;flex:none;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:900}
+.cpx-dash{color:#9ab}.cpx-leg{display:flex;justify-content:space-between;color:#7d959c;font-size:.72rem;margin-top:8px;gap:8px;flex-wrap:wrap}
+.cpx-empty{text-align:center;color:#7d959c;padding:12px 0 4px;border-top:1px solid #e6eef1;font-size:.84rem}
+.cpx-welcome{background:#fff;border-radius:14px;border-left:5px solid #c9a227;padding:18px 22px;margin-bottom:12px}
+.cpx-welcome h3{margin:0;font-size:1.2rem;color:#115e73}.cpx-welcome p{margin:4px 0 12px;color:#4d6a73;font-size:.86rem}
+.cpx-gc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.cpx-gc button{border:1px solid #d6e3e7;border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;background:#fff;font:inherit;text-align:left;cursor:pointer}
+.cpx-gc img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}.cpx-gc small{display:block;font-size:.76rem;color:#4d6a73}
+.cpx-wa{margin-top:14px;display:flex;gap:16px;align-items:center}.cpx-wa .pri{background:#115e73;color:#fff;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}.cpx-wa .lnk{border:0;background:none;color:#115e73;font:inherit;font-weight:700;cursor:pointer}
+.cpx-next[hidden],.cpx-welcome[hidden]{display:none}.cpx-days{display:none}.cpx-ph{display:none}
+@media(max-width:760px){
+  .cpx-tn{padding:10px 12px;gap:10px}.cpx-tn .rose{width:52px;height:52px}.cpx-tn .q{font-size:1rem}
+  .cpx-next{flex-direction:column;align-items:flex-start}.cpx-tbl{display:none}.cpx-days{display:flex;gap:5px;margin:8px 0}.cpx-ph{display:block}
+  .cpx-days button{flex:1;border:1px solid #d6e3e7;border-radius:8px;background:#fff;padding:4px 0;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}.cpx-days small{display:block;font-weight:400;color:#7d959c;font-size:.66rem}
+  .cpx-days button.on{background:#e2f1f6;border-color:#9fcfdc}.cpx-wh .nav{display:flex;justify-content:space-between}.cpx-wh{flex-wrap:wrap}.cpx-wh .nav{flex-basis:100%;order:3}
+  .cpx-pr{display:flex;gap:10px;align-items:center;border-left:4px solid;padding:8px 10px;margin-top:8px;cursor:pointer}.cpx-pr img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+  .cpx-pr .k{font-size:.66rem;font-weight:800;letter-spacing:.06em}.cpx-pr .t{font-size:.92rem;font-weight:600}.cpx-pr .s{font-size:.74rem;color:#7d959c}
+  .cpx-gc{grid-template-columns:1fr 1fr}
+}
 /* JOURNAL */
 .journal-entry{background:var(--blue-tint);border:1.5px solid #c8e8f2;border-radius:10px;padding:12px;margin-bottom:8px;}
 .je-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;flex-wrap:wrap;}
@@ -1546,6 +1581,54 @@ nav::-webkit-scrollbar{display:none;}
 .cp-head-new{background:linear-gradient(120deg,#115e73,#1c7a94);color:white;padding:14px 14px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
 .cp-head-new h2{font-size:1.05rem;margin:0 0 2px}.cp-head-new p{font-size:.72rem;opacity:.9;margin:0}
 .cp-toggle-mobile{display:none}
+/* R2 12-11: chat history divider, first-visit guide cards */
+.chat-divider{align-self:center;font-size:.72rem;color:var(--slate-light);margin:6px 0;text-transform:none}
+.r2-cards{display:grid;gap:8px;padding:4px 0 6px}
+.r2-card{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid #cfe3e8;background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit}
+.r2-card:hover{border-color:var(--blue)}
+.r2-card img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.r2-card b{display:block;font-size:.9rem;color:var(--slate)}
+.r2-card small{display:block;font-size:.76rem;color:var(--slate-light)}
+
+/* R2 12-11: Health Hub (S1) */
+body.no-compass .compass-only,body.no-compass #compassSide,body.no-compass #cpOpenMobile{display:none!important}
+body.no-compass .hub-workspace{display:block}
+body.no-compass .today-overview-grid{grid-template-columns:1fr}
+.tile-act{display:block;width:100%;margin-top:8px;border:1.5px solid var(--blue-dark);background:#fff;color:var(--blue-dark);border-radius:10px;padding:8px 10px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;min-height:40px}
+.tile-act:hover{background:var(--blue-pale)}
+.tile-faces{display:flex;justify-content:space-between;gap:2px;margin-top:6px}
+.tile-faces button{flex:1;border:1.5px solid transparent;background:none;border-radius:8px;padding:2px 0;cursor:pointer;font:inherit;font-size:.6rem;color:var(--slate-light);line-height:1.2}
+.tile-faces button span{display:block;font-size:1.35rem}
+.tile-faces button.on{border-color:var(--blue);background:var(--blue-pale);color:var(--slate)}
+.mt-stale{color:var(--warn)!important;font-size:1.05rem!important}
+.stress-btn{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stress-btn small{font-size:.6rem;color:var(--slate-light);line-height:1.15;text-align:center}
+.glass-count{font-size:.9rem;font-weight:700;color:var(--blue-dark);margin:6px 0 8px}
+#cups.cups-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+#cups .cup{height:52px;border-radius:0 0 10px 10px;border:2.5px solid var(--blue);border-top-width:1px;cursor:pointer;position:relative;overflow:hidden;background:#fff}
+#cups .cup .cup-lbl{display:none}
+.journal-prompt{display:flex;gap:12px;align-items:center;background:var(--blue-pale);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.journal-prompt img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.journal-prompt small{display:block;color:var(--slate-light);font-size:.72rem;font-weight:700}
+.journal-prompt div{font-size:.86rem;color:var(--slate)}
+.targets-details{margin-top:16px}
+.targets-details>summary{cursor:pointer;font-weight:700;color:var(--blue-dark);padding:12px 4px;list-style:none}
+.targets-details>summary::before{content:'\25B8  '}.targets-details[open]>summary::before{content:'\25BE  '}
+.typing-stop{display:block;margin:4px 0 0 44px;font-size:.78rem;color:var(--blue-dark);text-decoration:underline;background:none;border:0;cursor:pointer;padding:4px 0}
+#sendButton:disabled{opacity:.45;cursor:default}
+.bnav-mob{display:none}
+@media(max-width:880px){
+  .bnav-mob{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:280;background:#fff;border-top:1px solid #d4e6ec;padding-bottom:env(safe-area-inset-bottom)}
+  .bnav-mob button{flex:1;border:0;background:none;font:inherit;font-size:.7rem;font-weight:700;color:var(--slate-light);padding:8px 0 10px;min-height:56px;cursor:pointer}
+  .bnav-mob button i{display:block;font-style:normal;font-size:1.25rem;line-height:1.2}
+  .bnav-mob button.on{color:var(--blue-dark)}
+  .cp-toggle-mobile{display:none!important}
+  body{padding-bottom:70px}
+  .cp-side{bottom:56px!important}
+  #mainNav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  #cups.cups-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
 .cp-people{display:flex;gap:5px;padding:11px 9px;border-bottom:1px solid #d4edf4}
 .cp-person{flex:1;min-width:0;border:1.5px solid #daeaf0;border-radius:10px;padding:7px 3px 6px;background:white;color:var(--slate);font-size:.7rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:inherit;cursor:pointer}
 .cp-person.selected{background:var(--blue-pale);border-color:var(--blue-dark);color:var(--blue-deeper)}
@@ -1787,6 +1870,20 @@ nav::-webkit-scrollbar{display:none;}
 <div class="hub-workspace">
 <main class="hub-main" id="hubMain">
 
+<!-- COMPASS (R2 12-12: S2, U4, U11) -->
+<div class="panel compass-only" id="panel-compass">
+  <div class="cpx-tn" id="cpxTN"><div class="rose"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#e9f4f8"/><circle cx="100" cy="100" r="50" fill="#fff" stroke="#115e73" stroke-width="1.6"/><circle cx="100" cy="100" r="42" fill="none" stroke="#115e73" stroke-width="1.2"/><line x1="100.00" y1="58.00" x2="100.00" y2="50.00" stroke="#115e73" stroke-width="1"/><line x1="107.29" y1="58.64" x2="108.68" y2="50.76" stroke="#115e73" stroke-width="1"/><line x1="114.36" y1="60.53" x2="117.10" y2="53.02" stroke="#115e73" stroke-width="1"/><line x1="121.00" y1="63.63" x2="125.00" y2="56.70" stroke="#115e73" stroke-width="1"/><line x1="127.00" y1="67.83" x2="132.14" y2="61.70" stroke="#115e73" stroke-width="1"/><line x1="132.17" y1="73.00" x2="138.30" y2="67.86" stroke="#115e73" stroke-width="1"/><line x1="136.37" y1="79.00" x2="143.30" y2="75.00" stroke="#115e73" stroke-width="1"/><line x1="139.47" y1="85.64" x2="146.98" y2="82.90" stroke="#115e73" stroke-width="1"/><line x1="141.36" y1="92.71" x2="149.24" y2="91.32" stroke="#115e73" stroke-width="1"/><line x1="142.00" y1="100.00" x2="150.00" y2="100.00" stroke="#115e73" stroke-width="1"/><line x1="141.36" y1="107.29" x2="149.24" y2="108.68" stroke="#115e73" stroke-width="1"/><line x1="139.47" y1="114.36" x2="146.98" y2="117.10" stroke="#115e73" stroke-width="1"/><line x1="136.37" y1="121.00" x2="143.30" y2="125.00" stroke="#115e73" stroke-width="1"/><line x1="132.17" y1="127.00" x2="138.30" y2="132.14" stroke="#115e73" stroke-width="1"/><line x1="127.00" y1="132.17" x2="132.14" y2="138.30" stroke="#115e73" stroke-width="1"/><line x1="121.00" y1="136.37" x2="125.00" y2="143.30" stroke="#115e73" stroke-width="1"/><line x1="114.36" y1="139.47" x2="117.10" y2="146.98" stroke="#115e73" stroke-width="1"/><line x1="107.29" y1="141.36" x2="108.68" y2="149.24" stroke="#115e73" stroke-width="1"/><line x1="100.00" y1="142.00" x2="100.00" y2="150.00" stroke="#115e73" stroke-width="1"/><line x1="92.71" y1="141.36" x2="91.32" y2="149.24" stroke="#115e73" stroke-width="1"/><line x1="85.64" y1="139.47" x2="82.90" y2="146.98" stroke="#115e73" stroke-width="1"/><line x1="79.00" y1="136.37" x2="75.00" y2="143.30" stroke="#115e73" stroke-width="1"/><line x1="73.00" y1="132.17" x2="67.86" y2="138.30" stroke="#115e73" stroke-width="1"/><line x1="67.83" y1="127.00" x2="61.70" y2="132.14" stroke="#115e73" stroke-width="1"/><line x1="63.63" y1="121.00" x2="56.70" y2="125.00" stroke="#115e73" stroke-width="1"/><line x1="60.53" y1="114.36" x2="53.02" y2="117.10" stroke="#115e73" stroke-width="1"/><line x1="58.64" y1="107.29" x2="50.76" y2="108.68" stroke="#115e73" stroke-width="1"/><line x1="58.00" y1="100.00" x2="50.00" y2="100.00" stroke="#115e73" stroke-width="1"/><line x1="58.64" y1="92.71" x2="50.76" y2="91.32" stroke="#115e73" stroke-width="1"/><line x1="60.53" y1="85.64" x2="53.02" y2="82.90" stroke="#115e73" stroke-width="1"/><line x1="63.63" y1="79.00" x2="56.70" y2="75.00" stroke="#115e73" stroke-width="1"/><line x1="67.83" y1="73.00" x2="61.70" y2="67.86" stroke="#115e73" stroke-width="1"/><line x1="73.00" y1="67.83" x2="67.86" y2="61.70" stroke="#115e73" stroke-width="1"/><line x1="79.00" y1="63.63" x2="75.00" y2="56.70" stroke="#115e73" stroke-width="1"/><line x1="85.64" y1="60.53" x2="82.90" y2="53.02" stroke="#115e73" stroke-width="1"/><line x1="92.71" y1="58.64" x2="91.32" y2="50.76" stroke="#115e73" stroke-width="1"/><circle cx="135.36" cy="64.64" r="3" fill="#115e73"/><circle cx="135.36" cy="135.36" r="3" fill="#115e73"/><circle cx="64.64" cy="135.36" r="3" fill="#115e73"/><circle cx="64.64" cy="64.64" r="3" fill="#115e73"/><polygon points="100,100 114.54,64.89 96.30,98.47" fill="#29a4c4"/><polygon points="100,100 114.54,64.89 103.70,101.53" fill="#1c7a94"/><polygon points="100,100 135.11,85.46 98.47,96.30" fill="#29a4c4"/><polygon points="100,100 135.11,85.46 101.53,103.70" fill="#1c7a94"/><polygon points="100,100 135.11,114.54 101.53,96.30" fill="#29a4c4"/><polygon points="100,100 135.11,114.54 98.47,103.70" fill="#1c7a94"/><polygon points="100,100 114.54,135.11 103.70,98.47" fill="#29a4c4"/><polygon points="100,100 114.54,135.11 96.30,101.53" fill="#1c7a94"/><polygon points="100,100 85.46,135.11 103.70,101.53" fill="#29a4c4"/><polygon points="100,100 85.46,135.11 96.30,98.47" fill="#1c7a94"/><polygon points="100,100 64.89,114.54 101.53,103.70" fill="#29a4c4"/><polygon points="100,100 64.89,114.54 98.47,96.30" fill="#1c7a94"/><polygon points="100,100 64.89,85.46 98.47,103.70" fill="#29a4c4"/><polygon points="100,100 64.89,85.46 101.53,96.30" fill="#1c7a94"/><polygon points="100,100 85.46,64.89 96.30,101.53" fill="#29a4c4"/><polygon points="100,100 85.46,64.89 103.70,98.47" fill="#1c7a94"/><polygon points="100,100 141.01,58.99 94.34,94.34" fill="#1c7a94"/><polygon points="100,100 141.01,58.99 105.66,105.66" fill="#29a4c4"/><polygon points="100,100 141.01,141.01 105.66,94.34" fill="#1c7a94"/><polygon points="100,100 141.01,141.01 94.34,105.66" fill="#29a4c4"/><polygon points="100,100 58.99,141.01 105.66,105.66" fill="#1c7a94"/><polygon points="100,100 58.99,141.01 94.34,94.34" fill="#29a4c4"/><polygon points="100,100 58.99,58.99 94.34,105.66" fill="#1c7a94"/><polygon points="100,100 58.99,58.99 105.66,94.34" fill="#29a4c4"/><polygon points="100,100 174.00,100.00 100.00,89.00" fill="#115e73"/><polygon points="100,100 174.00,100.00 100.00,111.00" fill="#29a4c4"/><polygon points="100,100 100.00,174.00 111.00,100.00" fill="#115e73"/><polygon points="100,100 100.00,174.00 89.00,100.00" fill="#29a4c4"/><polygon points="100,100 26.00,100.00 100.00,111.00" fill="#115e73"/><polygon points="100,100 26.00,100.00 100.00,89.00" fill="#29a4c4"/><polygon points="100,100 100.00,26.00 89.00,100.00" fill="#a88615"/><polygon points="100,100 100.00,26.00 111.00,100.00" fill="#c9a227"/><circle cx="100" cy="100" r="5" fill="#fff" stroke="#115e73" stroke-width="2"/><text x="100.0" y="19.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#c9a227">N</text><text x="188.0" y="107.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#115e73">E</text><text x="100.0" y="195.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#115e73">S</text><text x="12.0" y="107.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#115e73">W</text></svg></div><div><div class="lbl">My True North</div><div class="q ph" id="cpxTNText">What is the light that pulls you forward toward a true and deep wellbeing of body and mind? Add your True North when you&rsquo;re ready.</div></div></div>
+  <div class="cpx-welcome" id="cpxWelcome" hidden></div>
+  <div class="cpx-next" id="cpxNext" hidden></div>
+  <div class="cpx-week" id="cpxWeek"></div>
+  <div id="cpxSupportSlot">
+    <section id="mySupportView" class="plan-section">
+      <div class="card-header"><h3>My Support</h3></div>
+      <div id="goalsSupport"></div>
+    </section>
+  </div>
+</div>
+
 <!-- TODAY -->
 <div class="panel active" id="panel-summary">
   <div class="greeting-hero">
@@ -1794,7 +1891,7 @@ nav::-webkit-scrollbar{display:none;}
       <h2 id="ghTitle">Hello!</h2>
       <p id="ghText"></p>
       <div class="gh-actions">
-        <button class="gh-btn" onclick="goToPlan('week')">&#127919; View My Plan</button>
+        <button class="gh-btn compass-only" onclick="navToTab('compass')">&#129517; Open my Compass</button>
       </div>
     </div>
   </div>
@@ -1824,99 +1921,52 @@ nav::-webkit-scrollbar{display:none;}
   </div>
 
   <div id="returning">
-    <section class="plan-section today-plan-section" id="todayFocusCard" hidden>
-      <div class="card-header"><h3 style="margin:0">This Week</h3><button type="button" class="plan-mini-button" onclick="goToPlan('goals')">My goals</button></div>
+    <div class="sum-tiles" id="sumTiles"></div>
+
+    <section class="plan-section today-plan-section compass-only" id="todayFocusCard" hidden>
+      <div class="card-header"><h3 style="margin:0">My goals this week</h3><button type="button" class="plan-mini-button" onclick="navToTab('compass')">My Compass</button></div>
       <div id="todayFocus"></div>
     </section>
 
-    <div class="sum-tiles" id="sumTiles"></div>
-
     <div class="today-overview-grid mb" id="todayOverviewGrid">
-      <section class="card today-meals-card" id="todayMealsCard">
+      <section class="card today-meals-card compass-only" id="todayMealsCard">
         <div class="card-header"><div class="card-title">Today's Meals</div><button class="plan-mini-button" type="button" onclick="goToPlan('week')">View weekly plan</button></div>
         <div id="todayMealsContent"></div>
       </section>
       <section class="card today-activity-card" id="todayActivityCard">
-        <div class="card-header"><div class="card-title">Activity Timeline</div><button class="plan-mini-button" type="button" onclick="navToTab('activity')">Activity details</button></div>
+        <div class="card-header"><div class="card-title">Today so far</div><button class="plan-mini-button" type="button" onclick="navToTab('activity')">Activity details</button></div>
         <div id="sumTimeline"></div>
       </section>
     </div>
 
-    <section class="card mb" id="todayPlanActivityCard">
-      <div class="card-header"><div class="card-title">Today's Activity</div><button class="plan-mini-button" type="button" onclick="planCat='activity';renderPlanWeek();goToPlan('week')">View weekly plan</button></div>
+    <section class="card mb compass-only" id="todayPlanActivityCard">
+      <div class="card-header"><div class="card-title">Today's Activity</div><button class="plan-mini-button" type="button" onclick="goToPlan('activity')">View weekly plan</button></div>
       <div id="todayActivityContent"></div>
     </section>
 
-    <section class="card mb" id="todayPlanMindCard">
-      <div class="card-header"><div class="card-title">Today's Practice</div><button class="plan-mini-button" type="button" onclick="planCat='mind';renderPlanWeek();goToPlan('week')">View weekly plan</button></div>
+    <section class="card mb compass-only" id="todayPlanMindCard">
+      <div class="card-header"><div class="card-title">Today's Practice</div><button class="plan-mini-button" type="button" onclick="goToPlan('mind')">View weekly plan</button></div>
       <div id="todayMindContent"></div>
     </section>
 
-    <section class="card mb featured-card" id="featuredCard" hidden>
+    <section class="card mb featured-card compass-only" id="featuredCard" hidden>
       <img src="assets/nona_avatar1.png" alt="Nona" class="featured-ava">
       <div class="featured-txt"><small id="featuredKicker">Today's recipe from Nona</small><strong id="featuredName"></strong></div>
       <button type="button" class="plan-mini-button" id="featuredOpen">See the recipe</button>
     </section>
 
-    <div class="g2">
-      <div class="card">
-        <div class="card-title">&#128293; Current Streaks</div>
-        <div class="streak-row" id="sumStreaks"></div>
-      </div>
-      <div class="card">
-        <div class="card-title">&#128161; Today&rsquo;s Suggestions</div>
-        <div id="sumInsights"></div>
-      </div>
-    </div>
-
-    <div class="card mb" style="margin-top:16px">
-      <div class="card-header"><div class="card-title">&#9889; Quick Log</div></div>
-      <div class="quick-log" id="quickLog"></div>
-    </div>
+    <details class="targets-details" id="targetsDetails"><summary>My daily targets</summary>
+      <section id="trackingTargets" class="plan-section tracking-targets"></section>
+    </details>
   </div>
 </div>
 
 <!-- ACTIVITY -->
 <div class="panel" id="panel-activity">
   <div class="panel-toolbar"><button class="goals-chip" onclick="goToPlan('targets')" id="actGoalsChip"></button></div>
-  <div class="sync-banner mb">
-    <div class="sync-banner-text"><h3>&#128225; Sync Your Device</h3><p>Auto-import steps &amp; activity from your wearable. (Sample: these buttons simulate a sync.)</p></div>
-    <div class="sync-btns">
-      <button class="sync-btn" onclick="syncDevice(this,'Apple Health')">&#127822; Apple Health</button>
-      <button class="sync-btn" onclick="syncDevice(this,'Fitbit')">&#8987; Fitbit</button>
-      <button class="sync-btn" onclick="syncDevice(this,'Withings')">&#128153; Withings</button>
-      <button class="sync-btn" onclick="syncDevice(this,'Garmin')">&#128994; Garmin</button>
-    </div>
-  </div>
+  <section class="card mb compass-only" id="actWeekCard"><div class="card-header"><div class="card-title">My activity plan with Dundee</div></div><div id="actWeek"></div></section>
   <div id="syncStatus" class="sync-status" style="display:none"></div>
-  <div class="card mb">
-    <div class="card-header"><div class="card-title" id="stepChartTitle"></div><div class="badge" id="stepWeekBadge"></div></div>
-    <div class="date-sel"><span>&#128197;</span><label>Log Date:</label><input type="date" id="stepDate" class="d-today"></div>
-    <div class="inp-row" style="margin-bottom:12px;">
-      <span class="unit">Goal</span>
-      <input class="inp" id="stepGoal" type="number" style="max-width:100px" readonly>
-      <span class="unit" style="color:var(--blue-dark);font-weight:700">+Steps</span>
-      <input class="inp" id="manualStepsInput" type="number" placeholder="e.g. 2500" style="max-width:120px">
-      <button class="btn btn-sm" style="background:linear-gradient(135deg,var(--green),#5dd4a0)" onclick="logManualSteps()">Add</button>
-    </div>
-    <div class="chart-area" id="stepChart"></div>
-  </div>
-  <div class="card mb">
-    <div class="card-header"><div class="card-title" id="weekGlanceTitle"></div><span style="font-size:.7rem;color:var(--slate-light)">Steps per day</span></div>
-    <div class="day-circles" id="dayRings"></div>
-  </div>
-  <div class="card">
-    <div class="card-header"><div class="card-title" id="actLogTitle"></div><div class="badge" id="actLogBadge">Today</div></div>
-    <div class="date-sel" style="margin-bottom:8px"><span>&#128197;</span><label>Filter by Date:</label><input type="date" id="actLogDate" class="d-today" onchange="renderActivityLog()"></div>
-    <div class="entries-scroll" id="activityLog"></div>
-    <div class="entry-row" style="border-top:2px solid var(--blue-pale);margin-top:6px">
-      <span class="er-label" style="color:var(--blue-dark)">Total</span>
-      <span class="er-val" id="totalStepsLabel"></span>
-      <span style="font-size:.72rem;color:var(--green);font-weight:700" id="totalStepsPct"></span>
-    </div>
-  </div>
-
-  <div class="g2" style="margin-top:16px">
+  <div class="g2 mb">
     <div class="card">
       <div class="card-header"><div class="card-title">&#127939; Exercise Plan &amp; Goals</div><div class="badge">This Week</div></div>
       <div class="ex-banner">
@@ -1957,6 +2007,29 @@ nav::-webkit-scrollbar{display:none;}
       </div>
     </div>
   </div>
+  <section class="card mb compass-only" id="actDundeeCard" hidden><div class="card-header"><div class="card-title"><img src="assets/dundee_avatar1.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> From Dundee&rsquo;s plan today</div><button class="plan-mini-button" type="button" onclick="goToPlan('activity')">Whole week</button></div><div id="actDundeeContent"></div></section>
+  <div class="card mb">
+    <div class="card-header"><div class="card-title" id="stepChartTitle"></div><div class="badge" id="stepWeekBadge"></div></div>
+    <div class="date-sel"><span>&#128197;</span><label>Log Date:</label><input type="date" id="stepDate" class="d-today"></div>
+    <div class="inp-row" style="margin-bottom:12px;">
+      <input class="inp" id="stepGoal" type="number" hidden readonly>
+      <span class="unit" style="color:var(--blue-dark);font-weight:700">+Steps</span>
+      <input class="inp" id="manualStepsInput" type="number" placeholder="e.g. 2500" style="max-width:120px">
+      <button class="btn btn-sm" style="background:linear-gradient(135deg,var(--green),#5dd4a0)" onclick="logManualSteps()">Add</button>
+    </div>
+    <div class="chart-area" id="stepChart"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title" id="actLogTitle"></div><div class="badge" id="actLogBadge">Today</div></div>
+    <div class="date-sel" style="margin-bottom:8px"><span>&#128197;</span><label>Filter by Date:</label><input type="date" id="actLogDate" class="d-today" onchange="renderActivityLog()"></div>
+    <div class="entries-scroll" id="activityLog"></div>
+    <div class="entry-row" style="border-top:2px solid var(--blue-pale);margin-top:6px">
+      <span class="er-label" style="color:var(--blue-dark)">Total</span>
+      <span class="er-val" id="totalStepsLabel"></span>
+      <span style="font-size:.72rem;color:var(--green);font-weight:700" id="totalStepsPct"></span>
+    </div>
+  </div>
+
 </div>
 
 <!-- HYDRATION -->
@@ -1982,7 +2055,7 @@ nav::-webkit-scrollbar{display:none;}
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:16px;margin:14px 0;flex-wrap:wrap;">
-        <div style="position:relative;width:88px;height:88px;flex-shrink:0;">
+        <div style="position:relative;width:88px;height:88px;flex-shrink:0;display:none">
           <svg width="88" height="88" viewBox="0 0 88 88">
             <defs><linearGradient id="wCircGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1c7a94"/><stop offset="100%" stop-color="#7dd4e8"/></linearGradient></defs>
             <circle cx="44" cy="44" r="36" fill="none" stroke="#daeef4" stroke-width="8"/>
@@ -1998,6 +2071,7 @@ nav::-webkit-scrollbar{display:none;}
         </div>
       </div>
       <div class="date-sel"><span>&#128197;</span><label>Log Date:</label><input type="date" id="waterDate" class="d-today"></div>
+      <div class="glass-count" id="glassCount"></div>
       <div class="cups-grid" id="cups" style="margin-bottom:12px"></div>
       <div class="inp-row" style="margin-top:10px">
         <input class="inp" id="waterOzInput" type="number" placeholder="oz to add&hellip;" style="max-width:100px">
@@ -2083,16 +2157,17 @@ nav::-webkit-scrollbar{display:none;}
 <div class="panel" id="panel-stress">
   <div class="hero"><div class="hero-content"><h2 id="stressHeroTitle"></h2><p>The Mediterranean lifestyle values rest, connection and calm. Managing stress matters as much as food and movement.</p></div><img id="stressHeroIcon" class="ico-hero" src="" alt="stress"></div>
   <div class="panel-toolbar"><button class="goals-chip" onclick="goToPlan('targets')" id="stressGoalsChip"></button></div>
-  <div class="g3 mb">
+  <section class="card mb compass-only" id="stressWeekCard"><div class="card-header"><div class="card-title"><img src="assets/liam_avatar1.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> My practice plan with Liam</div></div><div id="stressWeek"></div></section>
+  <div class="g2 mb">
     <div class="card">
       <div class="card-header"><div class="card-title" id="stressCheckinTitle"></div></div>
       <p style="font-size:.74rem;color:var(--slate-light);margin-bottom:7px">How are you feeling right now?</p>
       <div class="stress-scale" id="stressScale">
-        <div class="stress-btn" onclick="pickStress(this,1)">&#128524;</div>
-        <div class="stress-btn" onclick="pickStress(this,2)">&#128578;</div>
-        <div class="stress-btn" onclick="pickStress(this,3)">&#128528;</div>
-        <div class="stress-btn" onclick="pickStress(this,4)">&#128543;</div>
-        <div class="stress-btn" onclick="pickStress(this,5)">&#128560;</div>
+        <div class="stress-btn" onclick="pickStress(this,1)">&#128524;<small>Very calm</small></div>
+        <div class="stress-btn" onclick="pickStress(this,2)">&#128578;<small>Calm</small></div>
+        <div class="stress-btn" onclick="pickStress(this,3)">&#128528;<small>OK</small></div>
+        <div class="stress-btn" onclick="pickStress(this,4)">&#128543;<small>Stressed</small></div>
+        <div class="stress-btn" onclick="pickStress(this,5)">&#128560;<small>Very stressed</small></div>
       </div>
       <div class="stress-tip" id="sTip"><strong>&#128161; Check in</strong>Tap the face that fits how you feel.</div>
     </div>
@@ -2104,32 +2179,40 @@ nav::-webkit-scrollbar{display:none;}
       </div>
       <div style="font-size:.72rem;color:var(--slate-light);text-align:center;margin-top:6px;line-height:1.6">Slow breathing like this can help your body settle.</div>
     </div>
-    <div class="card">
-      <div class="card-header"><div class="card-title" id="stressJournalTitle"></div><div class="badge badge-green">Private</div></div>
-      <div class="date-sel"><span>&#128197;</span><label>Entry Date:</label><input type="date" id="journalDate" class="d-today"></div>
-      <textarea class="journal-area" id="journalText" placeholder="Today I'm feeling&hellip;"></textarea>
-      <button class="btn btn-sm btn-block" style="margin-top:10px" onclick="saveJournal()">Save Entry</button>
-    </div>
   </div>
-  <div class="g2">
-    <div class="card">
-      <div class="card-header"><div class="card-title" id="journalListTitle"></div><div class="badge" id="journalCount"></div></div>
-      <div class="entries-scroll" id="journalList"></div>
-    </div>
+  <div>
     <div class="card">
       <div class="card-header"><div class="card-title" id="stressMoodTitle"></div><div class="badge">Last 21 days</div></div>
       <div class="mood-cal" id="moodCal"></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;font-size:.68rem;color:var(--slate-light)">
-        <span>&#128524; Very calm</span><span>&#128578; Calm</span><span>&#128528; Moderate</span><span>&#128543; Stressed</span><span>&#128560; Very stressed</span>
+        <span>&#128524; Very calm</span><span>&#128578; Calm</span><span>&#128528; OK</span><span>&#128543; Stressed</span><span>&#128560; Very stressed</span>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL (R2 12-11, U14: its own tab; Compass groups get a daily prompt from a guide) -->
+<div class="panel" id="panel-journal">
+  <div class="g2">
+    <div class="card">
+      <div class="card-header"><div class="card-title" id="stressJournalTitle"></div><div class="badge badge-green">Private</div></div>
+      <div class="date-sel"><span>&#128197;</span><label>Entry Date:</label><input type="date" id="journalDate" class="d-today"></div>
+      <div class="journal-prompt compass-only" id="journalPrompt" hidden></div>
+      <textarea class="journal-area" id="journalText" placeholder="Today I'm feeling&hellip;"></textarea>
+      <button class="btn btn-sm btn-block" style="margin-top:10px" onclick="saveJournal()">Save Entry</button>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title" id="journalListTitle"></div><div class="badge" id="journalCount"></div></div>
+      <div class="entries-scroll" id="journalList"></div>
     </div>
   </div>
 </div>
 
 <!-- NUTRITION -->
 <div class="panel" id="panel-nutrition">
-  <div class="hero"><div class="hero-content"><h2 id="nutriHeroTitle"></h2><p>Log your meals and check off the Mediterranean foods you had today.</p></div><img id="nutriHeroIcon" class="ico-hero" src="" alt="nutrition"></div>
-  <div class="panel-toolbar"><button class="goals-chip" onclick="goToPlan('week')" id="nutriGoalsChip"></button></div>
+  <div class="hero"><div class="hero-content"><h2 id="nutriHeroTitle"></h2><p>Log your meals for the day.</p></div><img id="nutriHeroIcon" class="ico-hero" src="" alt="nutrition"></div>
+  <div class="panel-toolbar"><button class="goals-chip" onclick="goToPlan('week')" id="nutriGoalsChip" hidden></button></div>
+  <section class="card mb compass-only" id="nutriWeekCard"><div class="card-header"><div class="card-title"><img src="assets/maggie_avatar1.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> My meal plan with Maggie</div></div><div id="nutriWeek"></div></section>
   <div class="g2 mb">
     <div class="card">
       <div class="card-header"><div class="card-title" id="nutriMealsTitle"></div><div class="badge" id="mealCountBadge"></div></div>
@@ -2141,14 +2224,10 @@ nav::-webkit-scrollbar{display:none;}
       </div>
       <div class="entries-scroll" id="mealLog"></div>
     </div>
-    <div class="card">
+    <div class="card compass-only" hidden>
       <div class="card-header"><div class="card-title" id="nutriPlanTitle"></div><button class="plan-mini-button" type="button" onclick="goToPlan('week')">My Plan</button></div>
       <div id="nutriPlanToday"></div>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-header"><div class="card-title" id="nutriFoodTitle"></div><div class="badge">Today &middot; <span id="medFoodCount">0</span>/<span id="medFoodTotal"></span></div></div>
-    <div class="med-food-grid" id="medFoods"></div>
   </div>
 </div>
 
@@ -2237,11 +2316,6 @@ nav::-webkit-scrollbar{display:none;}
     </div>
     <div class="plan-cardgrid" id="otherGuideGoals" style="margin-top:12px"></div>
   </section>
-  <section id="mySupportView" class="plan-section">
-    <div class="card-header"><h3>My Support</h3></div>
-    <div id="goalsSupport"></div>
-  </section>
-  <section id="trackingTargets" class="plan-section tracking-targets"></section>
 </div>
 
 </main>
@@ -2258,6 +2332,7 @@ nav::-webkit-scrollbar{display:none;}
 </aside>
 </div>
 <button class="cp-toggle-mobile" id="cpOpenMobile" type="button">Chat with your guides</button>
+<div class="bnav-mob" id="bnavMob" role="navigation" aria-label="Main"><button type="button" data-go="summary" class="on" onclick="navToTab('summary')"><i>&#9825;</i>Health Hub</button><button type="button" data-go="guides" class="compass-only" onclick="document.getElementById('cpOpenMobile').click()"><i>&#128172;</i>Guides</button></div>
 
 <!-- RECIPE VIEW (opens over the page; Nona's recipes, saved and history) -->
 <div class="recipe-overlay" id="shopOverlay" aria-hidden="true">
@@ -2453,7 +2528,7 @@ var HubData = (function(){
         .then(function(res){
           if(!res||!res.success) throw new Error('load failed');
           MODE='live'; var s=blank(), pr=res.profile||{};
-          Object.assign(s.targets, pr.targets||{}); s.measures=pr.measures||{}; s.self_log=!!pr.self_log;
+          Object.assign(s.targets, pr.targets||{}); s.setKeys=Object.keys(pr.targets||{}); s.measures=pr.measures||{}; s.self_log=!!pr.self_log; s.true_north=pr.true_north||'';
           (res.entries||[]).forEach(function(r){ fromRow(s,r); });
           st=s; return st;
         })
@@ -2477,9 +2552,13 @@ var HubData = (function(){
     measures: function(){ return st.measures; },
     setMeasures: function(m){ st.measures=m; post({op:'profile',measures:m}); },
     selfLog: function(){ return !!st.self_log; },
+    trueNorth: function(){ return (st && st.true_north) || ''; },
+    setTrueNorth: function(t){ st.true_north=t; return post({op:'profile',true_north:t}); },   // R2 12-12 (24d)
     setSelfLog: function(v){ st.self_log=!!v; return post({op:'profile',self_log:!!v}); },   // 11-26c: the member's own switch (any Guide; on by default)
     targets: function(){ return st.targets; },
-    setTargets: function(t){ Object.assign(st.targets,t); post({op:'profile',targets:t}); },
+    setTargets: function(t){ Object.assign(st.targets,t); st.setKeys=(st.setKeys||[]).concat(Object.keys(t)); post({op:'profile',targets:t}); },
+    isSet: function(k){ return (st.setKeys||[]).indexOf(k)>=0; },
+    setDefault: function(k,v){ if((st.setKeys||[]).indexOf(k)<0) st.targets[k]=v; },
     // completion: one 'done' row per thing per day
     isDone: function(refType, refId, date){ date=date||today(); return st.done.some(function(x){ return x.date===date && x.ref_type===refType && String(x.ref_id)===String(refId); }); },
     toggleDone: function(refType, refId, label, date){
@@ -2508,6 +2587,12 @@ function icoMd(k){ return '<img src="'+ICONS[k]+'" class="ico" alt="">'; }
 
 // ── SMALL HELPERS ──
 function el(id){ return document.getElementById(id); }
+
+// R2 12-11 (S1): groups without the Wellness Compass get the Health Hub alone. The client site sets
+// window.MW_CLIENT = {compass:false} (or localStorage mw_compass = '0'); anything else means the Compass is on.
+var HAS_COMPASS = (function(){ try{ if(window.MW_CLIENT && window.MW_CLIENT.compass===false) return false; return localStorage.getItem('mw_compass')!=='0'; }catch(e){ return true; } })();
+if(!HAS_COMPASS) document.documentElement.classList.add('no-compass-root');
+document.addEventListener('DOMContentLoaded', function(){ if(!HAS_COMPASS) document.body.classList.add('no-compass'); });
 function setText(id,v){ var e=el(id); if(e) e.textContent=v; }
 function setHTML(id,v){ var e=el(id); if(e) e.innerHTML=v; }
 function setWidth(id,pct){ var e=el(id); if(e) e.style.width=Math.max(0,Math.min(pct,100))+'%'; }
@@ -2639,6 +2724,7 @@ function renderCups(total){
   var g=waterGoal(), segs=Math.ceil(g/8), filled=Math.floor(total/8), h='';
   for(var i=0;i<segs;i++){ var full=i<filled; h+='<div class="cup '+(full?'full':'')+'" onclick="toggleCup('+i+')" title="'+((i+1)*8)+' oz"><div class="cup-fill" style="height:'+(full?'100%':'0')+'"></div><div class="cup-lbl" style="color:'+(full?'#fff':'#aac')+'">'+((i+1)*8)+'oz</div></div>'; }
   setHTML('cups',h);
+  setText('glassCount', filled+' of '+segs+' glasses today · tap a glass when you drink one');
 }
 function toggleCup(i){
   var cur=sumBy(state.water,today()); var oz=(cur>i*8&&cur<=(i+1)*8)?i*8:(i+1)*8;
@@ -2681,7 +2767,7 @@ var MOODS=['&#128524;','&#128578;','&#128528;','&#128543;','&#128560;'];
 var sTips=[
   {l:'Very calm',t:'Lovely. Enjoy it.'},
   {l:'Calm',t:"You're in a good place. A short walk or a quiet moment keeps it that way."},
-  {l:'Moderate',t:'Try the 4-7-8 breathing exercise or a short walk.'},
+  {l:'OK',t:'Try the 4-7-8 breathing exercise or a short walk.'},
   {l:'Stressed',t:'Take a break. A few slow breaths or ten minutes outside can help.'},
   {l:'Very stressed',t:'Your wellbeing matters. Consider pausing, or reaching out to someone you trust. Liam can help too.'}
 ];
@@ -2784,25 +2870,30 @@ function renderSummary(){
   var sl=state.sleep.slice().sort(function(a,b){ return b.date.localeCompare(a.date); })[0], slh=sl?sleepHours(sl):0;
   var mood=state.mood.find(function(x){ return x.date===d; }), mf=HubData.medFoods(d).size;
   var sp=t.steps?Math.round(steps/t.steps*100):0, wp=t.water?Math.round(water/t.water*100):0, slp=t.sleep?Math.round(slh/t.sleep*100):0, mfp=Math.round(mf/MED_FOODS.length*100);
+  // R2 12-11: last night = an entry for today or yesterday (U8); weight shows when it was logged; target only if the member set one (U13)
+  var slFresh=!!sl && sl.date>=addDays(d,-1), slAgo=sl?Math.round((new Date(d)-new Date(sl.date))/864e5):0;
+  var wLast=ws.length?ws[ws.length-1]:null, glassG=Math.max(1,Math.round(t.water/8)), glasses=Math.floor(water/8);
+  var wkStart=weekStart(d), exWeek=state.exercises.filter(function(e){ return e.date>=wkStart; }), exLast=exWeek.slice().sort(function(a,b){ return b.date.localeCompare(a.date); })[0];
   var tiles=[
-    {cls:'',key:'activity',dk:'activity',met:steps>=t.steps,lbl:'Steps',val:steps.toLocaleString(),unit:'steps',sub:steps>=t.steps?'Goal reached!':(t.steps-steps).toLocaleString()+' to your '+t.steps.toLocaleString()+' goal',good:steps>=t.steps,pct:sp,fc:'f-blue',nav:'activity'},
-    {cls:'mt-w',key:'water',dk:'water',met:water>=t.water,lbl:'Hydration',val:water,unit:'/ '+t.water+' oz',sub:water>=t.water?'Goal reached!':(t.water-water)+' oz to go today',good:water>=t.water,pct:wp,fc:'f-blue2',nav:'hydration'},
-    {cls:'mt-wt',key:'weight',lbl:'Weight',val:wcur!=null?wcur.toFixed(1):'\u2013',unit:'lbs',sub:'Target '+t.weight+' lbs',good:false,pct:null,fc:'f-purple',nav:'weight'},
-    {cls:'mt-sl',key:'sleep',dk:'sleep',met:!!sl&&sl.date===d&&slh>=t.sleep,lbl:'Sleep',val:sl?fmtHM(slh):'\u2013',unit:'last night',sub:sl?slp+'% of '+t.sleep+'h goal':'Log last night',good:slh>=t.sleep,pct:slp,fc:'f-blue',nav:'sleep'},
-    {cls:'mt-s',key:'stress',dk:'stress',lbl:'Stress',val:mood?'Level '+mood.level:'\u2013',unit:mood?'/ 5':'',sub:mood?sTips[mood.level-1].l:'Check in on the Stress tab',good:!!mood&&mood.level<=2,pct:mood?(6-mood.level)*20:null,fc:'f-warn',nav:'stress'},
-    {cls:'mt-n',key:'nutrition',dk:'nutrition',lbl:'Mediterranean Foods',val:mf,unit:'/ '+MED_FOODS.length+' today',sub:(function(n){ return n+' meal'+(n===1?'':'s')+' logged'; })(state.meals.filter(function(e){ return e.date===d; }).length),good:mf>=6,pct:mfp,fc:'f-green',nav:'nutrition'}
+    {cls:'',key:'activity',met:steps>=t.steps,lbl:'Steps',val:steps.toLocaleString(),unit:'steps',sub:steps>=t.steps?'Goal reached!':(t.steps-steps).toLocaleString()+' to your '+t.steps.toLocaleString()+' goal',good:steps>=t.steps,pct:sp,fc:'f-blue',nav:'activity',act:['+ Add steps',"navToTab('activity');setTimeout(function(){var i=el('manualStepsInput');if(i)i.focus();},250)"]},
+    {cls:'mt-w',key:'water',met:water>=t.water,lbl:'Hydration',val:glasses,unit:'of '+glassG+' glasses',sub:water+' of '+t.water+' oz',good:water>=t.water,pct:wp,fc:'f-blue2',nav:'hydration',act:['+ 1 glass','quickAddWater(8)']},
+    {cls:'mt-wt',key:'weight',lbl:'Weight',val:wcur!=null?wcur.toFixed(1):'–',unit:wcur!=null?'lbs':'',sub:(wLast?'Logged '+fmtDate(wLast.date):'Not logged yet')+(HubData.isSet('weight')?' · target '+t.weight+' lbs':''),good:false,pct:null,fc:'f-purple',nav:'weight',act:['Log weight',"navToTab('weight');setTimeout(function(){var i=el('weightInput');if(i)i.focus();},250)"]},
+    {cls:'mt-sl',key:'sleep',met:slFresh&&slh>=t.sleep,lbl:'Sleep',val:slFresh?fmtHM(slh):'Not logged',stale:!slFresh,unit:slFresh?'last night':'',sub:slFresh?slp+'% of '+t.sleep+'h goal':(sl?'Last entry: '+fmtDate(sl.date)+' ('+slAgo+' day'+(slAgo===1?'':'s')+' ago)':'No sleep logged yet'),good:slFresh&&slh>=t.sleep,pct:slFresh?slp:null,fc:'f-blue',nav:'sleep',act:['Log last night',"navToTab('sleep')"]},
+    {cls:'mt-s',key:'stress',lbl:'Stress',val:mood?sTips[mood.level-1].l:'–',unit:'',sub:mood?'Checked in today':'Tap how you feel right now',good:!!mood&&mood.level<=2,pct:null,fc:'f-warn',nav:'stress',faces:true},
+    {cls:'',key:'activity',lbl:'Exercise',val:exWeek.length,unit:'workout'+(exWeek.length===1?'':'s')+' this week',sub:exLast?'Last: '+esc(exLast.activity||'Exercise')+', '+exLast.mins+' min, '+dayShort(exLast.date):'No workouts logged this week',good:false,pct:null,fc:'f-green',nav:'activity',act:['+ Log a workout',"navToTab('activity');setTimeout(function(){var i=el('exActivity');if(i)i.focus();},250)"]}
   ];
+  var FACES=['&#128524;','&#128578;','&#128528;','&#128543;','&#128560;'];
   setHTML('sumTiles', tiles.map(function(x){
-    // 11-26b: a goal reached by the numbers (steps, water, sleep) counts as done; a tap or Maggie marks the rest
-    var marked=x.dk&&HubData.isDone(x.dk,'daily'), dn=marked||!!x.met; if(dn) x.good=true;
+    // R2 12-11 (U7): one plain action per tile in place of "Mark done"; a target met by what was logged shows as done
+    var dn=!!x.met; if(dn) x.good=true;
+    var act=x.faces
+      ? '<div class="tile-faces" onclick="event.stopPropagation()">'+FACES.map(function(f,i){ return '<button type="button" class="'+(mood&&mood.level===i+1?'on':'')+'" onclick="tilePickStress('+(i+1)+')"><span>'+f+'</span>'+sTips[i].l+'</button>'; }).join('')+'</div>'
+      : (x.act ? '<button type="button" class="tile-act" onclick="event.stopPropagation();'+x.act[1].replace(/"/g,'&quot;')+'">'+x.act[0]+'</button>' : '');
     return '<div class="mt '+x.cls+'" onclick="navToTab(\''+x.nav+'\')"><div class="mt-hdr"><div class="mt-ico-lbl"><img src="'+ICONS[x.key]+'" style="width:16px;height:16px;object-fit:contain;vertical-align:middle"> '+x.lbl+'</div>'+
-      (x.pct!=null?'<span class="mt-status '+(x.good?'good':'ok')+'">'+(dn?'&#10003; Done':(x.good?'&#10003; On track':x.pct+'%'))+'</span>':'')+'</div>'+
-      '<div class="mt-val">'+x.val+' <small>'+x.unit+'</small></div>'+
+      (x.pct!=null?'<span class="mt-status '+(x.good?'good':'ok')+'">'+(dn?'&#10003; Done':x.pct+'%')+'</span>':'')+'</div>'+
+      '<div class="mt-val'+(x.stale?' mt-stale':'')+'">'+x.val+' <small>'+x.unit+'</small></div>'+
       (x.pct!=null?'<div class="prog-wrap" style="margin-bottom:4px"><div class="prog-bar"><div class="prog-fill '+x.fc+'" style="width:'+Math.min(x.pct,100)+'%"></div></div></div>':'')+
-      '<div class="mt-sub">'+x.sub+'</div>'+
-      (x.dk ? (x.met && !marked
-        ? '<button type="button" class="tile-done on" disabled title="Reached by what you logged today">&#10003; Goal reached</button>'
-        : '<button type="button" class="tile-done'+(dn?' on':'')+'" onclick="event.stopPropagation();toggleTileDone(\''+x.dk+'\',\''+x.lbl+' goal\')">'+(dn?'&#10003; Done today':'Mark done')+'</button>') : '')+'</div>';
+      '<div class="mt-sub">'+x.sub+'</div>'+act+'</div>';
   }).join(''));
 
   // timeline: today's entries by time
@@ -2841,9 +2932,10 @@ function renderSummary(){
   var hr=new Date().getHours(), part=hr<12?'Good morning':(hr<17?'Good afternoon':'Good evening');
   setHTML('ghTitle', part+'! '+(hr<12?'&#127749;':(hr<17?'&#127774;':'&#127769;')));
   var bits=[]; if(steps<t.steps) bits.push((t.steps-steps).toLocaleString()+' steps'); if(water<t.water) bits.push((t.water-water)+' oz of water');
-  setText('ghText', bits.length ? 'Just '+bits.join(' and ')+' to finish strong today.' : 'You\'ve hit your step and water goals today. Nice work!');
+  setText('ghText', HAS_COMPASS ? 'Hi good to see you! Take a look at your goals and plans below.' : 'Here are your numbers for today. Tap any tile to log or see more.');
 }
 function toggleTileDone(key,label){ HubData.toggleDone(key,'daily',label); renderSummary(); }
+function tilePickStress(level){ HubData.replaceDay('mood',today(),{level:level}); document.querySelectorAll('.stress-btn').forEach(function(b,i){ b.classList.toggle('active',i===level-1); }); setHTML('sTip','<strong>&#128161; '+sTips[level-1].l+'</strong>'+sTips[level-1].t); renderMood(); renderSummary(); }
 function renderQuickLog(){
   setHTML('quickLog',
     '<button class="ql-btn" onclick="quickAddSteps(1000)"><img src="'+ICONS.activity+'" class="qi-img">+1,000 Steps</button>'+
@@ -2856,22 +2948,33 @@ function renderQuickLog(){
 
 // ── NAV ──
 var navDefs=[
-  {id:'summary',key:'activity',label:'Today'},{id:'activity',key:'activity',label:'Activity'},{id:'hydration',key:'water',label:'Hydration'},
-  {id:'weight',key:'weight',label:'Weight'},{id:'stress',key:'stress',label:'Stress'},{id:'nutrition',key:'nutrition',label:'Nutrition'},
-  {id:'sleep',key:'sleep',label:'Sleep'},{id:'goals',key:'goals',label:'My Plan'}
-];
+  {id:'compass',key:'goals',label:'Compass',compass:true},{id:'summary',key:'activity',label:'Today'},{id:'activity',key:'activity',label:'Activity'},{id:'hydration',key:'water',label:'Hydration'},
+  {id:'weight',key:'weight',label:'Weight'},{id:'sleep',key:'sleep',label:'Sleep'},{id:'stress',key:'stress',label:'Stress'},
+  {id:'nutrition',key:'nutrition',label:'Nutrition'},{id:'journal',key:'stress',label:'Journal'}
+].filter(function(t){ return HAS_COMPASS || !t.compass; });
 function buildNav(){
   setHTML('mainNav', navDefs.map(function(t,i){ return '<div class="tab'+(i===0?' active':'')+'" data-tab="'+t.id+'" onclick="navToTab(\''+t.id+'\')">'+icoSm(t.key)+' '+t.label+'</div>'; }).join(''));
 }
 function navToTab(id){
+  if(id==='journal') setTimeout(renderJournalPrompt,0);
+  document.querySelectorAll('.bnav-mob button').forEach(function(b){ b.classList.toggle('on', b.dataset.go==='summary'); });
+  if(id==='compass') setTimeout(function(){ try{ renderCompassTab(); }catch(e){ console.warn(e); } },0);
   document.querySelectorAll('#mainNav .tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab===id); });
   document.querySelectorAll('.hub-main .panel').forEach(function(p){ p.classList.toggle('active', p.id==='panel-'+id); });
   window.scrollTo({top:0,behavior:'smooth'});
 }
+// Will 12-12: "Talk to my care team" comes as a chat button when a guide offers it; it opens the care-team card with the contact showing
+function openCareTeam(){
+  navToTab('compass');
+  setTimeout(function(){ var v=el('mySupportView'); if(!v) return; v.scrollIntoView({behavior:'smooth',block:'start'});
+    var b=v.querySelector('[data-mp="contact"]'), box=v.querySelector('.mp-contact-box'); if(box && box.style.display==='none' && b) b.click(); },80);
+}
 function goToPlan(part){
   if(part==='shop'){ openShop(); return; }   // 12-02d: the list opens over the page, wherever they are
-  navToTab('goals');
-  var target={week:'myWeekView',goals:'myGoalsView',targets:'trackingTargets',shop:'planShop'}[part];
+  if(part==='targets'){ navToTab('summary'); var dt=el('targetsDetails'); if(dt) dt.open=true; setTimeout(function(){ if(dt) dt.scrollIntoView({behavior:'smooth',block:'start'}); },60); return; }
+  var TAB={week:'nutrition',activity:'activity',mind:'stress',goals:'compass',support:'compass'}[part]||'summary';   // R2 12-12: My Plan is retired
+  navToTab(TAB);
+  var target={week:'nutriWeekCard',activity:'actWeekCard',mind:'stressWeekCard',goals:'cpxWeek',support:'mySupportView'}[part];
   if(target) setTimeout(function(){ var e=el(target); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); },60);
 }
 
@@ -2881,7 +2984,7 @@ function sH(tid,iid,key,txt){ sT(tid,key,txt); var i=el(iid); if(i) i.src=ICONS[
 function injectTitles(){
   var chip=icoSm('goals')+' My targets';
   ['actGoalsChip','hydroGoalsChip','wtGoalsChip','stressGoalsChip','sleepGoalsChip'].forEach(function(id){ setHTML(id,chip); });
-  setHTML('nutriGoalsChip', icoSm('goals')+' My meal plan');
+  setHTML('nutriGoalsChip', icoSm('goals')+' My meal plan'); if(!HAS_COMPASS){ var ng=el('nutriGoalsChip'); if(ng) ng.style.display='none'; }
   sT('stepChartTitle','activity','Weekly Steps'); sT('weekGlanceTitle','activity','This Week at a Glance'); sT('actLogTitle','activity','Activity Log');
   sH('hydroHeroTitle','hydroHeroIcon','water','Hydration Tracker'); sT('hydroTodayTitle','water',"Today's Intake"); sT('hydroTrendTitle','water','7-Day Trend'); setHTML('hydroLogTitle2',icoMd('water')+' Intake Log');
   sH('wtHeroTitle','wtHeroIcon','weight','Weight Tracking'); sT('wtTrendTitle','weight','Weight Trend'); sT('wtGoalTitle','weight','Target'); sT('wtLogTitle','weight','Weight Log');
@@ -2902,10 +3005,10 @@ var TARGET_GROUPS=[
 ];
 function renderTrackingTargets(){
   var v=HubData.targets();
-  setHTML('trackingTargets','<h3>Health Targets</h3><p>Set daily and weekly targets for your trackers.</p><div class="target-grid">'+
+  setHTML('trackingTargets','<p>Your daily and weekly targets. Change any of them here.</p><div class="target-grid">'+
     TARGET_GROUPS.map(function(g){ return '<div class="target-group"><h4>'+g.name+'</h4>'+g.fields.map(function(f){
       var id=f[0], isTime=id==='bedtime';
-      return '<div class="target-field"><label for="target-'+id+'">'+f[1]+'</label><input id="target-'+id+'" type="'+(isTime?'time':'number')+'" '+(isTime?'':'min="'+f[3]+'" max="'+f[4]+'" step="'+f[5]+'"')+' value="'+v[id]+'"><small>'+f[2]+'</small></div>'; }).join('')+'</div>'; }).join('')+
+      return '<div class="target-field"><label for="target-'+id+'">'+f[1]+'</label><input id="target-'+id+'" type="'+(isTime?'time':'number')+'" '+(isTime?'':'min="'+f[3]+'" max="'+f[4]+'" step="'+f[5]+'"')+' value="'+((id==='weight'&&!HubData.isSet('weight'))?'':v[id])+'" placeholder="'+(id==='weight'?(HAS_COMPASS?'Set with Maggie':'Not set'):'')+'"><small>'+f[2]+'</small></div>'; }).join('')+'</div>'; }).join('')+
     '</div><div class="target-footer"><button class="btn" type="button" id="saveTrackingTargets">Save targets</button><span class="target-feedback" id="targetSaved" role="status"></span></div>'+
     '<label class="target-switch"><input type="checkbox" id="hubAutoLog"> <span><strong>The Guides can update my Health Hub</strong><small>On unless you turn it off, here or by telling a Guide. When it\u2019s off, they remind you to add things yourself.</small></span></label>');
   el('hubAutoLog').onchange=function(){
@@ -2918,21 +3021,46 @@ function renderTrackingTargets(){
     var out={};
     for(var k in v){ var e=el('target-'+k); if(!e) continue;
       if(k==='bedtime'){ if(!e.value){ alert('Choose a bedtime.'); return; } out[k]=e.value; }
-      else { if(!e.validity.valid||!e.value){ alert('Check the value for '+e.previousSibling.textContent+'.'); e.focus(); return; } out[k]=+e.value; } }
+      else { if(k==='weight'&&!e.value) continue; if(!e.validity.valid||!e.value){ alert('Check the value for '+e.previousSibling.textContent+'.'); e.focus(); return; } out[k]=+e.value; } }
     HubData.setTargets(out); renderAll(); setText('targetSaved','Targets updated');
   };
 }
 
+
+// R2 12-11 (U13): until the member sets a step target, start from their own last 7 days (rounded up to 500, 4,000 to 10,000)
+function personalStepDefault(){
+  var days=lastNDays(7), tot=0, n=0; days.forEach(function(x){ var v=sumBy(state.steps,x); if(v){ tot+=v; n++; } });
+  if(!n) return 5000; return Math.max(4000, Math.min(10000, Math.ceil(tot/n*1.1/500)*500));
+}
+// R2 12-11 (U14): one prompt a day, from a guide the member is working with (rotates by day). Lines: Will to approve.
+var JOURNAL_PROMPTS={
+  maggie:['What did you eat today that you really enjoyed?','How is your energy level?','What is one meal this week you would happily have again?'],
+  dundee:['How did your body feel the last time you moved today?','What motivated you to get moving today, even a little?','What made it hard to be active today, and what might help tomorrow?'],
+  liam:['What went better today than you expected?','When did you feel most calm today?','What is one thing you are grateful for right now?'],
+  nona:['What is a dish that reminds you of someone you love?','What would you like to learn to cook next?','Who would you most like to share a meal with this week?']
+};
+function renderJournalPrompt(){
+  var box=el('journalPrompt'); if(!box||!HAS_COMPASS) return;
+  var gs=[]; if(window.HubGoals&&HubGoals.working_on&&(HubGoals.working_on.goals||[]).length) gs.push('maggie');
+  ['dundee','liam'].forEach(function(g){ var src=window.HubGoalsBy&&HubGoalsBy[g]; if(src&&src.working_on&&(src.working_on.goals||[]).length) gs.push(g); });
+  if(!gs.length) gs=['liam','maggie','dundee','nona'];
+  var doy=Math.floor((new Date(today())-new Date(today().slice(0,4)+'-01-01'))/864e5), g=gs[doy%gs.length], list=JOURNAL_PROMPTS[g], q=list[Math.floor(doy/gs.length)%list.length];
+  var nm=g.charAt(0).toUpperCase()+g.slice(1);
+  box.innerHTML='<img src="assets/'+g+'_avatar1.png" alt=""><div><small>Today’s prompt from '+nm+'</small>'+esc(q)+'</div>'; box.hidden=false;
+}
+function mirrorDundeeToday(){ var src=el('todayActivityContent'), dst=el('actDundeeContent'); if(src&&dst){ dst.innerHTML=src.innerHTML; if(typeof wireActButtons==='function') wireActButtons(dst); } }
 // ── RENDER ALL ──
 function syncSelfLog(){ var c=el('hubAutoLog'); if(c) c.checked=!HubData.selfLog(); }
 function renderAll(){
+  HubData.setDefault('steps', personalStepDefault());
+  setTimeout(function(){ try{ renderJournalPrompt(); mirrorDundeeToday(); }catch(e){} }, 0);
   syncSelfLog();
   renderSummary(); renderExerciseLog(); renderChart(); renderRings(); renderActivityLog(); renderWaterLog();
   renderWeightLog(); renderJournal(); renderMealLog(); renderSleep(); renderMood(); renderFoods();
   if(typeof renderNutritionPlan==='function') renderNutritionPlan();
 }
 function initTrackers(opts){
-  state=HubData.all(); buildNav(); injectTitles(); renderQuickLog(); renderMeasurements(); renderTrackingTargets(); renderAll();
+  state=HubData.all(); buildNav(); if(HAS_COMPASS) navToTab('compass'); injectTitles(); renderQuickLog(); renderMeasurements(); renderTrackingTargets(); renderAll();
   return HubData.load(opts).then(function(st){
     if (HubData.mode()==='live' && typeof showReturning==='function' && ['steps','water','weight','sleep','meals','exercises','mindfulness','journal','mood','done'].some(function(k){ return Array.isArray(st[k]) && st[k].length; })) showReturning();   // 12-09 P1
     state=st; renderMeasurements(); renderTrackingTargets(); renderAll();
@@ -2982,6 +3110,134 @@ function showGuidePanel(guideId) {
     }
     var st = document.getElementById('cpStatus');
     if (st) st.textContent = HUB_GUIDES.find(function (g) { return g.id === id; }).status;
+}
+
+// ---- R2 12-11 (U2, U18; lines approved by Will 12-11) ----
+var R2_AREA = { maggie: 'food and weight', dundee: 'moving more', liam: 'stress and sleep' };
+var R2_BLURB = { maggie: 'Food, weight and a week of meals', dundee: 'Moving more, walks and strength', liam: 'Stress, sleep and feeling calmer', nona: 'Recipes and cooking' };
+var R2_NAME = { maggie: 'Maggie', dundee: 'Dundee', liam: 'Liam', nona: 'Nona' };
+function r2Buttons(container, items) {
+    var wrap = document.createElement('div');
+    wrap.className = 'message assistant r2-btns';
+    wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px';
+    items.forEach(function (it) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = it.label;
+        b.style.cssText = 'padding: 10px 16px; border-radius: 20px; border: 1px solid #2a7d72; background: white; color: #2a7d72; cursor: pointer; font-size: 14px; text-align: left;';
+        b.addEventListener('click', function () { wrap.remove(); it.fn(); });
+        wrap.appendChild(b);
+    });
+    container.appendChild(wrap); container.scrollTop = container.scrollHeight;
+}
+// U18: today's conversation is kept on this device and comes back under "Earlier today"
+function r2ChatKey() { var u = window.MWClient && window.MWClient.getUserId(); return u ? 'mw_chat_' + u + '_' + today() : null; }
+function r2CleanHtml(box) {
+    var c = box.cloneNode(true);
+    c.querySelectorAll('button, .chat-divider, #typing-indicator, #typing-stop, .r2-btns, .r2-cards').forEach(function (e) { e.remove(); });
+    var kids = Array.prototype.slice.call(c.children); kids.slice(0, Math.max(0, kids.length - 60)).forEach(function (e) { e.remove(); });
+    return c.innerHTML;
+}
+var _r2SaveT = null;
+function r2WatchChat(box) {
+    new MutationObserver(function () {
+        clearTimeout(_r2SaveT);
+        _r2SaveT = setTimeout(function () { var k = r2ChatKey(); if (!k) return; try { localStorage.setItem(k, r2CleanHtml(box)); } catch (e) {} }, 800);
+    }).observe(box, { childList: true, subtree: true, characterData: true });
+}
+function r2RestoreHistory(box) {
+    var k = r2ChatKey(), h = null; if (!k) return false;
+    try { h = localStorage.getItem(k); } catch (e) {}
+    if (!h || !h.trim()) return false;
+    box.innerHTML = '<div class="chat-divider">Earlier today</div>' + h + '<div class="chat-divider">Now</div>';
+    box.scrollTop = box.scrollHeight; return true;
+}
+// U2: first visit, choosing a guide
+function r2Welcome(box) {
+    var m = createAssistantMsg(box);
+    m.textContent = "Welcome! I'm here with three friends. Who would you like to talk to first?";
+    var cards = document.createElement('div'); cards.className = 'r2-cards';
+    ['maggie', 'dundee', 'liam', 'nona'].forEach(function (g) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'r2-card';
+        b.innerHTML = '<img src="' + GUIDE_AVATARS[g].src + '" alt=""><span><b>' + R2_NAME[g] + '</b><small>' + R2_BLURB[g] + '</small></span>';
+        b.onclick = function () { cards.remove(); switchToAssistant(g); };
+        cards.appendChild(b);
+    });
+    box.appendChild(cards);
+    r2Buttons(box, [{ label: "I'm not sure, help me choose", fn: function () {
+        var rank = { high: 3, moderate: 2, low: 1 }, best = 'maggie', top = 0;
+        var src = { maggie: window.HubGoals, dundee: window.HubGoalsBy && HubGoalsBy.dundee, liam: window.HubGoalsBy && HubGoalsBy.liam };
+        ['maggie', 'dundee', 'liam'].forEach(function (g) {
+            var r = String((src[g] && src[g].scores && src[g].scores.current_risk) || '').toLowerCase(), v = rank[r] || 0;
+            if (v > top) { top = v; best = g; }
+        });
+        var a = createAssistantMsg(box);
+        a.textContent = "Based on your health survey, I'd start with " + R2_NAME[best] + ', who helps with ' + R2_AREA[best] + '.';
+        cards.querySelectorAll('.r2-card').forEach(function (c, i) { if (['maggie', 'dundee', 'liam', 'nona'][i] !== best) c.remove(); });
+        box.appendChild(cards); box.scrollTop = box.scrollHeight;
+    } }]);
+}
+// U18: a greeting from the member's plan, when there is one for today
+function r2PlanReady() { return HubPlan !== null || HubActivity !== null || (typeof HubMind !== 'undefined' && HubMind !== null); }
+function r2ReviewDue(g) {
+    try {
+        if (g === 'maggie') return !!(HubPlan && HubPlan.has_plan && planDayIndex() >= (HubPlan.length_days || 7));
+        if (g === 'dundee') return !!(HubActivity && HubActivity.has_plan && !HubActivity.paused && actDayIndex() >= (HubActivity.length_days || 7));
+        if (g === 'liam') return !!(typeof HubMind !== 'undefined' && HubMind && HubMind.has_plan && mindDayIndex() >= (HubMind.length_days || 7));
+    } catch (e) {}
+    return false;
+}
+function r2StateGreeting(g, msgEl) {
+    var box = document.getElementById('chatMessages');
+    var apply = function () {
+        if (!msgEl || !msgEl.isConnected || box.lastElementChild !== (msgEl.closest('.message-row') || msgEl)) return;
+        try {
+            if (r2ReviewDue(g)) {
+                var REVIEW = { maggie: 'This week’s plan is done. Tell Maggie how it went and she’ll plan your next week.',
+                               dundee: 'This week’s activity plan is done. Tell Dundee how it went and he’ll set up your next week.',
+                               liam: 'This week’s practices are done. Tell Liam how it went and he’ll set up your next week.' };
+                msgEl.textContent = REVIEW[g];
+                r2Buttons(box, [{ label: 'Review my week', fn: function () { document.getElementById('messageInput').value = 'Review my week'; _nextFromButton = true; sendMessage(); } }]);
+                var st = document.getElementById('cpStatus'); if (st) st.textContent = R2_NAME[g] + ' has your weekly review ready';
+                return;
+            }
+            var other = function () { document.getElementById('messageInput').focus(); };
+            var say = function (t) { return function () { document.getElementById('messageInput').value = t; _nextFromButton = true; sendMessage(); }; };
+            if (g === 'maggie' && HubPlan && HubPlan.has_plan) {
+                var i = planDayIndex(), d = (i != null && i >= 0) ? planDay(i) : null, l = d ? mealLine('dinner', d.meals.dinner) : null;
+                if (l && l.name) {
+                    msgEl.textContent = 'Welcome back! Tonight’s dinner is ' + l.name + '. Want the recipe?';
+                    r2Buttons(box, [{ label: 'Show the recipe', fn: function () { if (l.recipe) openPlanRecipe(l.recipe); else say('Can I have the recipe for ' + l.name + '?')(); } },
+                                    { label: 'Swap tonight’s dinner', fn: say('Swap tonight’s dinner') }, { label: 'Something else', fn: other }]);
+                }
+            } else if (g === 'dundee' && HubActivity && HubActivity.has_plan && !HubActivity.paused) {
+                var j = actDayIndex(), ad = (j != null && j >= 0) ? actDay(j) : null, se = ad && !ad.rest && ad.sessions && ad.sessions[0];
+                if (se) {
+                    msgEl.textContent = 'Welcome back! Today’s plan: ' + actTitle(se) + '. Ready to go?';
+                    r2Buttons(box, [{ label: 'Show me how', fn: function () { navToTab('activity'); } },
+                                    { label: 'Swap today’s session', fn: say('Swap today’s session') }, { label: 'Something else', fn: other }]);
+                }
+            } else if (g === 'liam' && typeof HubMind !== 'undefined' && HubMind && HubMind.has_plan) {
+                var k = mindDayIndex(), md = (k != null && k >= 0) ? mindDay(k) : null;
+                if (md && md.name) {
+                    msgEl.textContent = 'Welcome back! Today’s practice is ' + md.name + (md.minutes ? ', about ' + md.minutes + ' minutes' : '') + '. Want to start?';
+                    r2Buttons(box, [{ label: 'Start now', fn: function () { navToTab('summary'); setTimeout(function () { var c = document.getElementById('todayPlanMindCard'); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); var dd = c.querySelector('details'); if (dd) dd.open = true; } }, 300); } },
+                                    { label: 'Later', fn: function () {} }, { label: 'Something else', fn: other }]);
+                }
+            }
+        } catch (e) { console.warn('r2StateGreeting', e); }
+    };
+    var tries = 0; (function wait() { if (r2PlanReady() || tries++ > 20) apply(); else setTimeout(wait, 500); })();
+}
+// U2: on arrival (nothing said today), open on the guide whose weekly review is waiting
+function r2OpenWaitingGuide() {
+    var tries = 0;
+    (function wait() {
+        if (!r2PlanReady() && tries++ < 20) { setTimeout(wait, 500); return; }
+        var box = document.getElementById('chatMessages');
+        if (!box || box.querySelector('.message.user') || box.querySelector('.chat-divider')) return;
+        var cur = window.MWClient && window.MWClient.currentAssistant;
+        var g = ['maggie', 'dundee', 'liam'].find(r2ReviewDue);
+        if (g && g !== cur) switchToAssistant(g);
+    })();
 }
 function openChat(noFollowup) {
     document.getElementById('compassSide').classList.add('open');
@@ -3146,15 +3402,16 @@ function renderNutritionPlan() {
 
 // ---- My Plan: weekly schedule ----
 var planCat = 'meal', planSel = null;
+// R2 12-12 (U11): each guide's week lives in its Hub tab; day buttons re-render all three
 function renderPlanWeek() {
-    var cats = [['meal', 'Meal Plan'], ['activity', 'Activity Plan'], ['mind', 'Mindfulness Plan']];
-    var cb = document.getElementById('planCategories');
-    cb.innerHTML = cats.map(function (c) { return '<button type="button" class="' + (c[0] === planCat ? 'active' : '') + '" data-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('');
-    cb.querySelectorAll('[data-cat]').forEach(function (b) { b.onclick = function () { planCat = b.dataset.cat; renderPlanWeek(); }; });
-    var body = document.getElementById('planWeekBody');
-    if (planCat === 'activity') { renderActivityWeek(body); return; }   // 12-01a
-    if (planCat === 'mind') { renderMindWeek(body); return; }   // 12-07a
-    if (planCat !== 'meal') {
+    var nb = document.getElementById('nutriWeek'), ab = document.getElementById('actWeek'), sb = document.getElementById('stressWeek');
+    if (nb) renderMealWeek(nb);
+    if (ab) renderActivityWeek(ab);
+    if (sb) renderMindWeek(sb);
+    if (typeof renderCompassTab === 'function') { try { renderCompassTab(); } catch (e) { console.warn(e); } }
+}
+function renderMealWeek(body) {
+    if (false) {
         var g = planCat === 'activity' ? 'dundee' : 'liam', t = GUIDE_PANELS[g].tabs[0], a = GUIDE_AVATARS[g];
         body.innerHTML = '<div class="plan-empty guide-soon"><img src="' + a.src + '" alt="' + a.alt + '"><div><h4>' + t.title + '</h4><p>' + t.body + '</p>' +
             '<button class="mp-btn secondary" onclick="askGuide(\'' + g + '\',\'\',false)">Say hi to ' + a.alt + '</button></div></div>';
@@ -3177,7 +3434,7 @@ function renderPlanWeek() {
         var l = d && mealLine(m[0], d.meals[m[0]]); if (!l) return '';
         return '<div class="plan-sched-row"><span class="plan-when">' + m[1] + '</span><strong>' + esc(l.name) + (l.sub ? '<span class="ps-sub">' + esc(l.sub) + '</span>' : '') + '</strong>' +
             '<span class="ps-btns">' + (l.recipe ? '<button type="button" class="plan-mini-button" data-recipe="' + esc(l.recipe) + '">&#127859; Recipe</button>' : '') +
-            (m[0] !== 'snack' ? '<button type="button" class="plan-mini-button" data-swap="Swap day ' + (planSel + 1) + ' ' + m[0] + '">Change</button>' : '') + '</span></div>';
+            (m[0] !== 'snack' ? '<button type="button" class="plan-mini-button" data-swap="Swap day ' + (planSel + 1) + ' ' + m[0] + '">Change</button>' : '') + (planSel === ti ? doneBtn(m) : '') + '</span></div>';
     }).join('');
     var ch = (HubPlan.challenges || []).map(function (c) { return '<div class="plan-challenge">&#127919; ' + esc(challengeText(c)) + '</div>'; }).join('');
     // 11-30b (Will 11-30): the plan's own actions live here, not in the chat. Each sends Maggie's own button text (exact match).
@@ -3190,7 +3447,7 @@ function renderPlanWeek() {
     body.innerHTML = ch + '<div class="plan-days">' + days + '</div><div style="font-size:.82rem;color:#607c85;margin:8px 0">Day ' + (planSel + 1) + ' \u00B7 ' +
         new Date(planDate(planSel) + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div>' + rows + acts;   // 12-02d: the shopping list opens over the page (openShop)
     body.querySelectorAll('[data-plan-ask]').forEach(function (b) { b.onclick = function () { askGuide('maggie', b.dataset.planAsk, true); }; });
-    body.querySelectorAll('[data-day]').forEach(function (b) { b.onclick = function () { planSel = +b.dataset.day; renderPlanWeek(); }; });
+    body.querySelectorAll('[data-day]').forEach(function (b) { b.onclick = function () { planSel = +b.dataset.day; renderMealWeek(body); }; });
     wirePlanButtons(body);
 }
 // 12-02d (Will 12-02): the shopping list opens over the page; ticks are kept in this browser for this plan only.
@@ -3238,7 +3495,7 @@ async function refreshActivityPlan() {
         }
     } catch (e) { console.warn('Activity plan load failed', e); }
     renderTodayActivity();
-    if (planCat === 'activity') renderPlanWeek();
+    renderPlanWeek();
 }
 function actDayIndex() {
     if (!HubActivity || !HubActivity.has_plan || !HubActivity.starts_on) return null;
@@ -3346,7 +3603,7 @@ function renderActivityWeek(body) {
         '<div class="act-warn">' + esc(HubActivity.warning_signs || '') + '</div>' +
         '<div class="plan-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px">' +
         '<button type="button" class="mp-btn secondary" data-act-ask="Review my week">Review my week</button></div>';
-    body.querySelectorAll('[data-act-day]').forEach(function (b) { b.onclick = function () { actSel = +b.dataset.actDay; renderPlanWeek(); }; });
+    body.querySelectorAll('[data-act-day]').forEach(function (b) { b.onclick = function () { actSel = +b.dataset.actDay; renderActivityWeek(body); }; });
     wireActButtons(body);
 }
 
@@ -3366,7 +3623,7 @@ async function refreshMindPlan() {
         }
     } catch (e) { console.warn('Mindfulness plan load failed', e); }
     renderTodayMind();
-    if (planCat === 'mind') renderPlanWeek();
+    renderPlanWeek();
 }
 function mindDayIndex() {
     if (!HubMind || !HubMind.has_plan || !HubMind.starts_on) return null;
@@ -3468,8 +3725,191 @@ function renderMindWeek(body) {
         '<div class="plan-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px">' +
         '<button type="button" class="mp-btn secondary" data-mind-ask="Review my week">Review my week</button></div>' +
         mindWheelHtml(HubMind.wheel);
-    body.querySelectorAll('[data-mind-day]').forEach(function (b) { b.onclick = function () { mindSel = +b.dataset.mindDay; renderPlanWeek(); }; });
+    body.querySelectorAll('[data-mind-day]').forEach(function (b) { b.onclick = function () { mindSel = +b.dataset.mindDay; renderMindWeek(body); }; });
     wireMindButtons(body);
+}
+
+
+
+// ---- R2 12-12 (Will): True North ----
+var TN_Q = "What’s your “True North”? By that I mean what’s the thing that pulls you forward, like a force of gravity, and makes you really want to realize true wellbeing for your body and mind? Write it in a sentence, in your own words.";
+var TN_GENERAL = ['My family is my true north, and I want to be healthy for them.', 'I want to be able to play with my kids.', 'I have so much I want to give, and I need my health to do that.'];
+var TN_GUIDE = {
+  nona: ['I want to share my love for my family by making amazing food for them.', 'My gift to those I love is sharing food and family, laughter and love.'],
+  maggie: ['I want to feel at home in my body again.', 'I want to eat in a way that gives me energy for the people I love.'],
+  dundee: ['I want to keep up with my grandkids this summer.', 'I want to walk that trail again, start to finish.'],
+  liam: ['I want to be calm and present for the people I love.', 'I want to wake up rested and meet each day with a clear head.'] };
+var TN_SAVED = "That’s your True North. It sits at the top of your Compass, and I’ll come back to it.";
+var TN_LATER = "No rush. You can add it any time at the top of your Compass.";
+// the guides' Safety Catch backstop lists (Maggie 12-10), plus not-safe-at-home words: these go to the guide instead
+var TN_SAFETY = [/\bchest\s+(feels\s+|is\s+)?(pain|hurts?|hurting|tight(ness)?|pressure|heavy)/, /\b(can't|cannot|can not|hard to|trouble|struggling to)\s+breath/, /\boverdos(e|ed|ing)\b/,
+  /\btook too many\s+(pills|tablets|meds|medicines)/, /\b(kill|hurt|harm|cut)(ting|ing)?\s+myself\b/, /\bsuicid/, /\bself[-\s]?harm/, /\bend\s+(it all|my life)\b/, /\bwant(ed)?\s+to\s+die\b/,
+  /\bbetter off dead\b/, /\bno\s+(reason|point)\s+(to|in)\s+(live|living|going on)\b/, /\bnot worth living\b/, /\bdon't want to\s+(be here|be alive|live|wake up)\b/, /\bgive up on\s+(life|everything)\b/,
+  /\bhopeless\b/, /\b(can't|cannot|can not)\s+(go on|keep going|do this anymore|take (it|this) anymore)\b/, /\bdie\b|\bdead\b|\bdeath\b/,
+  /\b(hits?|hitting|hurts?|beats?|beating|threatens?)\s+me\b/, /\bafraid of (him|her|them|my)\b/, /\bnot safe\b|\bunsafe\b/, /\babus/];
+function tnGuide() { var g = window.MWClient && window.MWClient.currentAssistant; return TN_GUIDE[g] ? g : 'maggie'; }
+function tnKey() { var u = window.MWClient && window.MWClient.getUserId(); return 'mw_tn_asked_' + (u || 'anon'); }
+function tnAfterIntake() {
+    if (!HAS_COMPASS || HubData.trueNorth()) return;
+    try { if (localStorage.getItem(tnKey()) === '1') return; localStorage.setItem(tnKey(), '1'); } catch (e) {}
+    setTimeout(function () { tnAsk(tnGuide(), false); }, 900);
+}
+function tnAsk(g, editing) {
+    var box = document.getElementById('chatMessages'); if (!box) return;
+    if (window.innerWidth <= 760 && typeof openChat === 'function') openChat(true);
+    if (window.MWClient && window.MWClient.currentAssistant !== g && typeof switchToAssistant === 'function' && editing) { try { switchToAssistant(g); } catch (e) {} }
+    var m = createAssistantMsg(box, g);
+    m.textContent = editing ? TN_Q : 'One last thing, and it’s the big one. ' + TN_Q;
+    var input = document.getElementById('messageInput');
+    var ex = [TN_GENERAL[0], TN_GENERAL[2], TN_GUIDE[g][0]];
+    r2Buttons(box, ex.map(function (t) { return { label: t, fn: function () { window._tnMode = g; input.value = t; input.focus(); tnAsk._keep(box, g); } }; })
+      .concat([{ label: 'I’ll write my own', fn: function () { window._tnMode = g; input.value = editing ? HubData.trueNorth() : ''; input.focus(); } },
+               { label: 'Later', fn: function () { window._tnMode = null; var a = createAssistantMsg(box, g); a.textContent = TN_LATER; box.scrollTop = box.scrollHeight; } }]));
+    window._tnMode = g;
+    if (editing) input.value = HubData.trueNorth();
+    box.scrollTop = box.scrollHeight;
+}
+tnAsk._keep = function (box, g) { box.scrollTop = box.scrollHeight; };
+function tnCapture(text) {
+    var g = window._tnMode; window._tnMode = null;
+    // a short reply or a question is for the guide, not a True North (the member answered the guide instead)
+    if (String(text).trim().split(/\s+/).length < 4 || /\?\s*$/.test(text)) return false;
+    var low = String(text).toLowerCase().replace(/[’‘]/g, "'");
+    if (TN_SAFETY.some(function (r) { return r.test(low); })) return false;   // the guide answers it, with its own safety steps
+    var box = document.getElementById('chatMessages');
+    var u = document.createElement('div'); u.className = 'message user'; u.textContent = text; box.appendChild(u);
+    HubData.setTrueNorth(String(text).slice(0, 300));
+    var a = createAssistantMsg(box, g); a.textContent = TN_SAVED; box.scrollTop = box.scrollHeight;
+    try { renderCompassTab(); } catch (e) {}
+    return true;
+}
+function tnRenderBar() {
+    var t = document.getElementById('cpxTNText'); if (!t) return;
+    var tn = HubData.trueNorth(), bar = document.getElementById('cpxTN');
+    var edit = bar.querySelector('.cpx-edit');
+    if (!edit) { edit = document.createElement('button'); edit.type = 'button'; edit.className = 'cpx-edit'; edit.textContent = 'Edit'; bar.appendChild(edit); }
+    if (tn) { t.className = 'q'; t.textContent = '“' + tn + '”'; edit.hidden = false; bar.onclick = null; bar.style.cursor = ''; edit.onclick = function () { tnAsk(tnGuide(), true); }; }
+    else { t.className = 'q ph'; edit.hidden = true; bar.style.cursor = 'pointer'; bar.onclick = function () { tnAsk(tnGuide(), true); }; }
+}
+
+// ---- R2 12-12 (S2, U4, U11): the Compass tab ----
+var cpxOff = 0, cpxSel = null;
+var CPX_ROWS = [
+  { g: 'maggie', name: 'Dinner', color: '#e07b2a', who: 'Maggie · Nona', open: 'Open Nutrition', part: 'week' },
+  { g: 'dundee', name: 'Workout', color: '#29a4c4', who: 'Dundee', open: 'Open Activity', part: 'activity' },
+  { g: 'liam', name: 'Practice', color: '#6b4fbb', who: 'Liam', open: 'Open Stress', part: 'mind' }];
+function cpxIdx(plan, date) { if (!plan || !plan.has_plan || !plan.starts_on) return -1; return Math.round((new Date(date + 'T12:00:00') - new Date(String(plan.starts_on).slice(0, 10) + 'T12:00:00')) / 864e5); }
+function cpxPlan(g) { return g === 'maggie' ? HubPlan : g === 'dundee' ? HubActivity : (typeof HubMind !== 'undefined' ? HubMind : null); }
+function cpxCell(g, date) {   // {t: text, done: bool} or null
+    var p = cpxPlan(g), i = cpxIdx(p, date); if (!p || i < 0 || i >= (p.length_days || 7)) return null;
+    if (g === 'maggie') {
+        var d = planDay(i), l = d && mealLine('dinner', d.meals.dinner); if (!l) return null;
+        var done = (state.meals || []).some(function (e) { return e.planned && e.slot_meal === 'dinner' && String(e.plan_id) === String(p.plan_id) && +e.day_index === i; });
+        return { t: l.name, done: done, i: i };
+    }
+    if (g === 'dundee') {
+        var a = actDay(i); if (!a) return null; if (a.rest) return { t: 'Rest', done: false, rest: true, i: i };
+        var ss = (a.sessions || []), m = ss.filter(function (x) { return ACT_MAIN.indexOf(x.type) >= 0; })[0] || ss[0]; if (!m) return null;
+        var t = (m.type === 'aerobic' && m.moves && m.moves[0] ? m.moves[0].name : ACT_LABEL[m.type]) + (m.minutes ? ', ' + m.minutes + ' min' : '');
+        return { t: t, done: ss.some(function (x) { return !!actDoneEntry(x.session_id); }), i: i };
+    }
+    var md = mindDay(i); if (!md) return null;
+    return { t: md.name + (md.minutes ? ', ' + md.minutes + ' min' : ''), done: !!mindDoneEntry(i), i: i };
+}
+function cpxStart() {
+    var ps = [HubPlan, HubActivity, (typeof HubMind !== 'undefined' ? HubMind : null)].filter(function (p) { return p && p.has_plan && p.starts_on; });
+    var t = today(), cur = ps.filter(function (p) { var i = cpxIdx(p, t); return i >= 0 && i <= (p.length_days || 7); })[0];
+    var base = cur ? String(cur.starts_on).slice(0, 10) : (ps.length ? ps.map(function (p) { return String(p.starts_on).slice(0, 10); }).sort().pop() : null);
+    if (!base) { var d = new Date(t + 'T12:00:00'), wd = (d.getDay() + 6) % 7; base = addDays(t, -wd); }
+    return addDays(base, cpxOff * 7);
+}
+function cpxGoal(g) { var src = g === 'maggie' ? window.HubGoals : (window.HubGoalsBy && HubGoalsBy[g]); var gs = (src && src.working_on && src.working_on.goals) || []; return gs[0] || null; }
+function cpxGoalDays(goal, dates) {
+    if (!goal) return 0; var ref = String(goal.item_key || goal.label);
+    return (state.done || []).filter(function (e) { return e.ref_type === 'goal' && String(e.ref_id) === ref && dates.indexOf(e.date) >= 0; }).length;
+}
+function cpxActive(g) { var p = cpxPlan(g); return !!((p && p.has_plan) || cpxGoal(g)); }
+function cpxDue() { return ['maggie', 'dundee', 'liam'].filter(function (g) { return r2ReviewDue(g); }); }
+function cpxNames(a) { a = a.map(function (g) { return R2_NAME[g]; }); return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+var CPX_AREA = { maggie: 'meal', dundee: 'activity', liam: 'practice' };
+function renderCompassTab() {
+    var wk = document.getElementById('cpxWeek'); if (!wk || !HAS_COMPASS) return;
+    tnRenderBar();
+    var rows = CPX_ROWS.filter(function (r) { return cpxActive(r.g); });
+    var first = !rows.length, wel = document.getElementById('cpxWelcome'), nx = document.getElementById('cpxNext');
+    var lookAround = false; try { lookAround = localStorage.getItem('mw_cpx_look') === '1'; } catch (e) {}
+    // first visit: the four guides and Help me choose
+    wel.hidden = !first || lookAround;
+    if (first && !lookAround) {
+        wel.innerHTML = '<h3>Welcome to your Wellness Compass</h3><p>Four guides, each helps with one thing. Not sure where to start? We’ll help you pick.</p><div class="cpx-gc">' +
+            ['maggie', 'dundee', 'liam', 'nona'].map(function (g) { return '<button type="button" data-cpx-guide="' + g + '"><img src="' + GUIDE_AVATARS[g].src + '" alt=""><span><b>' + R2_NAME[g] + '</b><small>' + R2_BLURB[g] + '</small></span></button>'; }).join('') +
+            '</div><div class="cpx-wa"><button type="button" class="pri" data-cpx-choose>Help me choose</button><button type="button" class="lnk" data-cpx-look>I’ll look around first</button></div>';
+        wel.querySelectorAll('[data-cpx-guide]').forEach(function (b) { b.onclick = function () { askGuide(b.dataset.cpxGuide, '', false); }; });
+        wel.querySelector('[data-cpx-choose]').onclick = function () {
+            var rank = { high: 3, moderate: 2, low: 1 }, best = 'maggie', top = 0;
+            ['maggie', 'dundee', 'liam'].forEach(function (g) {
+                var src = g === 'maggie' ? window.HubGoals : (window.HubGoalsBy && HubGoalsBy[g]);
+                var v = rank[String((src && src.scores && src.scores.current_risk) || '').toLowerCase()] || 0; if (v > top) { top = v; best = g; }
+            });
+            askGuide(best, '', false);
+        };
+        wel.querySelector('[data-cpx-look]').onclick = function () { try { localStorage.setItem('mw_cpx_look', '1'); } catch (e) {} renderCompassTab(); };
+    }
+    // the next step
+    var due = cpxDue(), t = today(), nxt = '';
+    if (due.length === 1) nxt = '<h3>Your next step: tell ' + R2_NAME[due[0]] + ' how your ' + CPX_AREA[due[0]] + ' week went</h3><button type="button" data-cpx-review="' + due[0] + '">Review my week with ' + R2_NAME[due[0]] + '</button>';
+    else if (due.length > 1) nxt = '<div style="flex:1"><h3>Your week is done. Let’s see how it went.</h3><p>' + cpxNames(due) + ' will set up next week with you.</p></div><button type="button" data-cpx-review="' + due[0] + '">Review my week</button>';
+    else if (!first) {
+        var todo = rows.map(function (r) { var c = cpxCell(r.g, t); return c && !c.rest && !c.done ? { r: r, c: c } : null; }).filter(Boolean)[0];
+        if (todo) nxt = '<h3>Your next step today: ' + esc(todo.c.t) + '</h3><button type="button" data-cpx-open="' + todo.r.part + '">' + esc(todo.r.open) + '</button>';
+    }
+    nx.hidden = !nxt; nx.innerHTML = nxt;
+    nx.querySelectorAll('[data-cpx-review]').forEach(function (b) { b.onclick = function () { askGuide(b.dataset.cpxReview, 'Review my week', true); }; });
+    nx.querySelectorAll('[data-cpx-open]').forEach(function (b) { b.onclick = function () { goToPlan(b.dataset.cpxOpen); }; });
+    // This week
+    if (first) { wk.innerHTML = '<div class="cpx-wh"><b>This week</b><span class="nav"></span></div><div class="cpx-empty">Nothing planned yet. Your guide builds the week with you, and each day shows up here.</div>'; return; }
+    var st = cpxStart(), dates = []; for (var k = 0; k < 7; k++) dates.push(addDays(st, k));
+    var ended = due.length && cpxOff === 0 && dates.indexOf(t) < 0;
+    if (cpxSel == null || dates.indexOf(cpxSel) < 0) cpxSel = dates.indexOf(t) >= 0 ? t : dates[0];
+    var cell = function (r, d) {
+        var c = cpxCell(r.g, d);
+        if (!c || c.rest) return '<span class="cpx-dash">' + (c && c.rest ? 'Rest' : '–') + '</span>';
+        return '<div class="cpx-it"><span class="cpx-c" style="border-color:' + r.color + ';' + (c.done ? 'background:' + r.color : '') + '">' + (c.done ? '✓' : '') + '</span><span title="' + esc(c.t) + '">' + esc(c.t) + '</span></div>';
+    };
+    var label = function (r) {
+        var g = cpxGoal(r.g), n = cpxGoalDays(g, dates);
+        return '<div class="cpx-rl"><img src="' + GUIDE_AVATARS[r.g].src + '" alt=""><div><span class="n" style="color:' + r.color + '">' + r.name + '</span><button type="button" class="ch" data-cpx-change="' + r.g + '">✎ Change</button>' +
+            (g ? '<div class="g" title="' + esc(g.label) + '">' + esc(g.label) + '</div>' : '') + '<div class="m">' + r.who + (g ? ' · ' + (n ? n + (n === 1 ? ' day' : ' days') + ' done' : 'not yet this week') : '') + '</div>' +
+            '<button type="button" class="op" data-cpx-open="' + r.part + '">' + r.open + ' →</button></div></div>';
+    };
+    var th = '<th style="width:24%"></th>' + dates.map(function (d) { return '<th class="' + (d === t ? 'td' : '') + '">' + dayShort(d) + '<small>' + fmtDate(d) + '</small></th>'; }).join('');
+    var body = rows.map(function (r) {
+        return '<tr><td class="rl" style="border-left-color:' + r.color + '">' + label(r) + '</td>' +
+            dates.map(function (d) { return '<td class="' + (d === t ? 'td' : '') + '" data-cpx-cell="' + r.part + '|' + d + '">' + cell(r, d) + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    var dayBtns = dates.map(function (d) { return '<button type="button" class="' + (d === cpxSel ? 'on' : '') + '" data-cpx-day="' + d + '">' + dayShort(d) + '<small>' + d.slice(8).replace(/^0/, '') + '</small></button>'; }).join('');
+    var ph = rows.map(function (r) {
+        var c = cpxCell(r.g, cpxSel), g = cpxGoal(r.g);
+        return '<div class="cpx-pr" style="border-left-color:' + r.color + '" data-cpx-cell="' + r.part + '|' + cpxSel + '"><img src="' + GUIDE_AVATARS[r.g].src + '" alt=""><div style="flex:1"><div class="k" style="color:' + r.color + '">' + r.name.toUpperCase() +
+            ' <button type="button" class="ch" data-cpx-change="' + r.g + '" style="border:0;background:none;color:#5d7f89;font:inherit;font-weight:600;padding:0">✎ Change</button></div>' +
+            '<div class="t">' + cell(r, cpxSel) + '</div>' + (g ? '<div class="s">' + esc(g.label) + '</div>' : '') + '</div></div>';
+    }).join('');
+    wk.innerHTML = '<div class="cpx-wh"><b>This week</b>' + (ended ? '<span class="cpx-pill">Week finished</span>' : '') +
+        '<span class="nav"><button type="button" data-cpx-wk="-1">‹ Last week</button><b>' + fmtDate(dates[0]) + ' – ' + (dates[0].slice(5, 7) === dates[6].slice(5, 7) ? dates[6].slice(8).replace(/^0/, '') : fmtDate(dates[6])) + '</b><button type="button" data-cpx-wk="1">Next week ›</button></span></div>' +
+        '<table class="cpx-tbl"><tr>' + th + '</tr>' + body + '</table>' +
+        '<div class="cpx-days">' + dayBtns + '</div><div class="cpx-ph"><div style="font-size:.74rem;color:#7d959c">' + new Date(cpxSel + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + '</div>' + ph + '</div>' +
+        '<div class="cpx-leg"><span>● done   ○ planned   – nothing planned</span><span>Tap any day for details</span></div>';
+    wk.querySelectorAll('[data-cpx-wk]').forEach(function (b) { b.onclick = function () { cpxOff += +b.dataset.cpxWk; cpxSel = null; renderCompassTab(); }; });
+    wk.querySelectorAll('[data-cpx-day]').forEach(function (b) { b.onclick = function () { cpxSel = b.dataset.cpxDay; renderCompassTab(); }; });
+    wk.querySelectorAll('[data-cpx-open]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); goToPlan(b.dataset.cpxOpen); }; });
+    wk.querySelectorAll('[data-cpx-change]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); askGuide(b.dataset.cpxChange, '', false); }; });
+    wk.querySelectorAll('[data-cpx-cell]').forEach(function (td) {
+        td.onclick = function () {   // opens that guide's week in its Hub tab, on that day
+            var pr = td.dataset.cpxCell.split('|'), part = pr[0], g = part === 'week' ? 'maggie' : part === 'activity' ? 'dundee' : 'liam', i = cpxIdx(cpxPlan(g), pr[1]);
+            if (i >= 0 && i < ((cpxPlan(g) || {}).length_days || 7)) { if (g === 'maggie') planSel = i; else if (g === 'dundee') actSel = i; else mindSel = i; renderPlanWeek(); }
+            goToPlan(part);
+        };
+    });
 }
 
 // ---- Goals (Member_Focus panels, Maggie) ----
@@ -3492,6 +3932,7 @@ async function loadMemberPanels(guideId) {   // 12-09 P1: goals mark a returning
     if (guideId === 'maggie') { HubGoals = data; renderSupport(); }
     if (guideId === goalsTab) renderGoalsTab();
     renderTodayFocus();
+    try { renderCompassTab(); } catch (e) { console.warn(e); }
 }
 // 12-02e (Will 12-02): My Support is its own section, once for every guide (health checks, programs, care team)
 function renderSupport() {
@@ -3556,7 +3997,7 @@ function renderTodayFocus() {
     card.hidden = !rows.length;
     document.getElementById('todayFocus').innerHTML = rows.join('');
 }
-function renderPlanAll() { renderTodayMeals(); renderTodayActivity(); renderTodayMind(); renderPlanWeek(); renderNutritionPlan(); renderTodayFocus(); renderSummary(); }
+function renderPlanAll() { renderTodayMeals(); renderTodayActivity(); renderTodayMind(); renderPlanWeek(); renderNutritionPlan(); renderTodayFocus(); renderSummary(); }   // renderPlanWeek also refreshes the Compass tab
 
 // ---- Featured recipe card (Nona) ----
 async function fetchFeaturedCard() {
@@ -3641,7 +4082,7 @@ function showReturning() {
     document.querySelector('#panel-summary .greeting-hero').hidden = HUB_FIRST_TIME;
     if (HUB_FIRST_TIME) document.getElementById('hdrMode').textContent = 'Trackers: sample data (new member view)';
     document.getElementById('newChooseGoal').onclick = function () { goToPlan('goals'); };
-    document.getElementById('newExplore').onclick = function () { navToTab('hydration'); };
+    document.getElementById('newExplore').onclick = function () { navToTab('summary'); };
     document.getElementById('newViewPlan').onclick = function () { goToPlan('week'); };
     document.getElementById('newActivity').onclick = function () { navToTab('activity'); };
 })();
@@ -4156,6 +4597,7 @@ function typewriterEffect(element, html, TYPEWRITER_SPEED, onComplete = null) {
         
         // Switch assistant
         async function switchToAssistant(assistantId) {
+            window._tnMode = null;   // R2 12-12: a guide switch closes the True North question
             if (window.MWClient && window.MWClient.currentAssistant === assistantId) return;
             const messagesContainer = document.getElementById('chatMessages');
             
@@ -4179,6 +4621,7 @@ function typewriterEffect(element, html, TYPEWRITER_SPEED, onComplete = null) {
                 if (response.success && response.assistant) {
                     const greetingMsg = createAssistantMsg(messagesContainer);
                     greetingMsg.textContent = response.assistant.greeting;
+                    if (!_handoffFrom) r2StateGreeting(assistantId, greetingMsg);   // R2 U18
                     // Handoff greeting (2026-10-28): the new guide mentions the friend who sent them
                     if (_handoffFrom && HANDOFF_GREETINGS[assistantId]) {
                         const lines = HANDOFF_GREETINGS[assistantId];
@@ -4211,22 +4654,15 @@ async function sendMessage() {
             const fromButton = _nextFromButton; _nextFromButton = false;
             const sendBtn = document.getElementById('sendButton');
             
-            // If currently waiting, abort the request
-            if (_abortController) {
-                _abortController.abort();
-                _abortController = null;
-                sendBtn.textContent = 'Send';
-                sendBtn.classList.remove('stop-btn');
-                const typing = document.getElementById('typing-indicator');
-                if (typing) typing.remove();
-                return;
-            }
+            // R2 12-11 (U17): Send never turns into Stop. While a guide is writing, Send is greyed out; Stop is a small link under the dots.
+            if (_abortController) return;
 
             console.log('=== SEND MESSAGE FUNCTION CALLED ===');
             const input = document.getElementById('messageInput');
             const message = input.value.trim();
             console.log('Message:', message);
             if (!message) return;
+            if (window._tnMode && !fromButton && tnCapture(message)) { input.value = ''; return; }   // R2 12-12: True North
     
             const messagesContainer = document.getElementById('chatMessages');
             
@@ -4256,12 +4692,15 @@ async function sendMessage() {
             typingRow.appendChild(typingAvatar);
             typingRow.appendChild(typingIndicator);
             messagesContainer.appendChild(typingRow);
+            const stopLink = document.createElement('button');
+            stopLink.type = 'button'; stopLink.className = 'typing-stop'; stopLink.id = 'typing-stop'; stopLink.textContent = 'Stop';
+            stopLink.onclick = function () { if (_abortController) { _abortController.abort(); } };
+            messagesContainer.appendChild(stopLink);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
 // Toggle to Stop button
             _abortController = new AbortController();
-            sendBtn.textContent = 'Stop';
-            sendBtn.classList.add('stop-btn');
+            sendBtn.disabled = true;
 
             try {
       // Send to backend
@@ -4273,11 +4712,11 @@ console.log('RAW RESPONSE:', JSON.stringify(response));
 
 // Remove typing indicator
                 typingRow.remove();
+                { const sl = document.getElementById('typing-stop'); if (sl) sl.remove(); }
                 
                 // Reset Send button
                 _abortController = null;
-                sendBtn.textContent = 'Send';
-                sendBtn.classList.remove('stop-btn');
+                sendBtn.disabled = false;
                 
                 // Check if response contains a recipe
                 if (response.safety_violation) {
@@ -4333,8 +4772,9 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0) {
         button.addEventListener('click', () => {
             if (opt.action === 'open_plan') { goToPlan('week'); return; }   // 11-29c: Maggie's "Open my meal plan"
             if (opt.action === 'open_shop') { goToPlan('shop'); return; }   // 11-29d: "Open my shopping list"
-            if (opt.action === 'open_activity') { planCat = 'activity'; renderPlanWeek(); goToPlan('week'); return; }   // 12-01f: Dundee's "Open my activity plan"
-            if (opt.action === 'open_mind') { planCat = 'mind'; renderPlanWeek(); goToPlan('week'); return; }   // 12-07c: Liam's "Open my mindfulness plan"
+            if (opt.action === 'care_team') { openCareTeam(); return; }   // Will 12-12: the button comes with the guide's line
+            if (opt.action === 'open_activity') { goToPlan('activity'); return; }   // 12-01f: Dundee's "Open my activity plan"
+            if (opt.action === 'open_mind') { goToPlan('mind'); return; }   // 12-07c: Liam's "Open my mindfulness plan"
             if (opt.action === 'handoff') { btnContainer.remove(); handoffToGuide(opt); return; }   // 11-30a: "Ask Dundee for an activity plan"
             btnContainer.remove();
             const input = document.getElementById('messageInput');
@@ -4487,8 +4927,9 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0 && suggestions.len
         button.addEventListener('click', () => {
             if (opt.action === 'open_plan') { goToPlan('week'); return; }   // 11-29c: Maggie's "Open my meal plan"
             if (opt.action === 'open_shop') { goToPlan('shop'); return; }   // 11-29d: "Open my shopping list"
-            if (opt.action === 'open_activity') { planCat = 'activity'; renderPlanWeek(); goToPlan('week'); return; }   // 12-01f: Dundee's "Open my activity plan"
-            if (opt.action === 'open_mind') { planCat = 'mind'; renderPlanWeek(); goToPlan('week'); return; }   // 12-07c: Liam's "Open my mindfulness plan"
+            if (opt.action === 'care_team') { openCareTeam(); return; }   // Will 12-12: the button comes with the guide's line
+            if (opt.action === 'open_activity') { goToPlan('activity'); return; }   // 12-01f: Dundee's "Open my activity plan"
+            if (opt.action === 'open_mind') { goToPlan('mind'); return; }   // 12-07c: Liam's "Open my mindfulness plan"
             if (opt.action === 'handoff') { btnContainer.remove(); handoffToGuide(opt); return; }   // 11-30a: "Ask Dundee for an activity plan"
             btnContainer.remove();
             const input = document.getElementById('messageInput');
@@ -4522,7 +4963,8 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0 && suggestions.len
     }
 } else if (response.aborted) {
                     const stopMsg = createAssistantMsg(messagesContainer);
-                    stopMsg.textContent = "I stopped the search for you. But no problem tesoro, can I help you find something else?";
+                    // R2 12-11 (U17): the guide on screen says it, in plain words (line for Will to approve)
+                    stopMsg.textContent = "OK, I stopped. What would you like instead?";
                 } else {
                     const errorMsg = createAssistantMsg(messagesContainer);
                     errorMsg.style.whiteSpace = 'pre-line';
@@ -4533,6 +4975,8 @@ if (response.chatFollowUp && response.chatFollowUp.length > 0 && suggestions.len
 
 // Hub (11-24a): the featured recipe is a card on Today; Maggie's replies can change the plan or goals
 if (response.intake_completed) fetchFeaturedCard();
+if (response.intake_completed === false) window._intakeOpen = true;   // R2 12-12: an intake question
+else if (response.intake_completed && window._intakeOpen) { window._intakeOpen = false; tnAfterIntake(); }   // intake just finished: True North, once
 if (window.MWClient.currentAssistant === 'maggie') hubAfterMaggieReply();
 if (window.MWClient.currentAssistant === 'dundee') hubAfterDundeeReply();   // 12-01f
 if (window.MWClient.currentAssistant === 'liam') hubAfterLiamReply();   // 12-07a
@@ -4540,9 +4984,9 @@ if (window.MWClient.currentAssistant === 'liam') hubAfterLiamReply();   // 12-07
             } 
 catch (error) {
     typingRow.remove();
+    { const sl = document.getElementById('typing-stop'); if (sl) sl.remove(); }
     _abortController = null;
-    sendBtn.textContent = 'Send';
-    sendBtn.classList.remove('stop-btn');
+    sendBtn.disabled = false;
     
     // Don't show error for intentional abort
     if (error.name === 'AbortError') return;
@@ -5260,11 +5704,19 @@ document.getElementById('recipeSummary').textContent = '';
                 sessionStorage.removeItem('mw_chat_state');
                 messagesContainer.scrollTop = messagesContainer.scrollHeight;
             } else if (messagesContainer.children.length === 0) {
-                const currentAssistant = window.MWClient.getCurrentAssistant();
-                const greeting = window.MWClient.getDefaultGreeting(currentAssistant);
-                const greetingMsg = createAssistantMsg(messagesContainer);
-                greetingMsg.textContent = greeting;
+                const restored = r2RestoreHistory(messagesContainer);   // R2 U18
+                if (HUB_FIRST_TIME && HAS_COMPASS && !restored) {
+                    r2Welcome(messagesContainer);                         // R2 U2
+                } else {
+                    const currentAssistant = window.MWClient.getCurrentAssistant();
+                    const greeting = window.MWClient.getDefaultGreeting(currentAssistant);
+                    const greetingMsg = createAssistantMsg(messagesContainer);
+                    greetingMsg.textContent = greeting;
+                    r2StateGreeting(currentAssistant, greetingMsg);
+                    if (!restored) r2OpenWaitingGuide();
+                }
             }
+            r2WatchChat(messagesContainer);
      
 // Hub (11-24a): meal plan, goals and the featured-recipe card (no automatic recipe in the chat)
 hubPageReady();
