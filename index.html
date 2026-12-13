@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-12a | Round-2 UX: Compass tab first (True North with compass rose, next step, This week by guide, first-visit welcome, My Support); plans in Nutrition/Activity/Stress; My Plan retired; Today tiles and goals; Journal tab; chat history, welcome cards, review greetings, tap answers; care team button from the guide; True North asked after intake (SQL 24d). Hub-only groups: window.MW_CLIENT={compass:false}. -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-13a | Round 3: My Health Hub and Wellness Compass as two spaces with their own tabs (Hub: Today, Recipes, Activity, Hydration, Weight, Sleep, Stress, Nutrition, Journal; Compass: My Compass, Maggie, Dundee, Liam, Nona); switch in the header, bottom bar on phone; plans on the guide pages; chat on both sides for Compass groups; Hub-only groups: window.MW_CLIENT={compass:false}. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1332,6 +1332,19 @@ nav::-webkit-scrollbar{display:none;}
   .cpx-pr .k{font-size:.66rem;font-weight:800;letter-spacing:.06em}.cpx-pr .t{font-size:.92rem;font-weight:600}.cpx-pr .s{font-size:.74rem;color:#7d959c}
   .cpx-gc{grid-template-columns:1fr 1fr}
 }
+/* R3 12-13: two spaces */
+.space-sw{display:flex;background:rgba(255,255,255,.15);border-radius:22px;padding:3px;margin-left:16px}
+.space-sw button{border:0;background:none;color:#e3f4f8;font:inherit;font-weight:700;font-size:.82rem;padding:6px 14px;border-radius:19px;cursor:pointer;white-space:nowrap}
+.space-sw button.on{background:#fff;color:#115e73}
+@media(min-width:761px){body:not(.no-compass) .logo h1{display:none}}
+#openRecipes{display:none}
+.gp-head{display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.gp-head img{width:60px;height:60px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.gp-head h2{margin:0;color:#115e73;font-size:1.25rem}.gp-head p{margin:2px 0 0;color:#4d6a73;font-size:.86rem}
+.gp-head button{margin-left:auto;background:#115e73;color:#fff;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.gp-goals{background:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}.gp-goals h3{margin:0 0 6px;font-size:1rem}
+#mainNav .tab img.tab-ava{width:20px;height:20px;border-radius:50%;object-fit:cover}
+@media(max-width:760px){.space-sw{display:none}}
 /* JOURNAL */
 .journal-entry{background:var(--blue-tint);border:1.5px solid #c8e8f2;border-radius:10px;padding:12px;margin-bottom:8px;}
 .je-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;flex-wrap:wrap;}
@@ -1777,6 +1790,11 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
 .today-meal-row .tm-extra{font-size:.72rem;color:var(--slate-light);display:block}
 .today-meal-row .tm-btns{display:flex;gap:6px;flex-shrink:0}
 .plan-days button small{display:block;font-size:.62rem;font-weight:400;opacity:.8}
+:is(#nutriWeek,#actWeek,#stressWeek,#actDundeeContent) .today-meal-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #e7f0f2}
+:is(#nutriWeek,#actWeek,#stressWeek,#actDundeeContent) .today-meal-row:last-child{border-bottom:0}
+:is(#nutriWeek,#actWeek,#stressWeek,#actDundeeContent) .today-meal-row div{min-width:0}
+:is(#nutriWeek,#actWeek,#stressWeek,#actDundeeContent) .today-meal-row small{display:block;color:#66828c;font-size:.72rem;margin-bottom:4px}
+:is(#nutriWeek,#actWeek,#stressWeek,#actDundeeContent) .today-meal-row strong{font-size:.85rem;line-height:1.4}
 #planWeekBody .today-meal-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #e7f0f2}
 #planWeekBody .today-meal-row div{min-width:0}
 #planWeekBody .today-meal-row small{display:block;color:#66828c;font-size:.72rem;margin-bottom:4px}
@@ -1860,6 +1878,7 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
     </svg>
     <h1>My <span>Health Hub</span></h1>
   </div>
+  <div class="space-sw compass-only" id="spaceSw" role="tablist" aria-label="Health Hub or Wellness Compass"><button type="button" data-space="hub">&#9825; My Health Hub</button><button type="button" data-space="compass">&#129517; Wellness Compass</button></div>
   <div class="hdr-right">
     <button class="hdr-btn" type="button" id="openRecipes">&#127859; Recipes</button>
     <div class="header-date"><strong id="hdrDate"></strong><span id="hdrMode">Trackers: sample data</span></div>
@@ -1882,6 +1901,40 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
       <div id="goalsSupport"></div>
     </section>
   </div>
+</div>
+
+
+<!-- COMPASS · MAGGIE (R3 12-13) -->
+<div class="panel compass-only" id="panel-g-maggie">
+  <div class="gp-head" id="gpHead-maggie"></div>
+  <div class="gp-goals" id="gpGoals-maggie" hidden></div>
+  <section class="card mb compass-only" id="nutriWeekCard"><div class="card-header"><div class="card-title"><img src="assets/maggie_avatar1.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> My meal plan with Maggie</div></div><div id="nutriWeek"></div></section>
+</div>
+
+<!-- COMPASS · DUNDEE (R3 12-13) -->
+<div class="panel compass-only" id="panel-g-dundee">
+  <div class="gp-head" id="gpHead-dundee"></div>
+  <div class="gp-goals" id="gpGoals-dundee" hidden></div>
+  <section class="card mb compass-only" id="actWeekCard"><div class="card-header"><div class="card-title">My activity plan with Dundee</div></div><div id="actWeek"></div></section>
+</div>
+
+<!-- COMPASS · LIAM (R3 12-13) -->
+<div class="panel compass-only" id="panel-g-liam">
+  <div class="gp-head" id="gpHead-liam"></div>
+  <div class="gp-goals" id="gpGoals-liam" hidden></div>
+  <section class="card mb compass-only" id="stressWeekCard"><div class="card-header"><div class="card-title"><img src="assets/liam_avatar1.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> My practice plan with Liam</div></div><div id="stressWeek"></div></section>
+</div>
+
+<!-- COMPASS · NONA (R3 12-13) -->
+<div class="panel compass-only" id="panel-g-nona">
+  <div class="gp-head" id="gpHead-nona"></div>
+  <div class="gp-goals" id="gpGoals-nona" hidden></div>
+  <section class="card mb featured-card compass-only" id="featuredCard" hidden>
+      <img src="assets/nona_avatar1.png" alt="Nona" class="featured-ava">
+      <div class="featured-txt"><small id="featuredKicker">Today's recipe from Nona</small><strong id="featuredName"></strong></div>
+      <button type="button" class="plan-mini-button" id="featuredOpen">See the recipe</button>
+    </section>
+  <div class="card mb"><div class="card-header"><div class="card-title">Recipes</div></div><p style="margin:6px 0 10px;color:#4d6a73">Your saved recipes and Nona’s picks.</p><button type="button" class="mp-btn" onclick="openRecipesFromHeader()">Open my recipes</button></div>
 </div>
 
 <!-- TODAY -->
@@ -1929,7 +1982,7 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
     </section>
 
     <div class="today-overview-grid mb" id="todayOverviewGrid">
-      <section class="card today-meals-card compass-only" id="todayMealsCard">
+      <section class="card today-meals-card compass-only" id="todayMealsCard" hidden>
         <div class="card-header"><div class="card-title">Today's Meals</div><button class="plan-mini-button" type="button" onclick="goToPlan('week')">View weekly plan</button></div>
         <div id="todayMealsContent"></div>
       </section>
@@ -1939,21 +1992,17 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
       </section>
     </div>
 
-    <section class="card mb compass-only" id="todayPlanActivityCard">
+    <section class="card mb compass-only" id="todayPlanActivityCard" hidden>
       <div class="card-header"><div class="card-title">Today's Activity</div><button class="plan-mini-button" type="button" onclick="goToPlan('activity')">View weekly plan</button></div>
       <div id="todayActivityContent"></div>
     </section>
 
-    <section class="card mb compass-only" id="todayPlanMindCard">
+    <section class="card mb compass-only" id="todayPlanMindCard" hidden>
       <div class="card-header"><div class="card-title">Today's Practice</div><button class="plan-mini-button" type="button" onclick="goToPlan('mind')">View weekly plan</button></div>
       <div id="todayMindContent"></div>
     </section>
 
-    <section class="card mb featured-card compass-only" id="featuredCard" hidden>
-      <img src="assets/nona_avatar1.png" alt="Nona" class="featured-ava">
-      <div class="featured-txt"><small id="featuredKicker">Today's recipe from Nona</small><strong id="featuredName"></strong></div>
-      <button type="button" class="plan-mini-button" id="featuredOpen">See the recipe</button>
-    </section>
+    
 
     <details class="targets-details" id="targetsDetails"><summary>My daily targets</summary>
       <section id="trackingTargets" class="plan-section tracking-targets"></section>
@@ -1964,7 +2013,8 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
 <!-- ACTIVITY -->
 <div class="panel" id="panel-activity">
   <div class="panel-toolbar"><button class="goals-chip" onclick="goToPlan('targets')" id="actGoalsChip"></button></div>
-  <section class="card mb compass-only" id="actWeekCard"><div class="card-header"><div class="card-title">My activity plan with Dundee</div></div><div id="actWeek"></div></section>
+  <section class="card mb compass-only" id="actDundeeCard"><div class="card-header"><div class="card-title"><img src="assets/dundee_avatar1.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> From Dundee&rsquo;s plan today</div><button class="plan-mini-button" type="button" onclick="goToPlan('activity')">See the plan</button></div><div id="actDundeeContent"></div></section>
+  
   <div id="syncStatus" class="sync-status" style="display:none"></div>
   <div class="g2 mb">
     <div class="card">
@@ -2007,7 +2057,7 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
       </div>
     </div>
   </div>
-  <section class="card mb compass-only" id="actDundeeCard" hidden><div class="card-header"><div class="card-title"><img src="assets/dundee_avatar1.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> From Dundee&rsquo;s plan today</div><button class="plan-mini-button" type="button" onclick="goToPlan('activity')">Whole week</button></div><div id="actDundeeContent"></div></section>
+  
   <div class="card mb">
     <div class="card-header"><div class="card-title" id="stepChartTitle"></div><div class="badge" id="stepWeekBadge"></div></div>
     <div class="date-sel"><span>&#128197;</span><label>Log Date:</label><input type="date" id="stepDate" class="d-today"></div>
@@ -2157,7 +2207,7 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
 <div class="panel" id="panel-stress">
   <div class="hero"><div class="hero-content"><h2 id="stressHeroTitle"></h2><p>The Mediterranean lifestyle values rest, connection and calm. Managing stress matters as much as food and movement.</p></div><img id="stressHeroIcon" class="ico-hero" src="" alt="stress"></div>
   <div class="panel-toolbar"><button class="goals-chip" onclick="goToPlan('targets')" id="stressGoalsChip"></button></div>
-  <section class="card mb compass-only" id="stressWeekCard"><div class="card-header"><div class="card-title"><img src="assets/liam_avatar1.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> My practice plan with Liam</div></div><div id="stressWeek"></div></section>
+  
   <div class="g2 mb">
     <div class="card">
       <div class="card-header"><div class="card-title" id="stressCheckinTitle"></div></div>
@@ -2212,7 +2262,7 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
 <div class="panel" id="panel-nutrition">
   <div class="hero"><div class="hero-content"><h2 id="nutriHeroTitle"></h2><p>Log your meals for the day.</p></div><img id="nutriHeroIcon" class="ico-hero" src="" alt="nutrition"></div>
   <div class="panel-toolbar"><button class="goals-chip" onclick="goToPlan('week')" id="nutriGoalsChip" hidden></button></div>
-  <section class="card mb compass-only" id="nutriWeekCard"><div class="card-header"><div class="card-title"><img src="assets/maggie_avatar1.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> My meal plan with Maggie</div></div><div id="nutriWeek"></div></section>
+  
   <div class="g2 mb">
     <div class="card">
       <div class="card-header"><div class="card-title" id="nutriMealsTitle"></div><div class="badge" id="mealCountBadge"></div></div>
@@ -2332,7 +2382,7 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
 </aside>
 </div>
 <button class="cp-toggle-mobile" id="cpOpenMobile" type="button">Chat with your guides</button>
-<div class="bnav-mob" id="bnavMob" role="navigation" aria-label="Main"><button type="button" data-go="summary" class="on" onclick="navToTab('summary')"><i>&#9825;</i>Health Hub</button><button type="button" data-go="guides" class="compass-only" onclick="document.getElementById('cpOpenMobile').click()"><i>&#128172;</i>Guides</button></div>
+<div class="bnav-mob" id="bnavMob" role="navigation" aria-label="Main"><button type="button" data-go="summary" class="on" onclick="navToTab('summary')"><i>&#9825;</i>Health Hub</button><button type="button" data-go="compass" class="compass-only" onclick="navToTab('compass')"><i>&#129517;</i>Compass</button><button type="button" data-go="guides" class="compass-only" onclick="document.getElementById('cpOpenMobile').click()"><i>&#128172;</i>Guides</button></div>
 
 <!-- RECIPE VIEW (opens over the page; Nona's recipes, saved and history) -->
 <div class="recipe-overlay" id="shopOverlay" aria-hidden="true">
@@ -2932,7 +2982,7 @@ function renderSummary(){
   var hr=new Date().getHours(), part=hr<12?'Good morning':(hr<17?'Good afternoon':'Good evening');
   setHTML('ghTitle', part+'! '+(hr<12?'&#127749;':(hr<17?'&#127774;':'&#127769;')));
   var bits=[]; if(steps<t.steps) bits.push((t.steps-steps).toLocaleString()+' steps'); if(water<t.water) bits.push((t.water-water)+' oz of water');
-  setText('ghText', HAS_COMPASS ? 'Hi good to see you! Take a look at your goals and plans below.' : 'Here are your numbers for today. Tap any tile to log or see more.');
+  setText('ghText', HAS_COMPASS ? 'Hi good to see you! Take a look at your goals below.' : 'Here are your numbers for today. Tap any tile to log or see more.');
 }
 function toggleTileDone(key,label){ HubData.toggleDone(key,'daily',label); renderSummary(); }
 function tilePickStress(level){ HubData.replaceDay('mood',today(),{level:level}); document.querySelectorAll('.stress-btn').forEach(function(b,i){ b.classList.toggle('active',i===level-1); }); setHTML('sTip','<strong>&#128161; '+sTips[level-1].l+'</strong>'+sTips[level-1].t); renderMood(); renderSummary(); }
@@ -2947,17 +2997,35 @@ function renderQuickLog(){
 }
 
 // ── NAV ──
-var navDefs=[
-  {id:'compass',key:'goals',label:'Compass',compass:true},{id:'summary',key:'activity',label:'Today'},{id:'activity',key:'activity',label:'Activity'},{id:'hydration',key:'water',label:'Hydration'},
+// R3 12-13: two spaces, each with its own tabs. Hub-only groups see only the Hub.
+var NAV_HUB=[{id:'summary',key:'activity',label:'Today'},{id:'recipes',key:'nutrition',label:'Recipes'},{id:'activity',key:'activity',label:'Activity'},{id:'hydration',key:'water',label:'Hydration'},
   {id:'weight',key:'weight',label:'Weight'},{id:'sleep',key:'sleep',label:'Sleep'},{id:'stress',key:'stress',label:'Stress'},
-  {id:'nutrition',key:'nutrition',label:'Nutrition'},{id:'journal',key:'stress',label:'Journal'}
-].filter(function(t){ return HAS_COMPASS || !t.compass; });
+  {id:'nutrition',key:'nutrition',label:'Nutrition'},{id:'journal',key:'stress',label:'Journal'}];
+var NAV_CP=[{id:'compass',key:'goals',label:'My Compass'},{id:'g-maggie',guide:'maggie',label:'Maggie'},{id:'g-dundee',guide:'dundee',label:'Dundee'},{id:'g-liam',guide:'liam',label:'Liam'},{id:'g-nona',guide:'nona',label:'Nona'}];
+var SPACE='hub', TAB_NOW='summary';
+var navDefs=NAV_HUB;
+function spaceOf(id){ return NAV_CP.some(function(t){ return t.id===id; }) ? 'compass' : 'hub'; }
 function buildNav(){
-  setHTML('mainNav', navDefs.map(function(t,i){ return '<div class="tab'+(i===0?' active':'')+'" data-tab="'+t.id+'" onclick="navToTab(\''+t.id+'\')">'+icoSm(t.key)+' '+t.label+'</div>'; }).join(''));
+  navDefs = (HAS_COMPASS && SPACE==='compass') ? NAV_CP : NAV_HUB;
+  setHTML('mainNav', navDefs.map(function(t){ return '<div class="tab'+(t.id===TAB_NOW?' active':'')+'" data-tab="'+t.id+'" onclick="tabClick(\''+t.id+'\')">'+
+    (t.guide?'<img class="tab-ava" src="assets/'+t.guide+'_avatar1.png" alt="">':icoSm(t.key))+' '+t.label+'</div>'; }).join(''));
+  document.querySelectorAll('#spaceSw button').forEach(function(b){ b.classList.toggle('on', b.dataset.space===SPACE); });
+  var h=document.querySelector('.logo h1'); if(h) h.innerHTML = SPACE==='compass' ? 'Wellness <span>Compass</span>' : 'My <span>Health Hub</span>';
+}
+function tabClick(id){   // a guide's page opens that guide's chat
+  navToTab(id);
+  var g = id.indexOf('g-')===0 ? id.slice(2) : null;
+  if(g && window.MWClient && window.MWClient.currentAssistant!==g && typeof switchToAssistant==='function'){ try{ switchToAssistant(g); }catch(e){} }
 }
 function navToTab(id){
+  if(id==='recipes'){ openRecipesFromHeader(); return; }   // the recipe view opens over the page
+  var sp = HAS_COMPASS ? spaceOf(id) : 'hub';
+  if(!HAS_COMPASS && sp==='compass') id='summary';
+  TAB_NOW=id;
+  if(sp!==SPACE){ SPACE=sp; try{ localStorage.setItem('mw_space', sp); }catch(e){} buildNav(); }
+  if(id.indexOf('g-')===0) setTimeout(function(){ try{ renderGuidePages(); }catch(e){ console.warn(e); } },0);
   if(id==='journal') setTimeout(renderJournalPrompt,0);
-  document.querySelectorAll('.bnav-mob button').forEach(function(b){ b.classList.toggle('on', b.dataset.go==='summary'); });
+  document.querySelectorAll('.bnav-mob button').forEach(function(b){ b.classList.toggle('on', b.dataset.go===(SPACE==='compass'?'compass':'summary')); });
   if(id==='compass') setTimeout(function(){ try{ renderCompassTab(); }catch(e){ console.warn(e); } },0);
   document.querySelectorAll('#mainNav .tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab===id); });
   document.querySelectorAll('.hub-main .panel').forEach(function(p){ p.classList.toggle('active', p.id==='panel-'+id); });
@@ -2972,7 +3040,7 @@ function openCareTeam(){
 function goToPlan(part){
   if(part==='shop'){ openShop(); return; }   // 12-02d: the list opens over the page, wherever they are
   if(part==='targets'){ navToTab('summary'); var dt=el('targetsDetails'); if(dt) dt.open=true; setTimeout(function(){ if(dt) dt.scrollIntoView({behavior:'smooth',block:'start'}); },60); return; }
-  var TAB={week:'nutrition',activity:'activity',mind:'stress',goals:'compass',support:'compass'}[part]||'summary';   // R2 12-12: My Plan is retired
+  var TAB={week:'g-maggie',activity:'g-dundee',mind:'g-liam',goals:'compass',support:'compass'}[part]||'summary';   // R3 12-13: plans on the guide pages
   navToTab(TAB);
   var target={week:'nutriWeekCard',activity:'actWeekCard',mind:'stressWeekCard',goals:'cpxWeek',support:'mySupportView'}[part];
   if(target) setTimeout(function(){ var e=el(target); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); },60);
@@ -3048,7 +3116,7 @@ function renderJournalPrompt(){
   var nm=g.charAt(0).toUpperCase()+g.slice(1);
   box.innerHTML='<img src="assets/'+g+'_avatar1.png" alt=""><div><small>Today’s prompt from '+nm+'</small>'+esc(q)+'</div>'; box.hidden=false;
 }
-function mirrorDundeeToday(){ var src=el('todayActivityContent'), dst=el('actDundeeContent'); if(src&&dst){ dst.innerHTML=src.innerHTML; if(typeof wireActButtons==='function') wireActButtons(dst); } }
+function mirrorDundeeToday(){ var card=el('actDundeeCard'); if(card) card.hidden=!(typeof HubActivity!=='undefined' && HubActivity && HubActivity.has_plan && !HubActivity.paused); var src=el('todayActivityContent'), dst=el('actDundeeContent'); if(src&&dst){ dst.innerHTML=src.innerHTML; if(typeof wireActButtons==='function') wireActButtons(dst); } }
 // ── RENDER ALL ──
 function syncSelfLog(){ var c=el('hubAutoLog'); if(c) c.checked=!HubData.selfLog(); }
 function renderAll(){
@@ -3060,7 +3128,8 @@ function renderAll(){
   if(typeof renderNutritionPlan==='function') renderNutritionPlan();
 }
 function initTrackers(opts){
-  state=HubData.all(); buildNav(); if(HAS_COMPASS) navToTab('compass'); injectTitles(); renderQuickLog(); renderMeasurements(); renderTrackingTargets(); renderAll();
+  state=HubData.all(); (function(){ var sp=null; try{ sp=localStorage.getItem('mw_space'); }catch(e){} SPACE=(HAS_COMPASS && sp!=='hub')?'compass':'hub'; TAB_NOW=SPACE==='compass'?'compass':'summary'; })(); buildNav(); navToTab(TAB_NOW);
+  document.querySelectorAll('#spaceSw button').forEach(function(b){ b.onclick=function(){ navToTab(b.dataset.space==='hub'?'summary':'compass'); }; }); injectTitles(); renderQuickLog(); renderMeasurements(); renderTrackingTargets(); renderAll();
   return HubData.load(opts).then(function(st){
     if (HubData.mode()==='live' && typeof showReturning==='function' && ['steps','water','weight','sleep','meals','exercises','mindfulness','journal','mood','done'].some(function(k){ return Array.isArray(st[k]) && st[k].length; })) showReturning();   // 12-09 P1
     state=st; renderMeasurements(); renderTrackingTargets(); renderAll();
@@ -3408,6 +3477,7 @@ function renderPlanWeek() {
     if (nb) renderMealWeek(nb);
     if (ab) renderActivityWeek(ab);
     if (sb) renderMindWeek(sb);
+    try { mirrorDundeeToday(); } catch (e) {}   // R3: the Activity tab's Dundee line
     if (typeof renderCompassTab === 'function') { try { renderCompassTab(); } catch (e) { console.warn(e); } }
 }
 function renderMealWeek(body) {
@@ -3731,6 +3801,28 @@ function renderMindWeek(body) {
 
 
 
+
+// ---- R3 12-13: guide pages (Compass) ----
+var GP_AREA = { maggie: 'meal', dundee: 'activity', liam: 'practice' };
+function renderGuidePages(){
+  ['maggie','dundee','liam','nona'].forEach(function(g){
+    var h = document.getElementById('gpHead-'+g); if(!h) return;
+    var due = g!=='nona' && typeof r2ReviewDue==='function' && r2ReviewDue(g);
+    h.innerHTML = '<img src="'+GUIDE_AVATARS[g].src+'" alt=""><div><h2>'+R2_NAME[g]+'</h2><p>'+R2_BLURB[g]+'</p></div>'+(due?'<button type="button" data-gp-review="'+g+'">Review my week</button>':'');
+    var rb = h.querySelector('[data-gp-review]'); if(rb) rb.onclick=function(){ askGuide(g,'Review my week',true); };
+    var box = document.getElementById('gpGoals-'+g); if(!box || g==='nona') return;
+    var src = g==='maggie' ? window.HubGoals : (window.HubGoalsBy && HubGoalsBy[g]);
+    var goals = (src && src.working_on && src.working_on.goals) || [], rows=[];
+    goals.forEach(function(x){ rows.push('<div class="focus-row"><span class="fr-ico">&#11088;</span><span class="fr-txt"><strong>'+esc(x.label)+'</strong>'+(x.reason?'<small>'+esc(x.reason)+'</small>':'')+'</span>'+
+      focusDone('goal', x.item_key||x.label, x.label)+'<button type="button" class="plan-mini-button" data-gp-change="'+g+'">Change</button></div>'); });
+    if(g==='maggie') ((window.HubPlan && HubPlan.challenges)||[]).forEach(function(c){ rows.push('<div class="focus-row"><span class="fr-ico">&#127919;</span><span class="fr-txt"><strong>'+esc(c.title)+'</strong><small>Your eating challenge</small></span>'+focusDone('challenge', c.title, c.title)+'</div>'); });
+    box.hidden = !rows.length;
+    box.innerHTML = '<h3>My goal'+(rows.length>1?'s':'')+(g==='maggie' && (HubPlan && (HubPlan.challenges||[]).length)?' and challenge':'')+'</h3>'+rows.join('');
+    box.onclick = function(e){ var b=e.target.closest('[data-done-ref]'); if(b){ HubData.toggleDone(b.dataset.doneType,b.dataset.doneRef,b.dataset.doneLabel); renderGuidePages(); renderTodayFocus(); return; }
+      var c=e.target.closest('[data-gp-change]'); if(c) askGuide(c.dataset.gpChange,'',false); };
+  });
+}
+
 // ---- R2 12-12 (Will): True North ----
 var TN_Q = "What’s your “True North”? By that I mean what’s the thing that pulls you forward, like a force of gravity, and makes you really want to realize true wellbeing for your body and mind? Write it in a sentence, in your own words.";
 var TN_GENERAL = ['My family is my true north, and I want to be healthy for them.', 'I want to be able to play with my kids.', 'I have so much I want to give, and I need my health to do that.'];
@@ -3835,6 +3927,7 @@ var CPX_AREA = { maggie: 'meal', dundee: 'activity', liam: 'practice' };
 function renderCompassTab() {
     var wk = document.getElementById('cpxWeek'); if (!wk || !HAS_COMPASS) return;
     tnRenderBar();
+    try { renderGuidePages(); } catch (e) { console.warn(e); }
     var rows = CPX_ROWS.filter(function (r) { return cpxActive(r.g); });
     var first = !rows.length, wel = document.getElementById('cpxWelcome'), nx = document.getElementById('cpxNext');
     var lookAround = false; try { lookAround = localStorage.getItem('mw_cpx_look') === '1'; } catch (e) {}
