@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-13b | Round 3: My Health Hub and Wellness Compass as two spaces with their own tabs (Hub: Today, Activity, Hydration, Weight, Sleep, Stress, Nutrition, Journal; Compass: My Compass, Maggie, Dundee, Liam, Nona); switch in the header, bottom bar on phone; plans on the guide pages; chat on both sides for Compass groups; Hub-only groups: window.MW_CLIENT={compass:false}. -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-14a | Comms: each guide's waiting note shows when that guide's chat opens, after any follow-up (get-proactive-messages with guide; once per guide per load). Earlier: 2026-12-13b | Round 3: My Health Hub and Wellness Compass as two spaces with their own tabs (Hub: Today, Activity, Hydration, Weight, Sleep, Stress, Nutrition, Journal; Compass: My Compass, Maggie, Dundee, Liam, Nona); switch in the header, bottom bar on phone; plans on the guide pages; chat on both sides for Compass groups; Hub-only groups: window.MW_CLIENT={compass:false}. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -3326,7 +3326,7 @@ async function checkGuideFollowup() {
             body: JSON.stringify({ user_id: userId, guide: guide }) });
         var t = await r.text(); if (!t || !t.trim()) return;
         var d = JSON.parse(t);
-        if (!d || !d.success || !d.message) return;
+        if (!d || !d.success || !d.message) { loadProactiveMessages(guide); return; }   // 12-14a: no follow-up, so a waiting note if any
         var box = document.getElementById('chatMessages');
         var m = createAssistantMsg(box); m.textContent = d.message;
         if (Array.isArray(d.buttons) && d.buttons.length) renderSendButtons(box, d.buttons);
@@ -4132,7 +4132,7 @@ function hubPageReady() {
     setTimeout(checkGuideFollowup, 1500);   // 12-02a: only if the chat is showing
     if (localStorage.getItem('mw_intake_completed') === 'true') {
         fetchFeaturedCard();
-        if (window.MWClient && window.MWClient.currentAssistant === 'nona') setTimeout(loadProactiveMessages, 2500);
+        // 12-14a: waiting notes now load with the follow-up check when a guide's chat opens
     }
 }
 // After each Maggie reply: plan, goals and (11-26a) the trackers, since she can add entries to the Health Hub from chat.
@@ -5464,13 +5464,18 @@ console.log('✓ Image set, base64 length:', imgSrc.length, data.thumbnail_data 
         // Featured Recipe - silently loads either a recipe_ready delivery or daily featured recipe
 // Proactive message state — uses _pendingProactiveLogId declared at top of script
 
-        async function loadProactiveMessages() {
+        // 12-14a: a guide's waiting note (Comms, SQL 25a): once per guide per page load, only that guide's own notes.
+        var _proactiveChecked = {};
+        async function loadProactiveMessages(guideArg) {
             const userId = window.MWClient.getUserId();
+            const guide = guideArg || (window.MWClient && window.MWClient.currentAssistant);
+            if (!userId || !guide || _proactiveChecked[guide]) return;
+            _proactiveChecked[guide] = true;
             try {
                 const response = await fetch('https://n8n-admin.willclower.com/webhook/get-proactive-messages', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ user_id: userId })
+                    body: JSON.stringify({ user_id: userId, guide: guide })
                 });
    if (!response.ok) return;
 const text = await response.text();
