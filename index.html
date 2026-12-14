@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-14a | Comms: each guide's waiting note shows when that guide's chat opens, after any follow-up (get-proactive-messages with guide; once per guide per load). Earlier: 2026-12-13b | Round 3: My Health Hub and Wellness Compass as two spaces with their own tabs (Hub: Today, Activity, Hydration, Weight, Sleep, Stress, Nutrition, Journal; Compass: My Compass, Maggie, Dundee, Liam, Nona); switch in the header, bottom bar on phone; plans on the guide pages; chat on both sides for Compass groups; Hub-only groups: window.MW_CLIENT={compass:false}. -->
+<!-- FILE ID: compass-root-index (wellness_compass/index.html) | 2026-12-14b | My Support: How we reach you (email/text switches for Updates and Challenge reminders, comms-prefs-get/set; chat always on). Earlier: 2026-12-14a | Comms: each guide's waiting note shows when that guide's chat opens, after any follow-up (get-proactive-messages with guide; once per guide per load). Earlier: 2026-12-13b | Round 3: My Health Hub and Wellness Compass as two spaces with their own tabs (Hub: Today, Activity, Hydration, Weight, Sleep, Stress, Nutrition, Journal; Compass: My Compass, Maggie, Dundee, Liam, Nona); switch in the header, bottom bar on phone; plans on the guide pages; chat on both sides for Compass groups; Hub-only groups: window.MW_CLIENT={compass:false}. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1899,6 +1899,7 @@ body.no-compass .today-overview-grid{grid-template-columns:1fr}
     <section id="mySupportView" class="plan-section">
       <div class="card-header"><h3>My Support</h3></div>
       <div id="goalsSupport"></div>
+      <div id="commsPrefs"></div>
     </section>
   </div>
 </div>
@@ -4033,6 +4034,63 @@ function renderSupport() {
     if (!d || !sp) return;
     sp.innerHTML = mpSupport(d, 'Your guides');
     mpWire(document.getElementById('mySupportView'), d, 'maggie');
+    renderCommsPrefs();   // 12-14b
+}
+// 12-14b (Will 12-14): how we reach the member outside the Compass. Chat is always on; email and text are opt-in,
+// per group, saved to comms_pref (SQL 25f) through the Comms Prefs workflow. A switch is greyed out when we hold no address.
+var _commsPrefsLoaded = false;
+async function renderCommsPrefs(force) {
+    var box = document.getElementById('commsPrefs');
+    var userId = window.MWClient && window.MWClient.getUserId();
+    if (!box || !userId || (_commsPrefsLoaded && !force)) return;
+    _commsPrefsLoaded = true;
+    var URL_BASE = 'https://n8n-admin.willclower.com/webhook/';
+    var p;
+    try {
+        var r = await fetch(URL_BASE + 'comms-prefs-get', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: userId }) });
+        var t = await r.text(); p = t && t.trim() ? JSON.parse(t) : null;
+    } catch (e) { console.warn('Comms prefs load failed', e); }
+    if (!p || !p.success) { box.innerHTML = ''; _commsPrefsLoaded = false; return; }
+    var GROUPS = [['updates', 'Updates from my guides', 'A note when a guide has something waiting for you, like a follow-up, a check-in or your weekly review.'],
+                  ['reminders', 'Reminders for my challenges', 'A short reminder for any challenge you\u2019re working on. They fade as the habit takes hold.']];
+    var sw = function (grp, ch, on, ok) {
+        return '<label style="display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-size:14px;' + (ok ? '' : 'opacity:.5;') + '">' +
+               '<input type="checkbox" data-cp-grp="' + grp + '" data-cp-ch="' + ch + '"' + (on ? ' checked' : '') + (ok ? '' : ' disabled') + '> ' +
+               (ch === 'email' ? 'Email' : 'Text') + '</label>';
+    };
+    var html = '<div class="mp-card"><h3>How we reach you</h3>' +
+        '<p class="mp-muted">Your guides always talk with you here in the Compass. You can also get a short note by email or text. Notes never include health details.</p>';
+    GROUPS.forEach(function (g) {
+        var v = p[g[0]] || {};
+        html += '<div style="margin:12px 0 4px"><strong>' + g[1] + '</strong><div class="mp-muted" style="font-size:13px;margin:2px 0 6px">' + g[2] + '</div>' +
+                sw(g[0], 'email', v.email, p.has_email) + sw(g[0], 'sms', v.sms, p.has_phone) + '</div>';
+    });
+    if (!p.has_email || !p.has_phone) {
+        html += '<p class="mp-muted" style="font-size:13px">' + (!p.has_email && !p.has_phone ? 'We don\u2019t have an email address or phone number for you yet.'
+              : !p.has_email ? 'We don\u2019t have an email address for you yet.' : 'We don\u2019t have a phone number for you yet.') +
+              ' Your program\u2019s site keeps these; once they\u2019re there, you can turn notes on here.</p>';
+    }
+    html += '<p class="mp-muted" style="font-size:12px">Texts: message and data rates may apply. Reply STOP to any text to stop them. <span id="cpSaved" style="margin-left:6px"></span></p></div>';
+    box.innerHTML = html;
+    box.querySelectorAll('input[data-cp-grp]').forEach(function (cb) {
+        cb.addEventListener('change', async function () {
+            var grp = cb.dataset.cpGrp;
+            var e = box.querySelector('input[data-cp-grp="' + grp + '"][data-cp-ch="email"]');
+            var m = box.querySelector('input[data-cp-grp="' + grp + '"][data-cp-ch="sms"]');
+            var saved = document.getElementById('cpSaved');
+            try {
+                var r2 = await fetch(URL_BASE + 'comms-prefs-set', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: userId, grp: grp, email: !!(e && e.checked), sms: !!(m && m.checked) }) });
+                var d2 = JSON.parse(await r2.text());
+                if (!d2 || !d2.success) throw new Error('not saved');
+                if (saved) { saved.textContent = 'Saved'; setTimeout(function () { saved.textContent = ''; }, 2000); }
+            } catch (err) {
+                cb.checked = !cb.checked;
+                if (saved) saved.textContent = 'Couldn\u2019t save. Please try again.';
+            }
+        });
+    });
 }
 function renderGoalsTab() {
     var cb = document.getElementById('goalCategories');
